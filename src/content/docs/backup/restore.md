@@ -3,6 +3,7 @@ title: "Restoring"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/restore.md"
 source:
   product: "Gateweave Backup"
+  title: "Restoring"
   version: "main"
   updatedAt: "2026-11-18T09:04:29Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/restore.md"

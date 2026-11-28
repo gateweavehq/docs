@@ -3,6 +3,7 @@ title: "Track roadmap"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/roadmap.md"
 source:
   product: "Gateweave Track"
+  title: "Roadmap"
   version: "v0.51.1"
   updatedAt: "2026-11-18T14:28:08Z"
   url: "https://github.com/gateweavehq/track/blob/v0.51.1/docs/roadmap.md"

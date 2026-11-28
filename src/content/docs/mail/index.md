@@ -4,6 +4,7 @@ description: "Mailboxes for people and agents, on one Cloudflare Worker. Open so
 editUrl: "https://github.com/gateweavehq/mail/edit/main/README.md"
 source:
   product: "Gateweave Mail"
+  title: "Gateweave Mail"
   version: "v0.4.1"
   updatedAt: "2026-11-26T23:17:29Z"
   url: "https://github.com/gateweavehq/mail/blob/v0.4.1/README.md"

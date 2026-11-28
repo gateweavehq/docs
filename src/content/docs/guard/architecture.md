@@ -3,6 +3,7 @@ title: "Guard architecture"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Guard"
+  title: "Architecture"
   version: "v0.6.2"
   updatedAt: "2026-11-20T17:29:50Z"
   url: "https://github.com/gateweavehq/guard/blob/v0.6.2/docs/architecture.md"

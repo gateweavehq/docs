@@ -3,6 +3,7 @@ title: "Triage a team's intake"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/triage-intake.md"
 source:
   product: "Gateweave Track"
+  title: "Triage a team's intake"
   version: "v0.51.1"
   updatedAt: "2026-11-26T21:54:13Z"
   url: "https://github.com/gateweavehq/track/blob/v0.51.1/docs/recipes/triage-intake.md"

@@ -1,4 +1,5 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import { type Product, products } from "./products.ts";
@@ -33,28 +34,19 @@ function contentLabels(key: string): Map<string, string> {
 	return labels;
 }
 
-// Content frontmatter holds display titles; the sidebar keeps their shorter source titles.
-function sidebarTitle(title: string, key: string): string {
-	const product = products.find((product) => product.key === key);
-	const short = product?.name.replace(/^Gateweave /, "");
-	for (const name of ["architecture", "changelog", "roadmap"] as const) {
-		if (title === `${short} ${name}`) return name.charAt(0).toUpperCase() + name.slice(1);
-	}
-	return title === `Self-hosting ${short}` ? "Self-hosting" : title;
-}
-
-function contentTitles(key: string): Map<string, string> {
-	const contentDir = join(import.meta.dirname, "../src/content/docs", key);
+function contentTitles(key: string, root = join(import.meta.dirname, "..")): Map<string, string> {
+	const contentDir = join(root, "src/content/docs", key);
 	const labels = new Map<string, string>();
 	for (const file of readdirSync(contentDir, { recursive: true, withFileTypes: true })) {
 		if (!file.isFile() || !file.name.endsWith(".md")) continue;
 		const path = relative(contentDir, join(file.parentPath, file.name)).split(sep).join("/");
 		const slug = path === "index.md" ? "" : path.slice(0, -".md".length);
 		const source = readFileSync(join(file.parentPath, file.name), "utf8");
-		const title = source.match(/^title: (".*")$/m);
-		const rawTitle = title?.[1];
-		if (!rawTitle) throw new Error(`${key}/${path} has no frontmatter title`);
-		labels.set(slug, sidebarTitle(JSON.parse(rawTitle), key));
+		const frontmatterEnd = source.indexOf("\n---", 3);
+		const header = frontmatterEnd === -1 ? source : source.slice(0, frontmatterEnd);
+		const title = header.match(/^ {2}title: (".*")$/m)?.[1];
+		if (!title) throw new Error(`${key}/${path} has no source title`);
+		labels.set(slug, JSON.parse(title));
 	}
 	return labels;
 }
@@ -209,6 +201,36 @@ it("puts Overview and any Quickstart directly in each generated product group", 
 			name,
 		).toEqual(directLinks);
 	}
+});
+
+const frontmatter = (title: string) =>
+	`---\nsource:\n  title: ${JSON.stringify(title)}\n---\nText.\n`;
+
+it("reads the exact source heading recorded from the source", () => {
+	const root = mkdtempSync(join(tmpdir(), "sidebar-source-"));
+	try {
+		const dir = join(root, "src/content/docs/track");
+		mkdirSync(dir, { recursive: true });
+		const file = join(dir, "architecture.md");
+		writeFileSync(file, frontmatter("Architecture"));
+		expect(contentTitles("track", root).get("architecture")).toBe("Architecture");
+		writeFileSync(file, frontmatter("Track architecture"));
+		expect(contentTitles("track", root).get("architecture")).toBe("Track architecture");
+	} finally {
+		rmSync(root, { recursive: true, force: true });
+	}
+});
+
+it("keeps a source heading rename visible to the freshness check", () => {
+	const architecture = sidebarFor(example, new Map([["architecture", "Architecture"]]));
+	const renamed = sidebarFor(example, new Map([["architecture", "Track architecture"]]));
+
+	expect(
+		linksIn(architecture.items).find(({ slug }) => slug === "example/architecture")?.label,
+	).toBe("Architecture");
+	expect(linksIn(renamed.items).find(({ slug }) => slug === "example/architecture")?.label).toBe(
+		"Track architecture",
+	);
 });
 
 it("matches the sidebar committed in src/generated", () => {

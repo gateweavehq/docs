@@ -4,6 +4,7 @@ description: "Assign an issue to an AI agent and get a pull request back. Open s
 editUrl: "https://github.com/gateweavehq/agents/edit/main/README.md"
 source:
   product: "Gateweave Agents"
+  title: "Gateweave Agents"
   version: "v0.36.0"
   updatedAt: "2026-11-26T23:32:14Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/README.md"

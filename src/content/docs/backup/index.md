@@ -4,6 +4,7 @@ description: "Scheduled, encrypted backups of what your app keeps on Cloudflare,
 editUrl: "https://github.com/gateweavehq/backup/edit/main/README.md"
 source:
   product: "Gateweave Backup"
+  title: "Gateweave Backup"
   version: "main"
   updatedAt: "2026-11-18T14:41:58Z"
   url: "https://github.com/gateweavehq/backup/blob/main/README.md"

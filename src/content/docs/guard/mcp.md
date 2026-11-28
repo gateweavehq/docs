@@ -3,6 +3,7 @@ title: "MCP"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Guard"
+  title: "MCP"
   version: "v0.6.2"
   updatedAt: "2026-11-26T20:53:15Z"
   url: "https://github.com/gateweavehq/guard/blob/v0.6.2/docs/mcp.md"

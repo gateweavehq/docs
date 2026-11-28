@@ -3,6 +3,7 @@ title: "Mail architecture"
 editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Mail"
+  title: "Architecture"
   version: "v0.4.1"
   updatedAt: "2026-11-20T09:15:04Z"
   url: "https://github.com/gateweavehq/mail/blob/v0.4.1/docs/architecture.md"

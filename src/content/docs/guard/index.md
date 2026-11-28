@@ -3,6 +3,7 @@ title: "Gateweave Guard"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/README.md"
 source:
   product: "Gateweave Guard"
+  title: "Gateweave Guard"
   version: "v0.6.2"
   updatedAt: "2026-11-18T14:46:10Z"
   url: "https://github.com/gateweavehq/guard/blob/v0.6.2/README.md"

@@ -3,6 +3,7 @@ title: "Self-hosting Track"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Track"
+  title: "Self-hosting"
   version: "v0.51.1"
   updatedAt: "2026-11-26T22:59:45Z"
   url: "https://github.com/gateweavehq/track/blob/v0.51.1/docs/self-hosting.md"

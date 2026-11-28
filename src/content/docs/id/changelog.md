@@ -3,6 +3,7 @@ title: "ID changelog"
 editUrl: "https://github.com/gateweavehq/id/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave ID"
+  title: "Changelog"
   version: "v0.16.3"
   updatedAt: "2026-11-19T14:58:19Z"
   url: "https://github.com/gateweavehq/id/blob/v0.16.3/CHANGELOG.md"

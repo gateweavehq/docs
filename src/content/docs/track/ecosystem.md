@@ -3,6 +3,7 @@ title: "The Gateweave ecosystem"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/ecosystem.md"
 source:
   product: "Gateweave Track"
+  title: "The Gateweave ecosystem"
   version: "v0.51.1"
   updatedAt: "2026-11-20T14:55:28Z"
   url: "https://github.com/gateweavehq/track/blob/v0.51.1/docs/ecosystem.md"
