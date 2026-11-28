@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { satteri } from "@astrojs/markdown-satteri";
 import rehypeParse from "rehype-parse";
 import rehypeRemark from "rehype-remark";
@@ -33,6 +33,24 @@ const id: Repository = {
 	assets: new Set(),
 };
 const at = (path: string, from = track): Context => ({ from, path, all: [track, id] });
+
+describe("the landing page's product cards", () => {
+	it("covers every configured product", () => {
+		const page = readFileSync(new URL("../src/content/docs/index.mdx", import.meta.url), "utf8");
+		const products = JSON.parse(
+			readFileSync(new URL("../src/generated/sources.json", import.meta.url), "utf8"),
+		) as { key: string }[];
+		const expected = products.map((product) => product.key);
+		const cards = [...page.matchAll(/product\("([^"]+)"\)/g)].map((match) => match[1]);
+		expect(
+			cards,
+			"Update the hard-coded landing-page cards when scripts/products.ts gains or loses a product.",
+		).toEqual(expected);
+		for (const key of expected) {
+			expect(page).toContain(`href="/${key}/"`);
+		}
+	});
+});
 
 describe("llms.txt entry points", () => {
 	it("lists five to eight entry points with unique paths", () => {
