@@ -3,6 +3,7 @@ title: "Backup changelog"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Backup"
+  title: "Changelog"
   version: "main"
   updatedAt: "2026-11-18T09:04:29Z"
   url: "https://github.com/gateweavehq/backup/blob/main/CHANGELOG.md"

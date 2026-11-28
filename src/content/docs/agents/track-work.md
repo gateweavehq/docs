@@ -3,6 +3,7 @@ title: "Working on Gateweave Track issues"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/track-work.md"
 source:
   product: "Gateweave Agents"
+  title: "Working on Gateweave Track issues"
   version: "v0.36.0"
   updatedAt: "2026-11-20T12:26:53Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/track-work.md"

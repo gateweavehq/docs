@@ -3,6 +3,7 @@ title: "Turn meeting notes into issues"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/notes-to-issues.md"
 source:
   product: "Gateweave Track"
+  title: "Turn meeting notes into issues"
   version: "v0.51.1"
   updatedAt: "2026-11-26T21:54:13Z"
   url: "https://github.com/gateweavehq/track/blob/v0.51.1/docs/recipes/notes-to-issues.md"

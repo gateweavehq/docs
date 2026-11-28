@@ -3,6 +3,7 @@ title: "Connect an app"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/connect-an-app.md"
 source:
   product: "Gateweave ID"
+  title: "Connect an app"
   version: "v0.16.3"
   updatedAt: "2026-11-15T04:28:01Z"
   url: "https://github.com/gateweavehq/id/blob/v0.16.3/docs/connect-an-app.md"

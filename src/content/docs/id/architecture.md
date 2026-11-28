@@ -3,6 +3,7 @@ title: "ID architecture"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/architecture.md"
 source:
   product: "Gateweave ID"
+  title: "Architecture"
   version: "v0.16.3"
   updatedAt: "2026-11-19T14:51:29Z"
   url: "https://github.com/gateweavehq/id/blob/v0.16.3/docs/architecture.md"

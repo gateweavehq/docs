@@ -3,6 +3,7 @@ title: "Sign in to Outline with Gateweave ID"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/recipes/outline.md"
 source:
   product: "Gateweave ID"
+  title: "Sign in to Outline with Gateweave ID"
   version: "v0.16.3"
   updatedAt: "2026-11-06T23:43:27Z"
   url: "https://github.com/gateweavehq/id/blob/v0.16.3/docs/recipes/outline.md"

@@ -3,6 +3,7 @@ title: "Guard changelog"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Guard"
+  title: "Changelog"
   version: "v0.6.2"
   updatedAt: "2026-11-27T13:07:10Z"
   url: "https://github.com/gateweavehq/guard/blob/v0.6.2/CHANGELOG.md"

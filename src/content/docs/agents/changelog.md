@@ -3,6 +3,7 @@ title: "Agents changelog"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Agents"
+  title: "Changelog"
   version: "v0.36.0"
   updatedAt: "2026-11-27T09:48:51Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/CHANGELOG.md"

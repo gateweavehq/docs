@@ -3,6 +3,7 @@ title: "Triaging Gateweave Track issues"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/track-triage.md"
 source:
   product: "Gateweave Agents"
+  title: "Triaging Gateweave Track issues"
   version: "v0.36.0"
   updatedAt: "2026-11-20T15:04:49Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/track-triage.md"

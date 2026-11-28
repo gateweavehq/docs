@@ -3,6 +3,7 @@ title: "Gateweave Agents: product spec"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/spec.md"
 source:
   product: "Gateweave Agents"
+  title: "Gateweave Agents: product spec"
   version: "v0.36.0"
   updatedAt: "2026-11-16T00:01:07Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/spec.md"

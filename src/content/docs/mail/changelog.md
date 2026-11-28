@@ -3,6 +3,7 @@ title: "Mail changelog"
 editUrl: "https://github.com/gateweavehq/mail/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Mail"
+  title: "Changelog"
   version: "v0.4.1"
   updatedAt: "2026-11-27T10:16:02Z"
   url: "https://github.com/gateweavehq/mail/blob/v0.4.1/CHANGELOG.md"

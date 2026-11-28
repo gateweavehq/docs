@@ -3,6 +3,7 @@ title: "Memory"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/memory.md"
 source:
   product: "Gateweave Agents"
+  title: "Memory"
   version: "v0.36.0"
   updatedAt: "2026-11-15T03:40:14Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/memory.md"

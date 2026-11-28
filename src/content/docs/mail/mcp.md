@@ -3,6 +3,7 @@ title: "MCP and HTTP reference"
 editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Mail"
+  title: "MCP and HTTP reference"
   version: "v0.4.1"
   updatedAt: "2026-11-26T21:17:15Z"
   url: "https://github.com/gateweavehq/mail/blob/v0.4.1/docs/mcp.md"

@@ -3,6 +3,7 @@ title: "The OpenID conformance suite"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/conformance.md"
 source:
   product: "Gateweave ID"
+  title: "The OpenID conformance suite"
   version: "v0.16.3"
   updatedAt: "2026-11-06T03:53:14Z"
   url: "https://github.com/gateweavehq/id/blob/v0.16.3/docs/conformance.md"

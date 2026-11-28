@@ -198,6 +198,7 @@ for (const { product, repository, version, pageDates, files } of fetched) {
 			editUrl: `https://github.com/${OWNER}/${product.repo}/edit/main/${path}`,
 			source: {
 				product: product.name,
+				title: page.title,
 				version,
 				updatedAt: pageDates.get(path),
 				url: `https://github.com/${OWNER}/${product.repo}/blob/${version}/${path}`,

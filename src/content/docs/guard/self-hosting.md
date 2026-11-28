@@ -3,6 +3,7 @@ title: "Self-hosting Guard"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Guard"
+  title: "Self-hosting"
   version: "v0.6.2"
   updatedAt: "2026-11-26T20:53:15Z"
   url: "https://github.com/gateweavehq/guard/blob/v0.6.2/docs/self-hosting.md"

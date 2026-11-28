@@ -3,6 +3,7 @@ title: "Docker cloud sandboxes as a sandbox backend"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/docker-sandboxes.md"
 source:
   product: "Gateweave Agents"
+  title: "Docker cloud sandboxes as a sandbox backend"
   version: "v0.36.0"
   updatedAt: "2026-11-20T23:08:01Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/docker-sandboxes.md"

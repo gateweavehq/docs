@@ -3,6 +3,7 @@ title: "Track changelog"
 editUrl: "https://github.com/gateweavehq/track/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Track"
+  title: "Changelog"
   version: "v0.51.1"
   updatedAt: "2026-11-27T10:09:34Z"
   url: "https://github.com/gateweavehq/track/blob/v0.51.1/CHANGELOG.md"

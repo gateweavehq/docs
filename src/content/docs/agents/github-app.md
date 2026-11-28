@@ -3,6 +3,7 @@ title: "Connecting GitHub"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/github-app.md"
 source:
   product: "Gateweave Agents"
+  title: "Connecting GitHub"
   version: "v0.36.0"
   updatedAt: "2026-11-01T23:10:05Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/github-app.md"

@@ -3,6 +3,7 @@ title: "Deploying the Worker"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/deploy.md"
 source:
   product: "Gateweave Backup"
+  title: "Deploying the Worker"
   version: "main"
   updatedAt: "2026-11-18T09:04:29Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/deploy.md"

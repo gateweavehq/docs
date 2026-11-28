@@ -3,6 +3,7 @@ title: "Find where something is handled, from a repository's wiki"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/recipes/ask-the-wiki.md"
 source:
   product: "Gateweave Agents"
+  title: "Find where something is handled, from a repository's wiki"
   version: "v0.36.0"
   updatedAt: "2026-11-26T22:06:19Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/recipes/ask-the-wiki.md"
