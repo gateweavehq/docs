@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { satteri } from "@astrojs/markdown-satteri";
@@ -9,7 +9,7 @@ import remarkStringify from "remark-stringify";
 import { unified } from "unified";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { checkLlms } from "./llms.ts";
-import { entryPoints, entryPointsMarkdown, llmsNotes } from "./products.ts";
+import { entryPoints, entryPointsMarkdown, llmsNotes, products } from "./products.ts";
 import {
 	type Context,
 	convert,
@@ -36,6 +36,39 @@ const id: Repository = {
 	assets: new Set(),
 };
 const at = (path: string, from = track): Context => ({ from, path, all: [track, id] });
+
+function cardsIn(page: string): string[] {
+	return [...page.matchAll(/product\("([^"]+)"\)/g)].map((match) => match[1] ?? "");
+}
+
+function missingCards(page: string, keys: string[]): string[] {
+	const cards = cardsIn(page);
+	return keys.filter((key, index) => cards[index] !== key);
+}
+
+describe("the landing page's product cards", () => {
+	it("covers every configured product", () => {
+		const page = readFileSync(new URL("../src/content/docs/index.mdx", import.meta.url), "utf8");
+		const missing = missingCards(
+			page,
+			products.map((product) => product.key),
+		);
+		expect(
+			missing,
+			"Update the hard-coded landing-page cards when scripts/products.ts gains or loses a product.",
+		).toEqual([]);
+		for (const { key } of products) {
+			expect(page).toContain(`href="/${key}/"`);
+		}
+	});
+
+	it("fails when a product is added without regenerating the cards", () => {
+		const page = readFileSync(new URL("../src/content/docs/index.mdx", import.meta.url), "utf8");
+		expect(missingCards(page, [...products.map((product) => product.key), "newproduct"])).toEqual([
+			"newproduct",
+		]);
+	});
+});
 
 describe("llms.txt entry points", () => {
 	it("lists five to eight entry points with unique paths", () => {
