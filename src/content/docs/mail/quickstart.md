@@ -3,6 +3,7 @@ title: "Quickstart"
 editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Mail"
+  title: "Quickstart"
   version: "v0.4.1"
   updatedAt: "2026-11-26T23:17:29Z"
   url: "https://github.com/gateweavehq/mail/blob/v0.4.1/docs/quickstart.md"

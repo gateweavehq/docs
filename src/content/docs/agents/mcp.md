@@ -3,6 +3,7 @@ title: "MCP reference"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Agents"
+  title: "MCP reference"
   version: "v0.36.0"
   updatedAt: "2026-11-26T22:06:19Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/mcp.md"

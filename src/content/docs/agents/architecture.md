@@ -3,6 +3,7 @@ title: "Agents architecture"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Agents"
+  title: "Architecture"
   version: "v0.36.0"
   updatedAt: "2026-11-26T21:04:25Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/architecture.md"

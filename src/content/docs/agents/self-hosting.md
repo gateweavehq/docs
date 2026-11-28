@@ -3,6 +3,7 @@ title: "Self-hosting Agents"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Agents"
+  title: "Self-hosting"
   version: "v0.36.0"
   updatedAt: "2026-11-26T23:32:14Z"
   url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/self-hosting.md"

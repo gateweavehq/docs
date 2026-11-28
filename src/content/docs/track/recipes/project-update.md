@@ -3,6 +3,7 @@ title: "Write a project's weekly update from the board"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/project-update.md"
 source:
   product: "Gateweave Track"
+  title: "Write a project's weekly update from the board"
   version: "v0.51.1"
   updatedAt: "2026-11-26T21:54:13Z"
   url: "https://github.com/gateweavehq/track/blob/v0.51.1/docs/recipes/project-update.md"

@@ -3,6 +3,7 @@ title: "Repository format, version 1"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/format.md"
 source:
   product: "Gateweave Backup"
+  title: "Repository format, version 1"
   version: "main"
   updatedAt: "2026-11-12T18:37:41Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/format.md"

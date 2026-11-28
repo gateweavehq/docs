@@ -4,6 +4,7 @@ description: "An open-source, realtime issue tracker that runs on one Cloudflare
 editUrl: "https://github.com/gateweavehq/track/edit/main/README.md"
 source:
   product: "Gateweave Track"
+  title: "Gateweave Track"
   version: "v0.51.1"
   updatedAt: "2026-11-26T22:59:45Z"
   url: "https://github.com/gateweavehq/track/blob/v0.51.1/README.md"

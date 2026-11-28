@@ -3,6 +3,7 @@ title: "Self-hosting Mail"
 editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Mail"
+  title: "Self-hosting"
   version: "v0.4.1"
   updatedAt: "2026-11-26T23:17:29Z"
   url: "https://github.com/gateweavehq/mail/blob/v0.4.1/docs/self-hosting.md"
