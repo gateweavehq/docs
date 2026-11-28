@@ -1,11 +1,14 @@
-import { existsSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
 import { satteri } from "@astrojs/markdown-satteri";
 import rehypeParse from "rehype-parse";
 import rehypeRemark from "rehype-remark";
 import remarkGfm from "remark-gfm";
 import remarkStringify from "remark-stringify";
 import { unified } from "unified";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { checkLlms } from "./llms.ts";
 import { entryPoints, entryPointsMarkdown, llmsNotes } from "./products.ts";
 import {
 	type Context,
@@ -63,6 +66,85 @@ describe("llms.txt entry points", () => {
 
 	it("does not reuse the integration's own Notes heading", () => {
 		expect(llmsNotes).not.toMatch(/^## Notes\s*$/m);
+	});
+});
+
+describe("checkLlms", () => {
+	const headings = [
+		"## Recommended entry points",
+		"## Which file to use",
+		"## Documentation Sets",
+		"## Notes",
+	].join("\n");
+
+	let dist: string;
+	const writeBuilt = (path: string, contents: string) => {
+		mkdirSync(dirname(join(dist, path)), { recursive: true });
+		writeFileSync(join(dist, path), contents);
+	};
+
+	beforeEach(() => {
+		dist = mkdtempSync(join(tmpdir(), "llms-"));
+	});
+	afterEach(() => rmSync(dist, { recursive: true, force: true }));
+
+	it("accepts the expected headings in another order and an existing Markdown link", () => {
+		const reordered = [
+			"## Notes",
+			"## Recommended entry points",
+			"## Documentation Sets",
+			"## Which file to use",
+		].join("\n");
+		writeBuilt(
+			"llms.txt",
+			`${reordered}\n- [Track overview](https://docs.gateweave.com/markdown/track/index.md)\n`,
+		);
+		writeBuilt("markdown/track/index.md", "# Track\n");
+
+		expect(checkLlms(dist)).toEqual([]);
+	});
+
+	it("reports an indented duplicate heading, as Markdown parses it", () => {
+		writeBuilt("llms.txt", `${headings}\n   ## Notes\n`);
+
+		expect(checkLlms(dist)).toContain('llms.txt: duplicate H2 heading "Notes"');
+	});
+
+	it("reports a missing and an unexpected heading without depending on order", () => {
+		writeBuilt("llms.txt", `${headings.replace("## Notes", "## Other")}\n`);
+
+		expect(checkLlms(dist)).toEqual([
+			'llms.txt: missing H2 heading "Notes"',
+			'llms.txt: unexpected H2 heading "Other"',
+		]);
+	});
+
+	it("reports a missing linked Markdown copy", () => {
+		writeBuilt(
+			"llms.txt",
+			`${headings}\n- [Track overview](https://docs.gateweave.com/markdown/track/index.md)\n`,
+		);
+
+		expect(checkLlms(dist)).toEqual([
+			"llms.txt: linked Markdown copy is missing: /markdown/track/index.md",
+		]);
+	});
+
+	it("reads the destination apart from a link title", () => {
+		writeBuilt("llms.txt", `${headings}\n- [Track overview](/markdown/missing.md "Title")\n`);
+
+		expect(checkLlms(dist)).toEqual([
+			"llms.txt: linked Markdown copy is missing: /markdown/missing.md",
+		]);
+	});
+
+	it("reports an empty linked Markdown copy", () => {
+		writeBuilt("llms.txt", `${headings}\n- [Track overview](/markdown/track/index.md)\n`);
+		writeBuilt("markdown/track/index.md", "");
+
+		expect(checkLlms(dist)).toEqual([
+			"llms.txt: linked Markdown copy is empty: /markdown/track/index.md",
+		]);
 	});
 });
 

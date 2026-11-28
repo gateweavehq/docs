@@ -1,5 +1,8 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { toString as textOf } from "mdast-util-to-string";
+import { visit } from "unist-util-visit";
 
 const EXPECTED_H2 = [
 	"Recommended entry points",
@@ -15,24 +18,28 @@ export function checkLlms(dist: string): string[] {
 	if (!existsSync(path)) return ["llms.txt: missing from the build"];
 	const source = readFileSync(path, "utf8");
 	const problems: string[] = [];
+	const tree = fromMarkdown(source);
+	const headings: string[] = [];
+	const links: string[] = [];
+	visit(tree, (node) => {
+		if (node.type === "heading" && node.depth === 2) headings.push(textOf(node).trim());
+		if (node.type === "link") links.push(node.url);
+	});
 
-	const headings = [...source.matchAll(/^## (.+)$/gm)].flatMap((match) =>
-		match[1] === undefined ? [] : [match[1]],
-	);
-	if (JSON.stringify(headings) !== JSON.stringify(EXPECTED_H2)) {
-		problems.push(
-			`llms.txt: H2 headings are ${JSON.stringify(headings)}, expected ${JSON.stringify(EXPECTED_H2)}`,
-		);
+	const counts = new Map<string, number>();
+	for (const heading of headings) counts.set(heading, (counts.get(heading) ?? 0) + 1);
+	for (const [heading, count] of counts) {
+		if (count > 1) problems.push(`llms.txt: duplicate H2 heading "${heading}"`);
 	}
-	const seen = new Set<string>();
-	for (const heading of headings) {
-		if (seen.has(heading)) problems.push(`llms.txt: duplicate H2 heading "${heading}"`);
-		seen.add(heading);
+	for (const heading of EXPECTED_H2) {
+		if (!counts.has(heading)) problems.push(`llms.txt: missing H2 heading "${heading}"`);
+	}
+	for (const heading of counts.keys()) {
+		if (!EXPECTED_H2.includes(heading))
+			problems.push(`llms.txt: unexpected H2 heading "${heading}"`);
 	}
 
-	for (const match of source.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g)) {
-		const target = match[1]?.trim();
-		if (!target) continue;
+	for (const target of links) {
 		let url: URL;
 		try {
 			url = new URL(target, SITE);
@@ -41,7 +48,13 @@ export function checkLlms(dist: string): string[] {
 			continue;
 		}
 		if (!url.pathname.startsWith("/markdown/") || !url.pathname.endsWith(".md")) continue;
-		const relative = decodeURIComponent(url.pathname).slice(1);
+		let relative: string;
+		try {
+			relative = decodeURIComponent(url.pathname).slice(1);
+		} catch {
+			problems.push(`llms.txt: malformed link target "${target}"`);
+			continue;
+		}
 		const file = join(dist, relative);
 		if (!existsSync(file)) {
 			problems.push(`llms.txt: linked Markdown copy is missing: ${url.pathname}`);
