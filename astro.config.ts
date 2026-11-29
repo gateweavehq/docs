@@ -27,6 +27,7 @@ export default defineConfig({
 			logo: { src: "./src/assets/logo.svg", alt: "Gateweave" },
 			favicon: "/favicon.svg",
 			head: [
+				{ tag: "link", attrs: { rel: "describedby", href: `${site}/llms.txt` } },
 				{
 					tag: "link",
 					attrs: {
