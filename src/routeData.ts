@@ -1,4 +1,4 @@
-/** Adds the social card's meta tags to every page's head (Starlight already adds og:title, og:description, og:url and twitter:card). */
+/** Adds social card tags and, when available, a Markdown alternate to each page's head. */
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
 import { CARD_HEIGHT, CARD_WIDTH, cardPath } from "./social-card.ts";
 
@@ -13,4 +13,14 @@ export const onRequest = defineRouteMiddleware((context) => {
 		{ tag: "meta", attrs: { property: "og:image:alt", content: entry.data.title } },
 		{ tag: "meta", attrs: { name: "twitter:image", content: image } },
 	);
+	if (entry.data.source?.markdownUrl) {
+		head.push({
+			tag: "link",
+			attrs: {
+				rel: "alternate",
+				type: "text/markdown",
+				href: new URL(entry.data.source.markdownUrl, context.site).href,
+			},
+		});
+	}
 });
