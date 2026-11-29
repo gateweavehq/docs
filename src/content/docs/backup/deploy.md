@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Deploying the Worker"
   version: "main"
-  updatedAt: "2026-11-18T09:04:29Z"
+  updatedAt: "2026-11-28T22:48:17Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/deploy.md"
   markdownUrl: "/markdown/backup/deploy.md"
 ---
@@ -197,6 +197,22 @@ npx wrangler d1 execute my-backup --remote \
 
 `sent_to` lists where it went; it is empty when nothing is set up. An alert that couldn't go keeps
 its `error`, and the daily check sends it again for three days.
+
+### Reporting into Track
+
+Backup can also report into Track's sources and signals: one signal per source and kind for a
+failed backup, a failed restore test and a late backup, cleared by the next success. Connect a
+`backup` source in Track, put its events endpoint in `TRACK_EVENTS_URL` in `wrangler.jsonc`, and
+its key into the `TRACK_EVENTS_KEY` secret:
+
+```sh
+npx wrangler secret put TRACK_EVENTS_KEY   # the source key, gws_...
+```
+
+Both are optional together: unset, nothing is queued or sent. A wrong pair is ignored rather than
+stopping backups. Events name the source and step and quote no backed-up row, Track answer or key;
+the key goes only in the Authorization header. One that couldn't go is kept in the catalog's
+`track_signal` table and tried again by the daily check.
 
 ## Retention
 
