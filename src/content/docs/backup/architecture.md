@@ -5,12 +5,12 @@ source:
   product: "Gateweave Backup"
   title: "Architecture"
   version: "main"
-  updatedAt: "2026-11-28T22:48:17Z"
+  updatedAt: "2026-11-30T16:56:53Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/architecture.md"
   markdownUrl: "/markdown/backup/architecture.md"
 ---
 Gateweave Backup keeps copies of what an app on Cloudflare stores (D1 databases, Durable Objects'
-SQLite and R2 buckets today; KV is not built) somewhere a mistake or a bad deploy can't reach,
+SQLite, R2 buckets and KV namespaces) somewhere a mistake or a bad deploy can't reach,
 and, when a bucket at another provider is set, somewhere a lost account can't either. It encrypts
 them before they leave, keeps them under a retention policy, and tests that they restore.
 
@@ -79,7 +79,7 @@ the same account.
 ### Worker
 
 [deploy.md](/backup/deploy/) says how to set it up. Today it backs up D1, an app's Durable Objects
-through its `Backup` entrypoint, and R2 buckets, into one R2 bucket, with the catalog, the lock and
+through its `Backup` entrypoint, R2 buckets and KV namespaces, into one R2 bucket, with the catalog, the lock and
 retention, and copies them to a bucket at another provider when one is set. What it doesn't have
 is at this section's end.
 
@@ -87,7 +87,7 @@ is at this section's end.
   data and the key never pass through Gateweave. A hosted version would hold a token for every
   customer's account. That makes it a target, so it comes later, if at all.
 - **Sources through bindings,** not API tokens: a D1 binding per database, an R2 binding per bucket,
-  and a service binding to the `Backup` entrypoint of an app whose Durable Objects hold its data.
+  a KV binding per namespace, and a service binding to the `Backup` entrypoint of an app whose Durable Objects hold its data.
   Track, Agents and Mail each offer one, and [app-entrypoint.md](/backup/app-entrypoint/) says how
   another app does.
 - **An app's objects through the app.** A Worker can't open another Worker's Durable Objects, so
@@ -108,6 +108,12 @@ is at this section's end.
   step, streamed into chunks, each at `files/<key>`, and the commit adds `bucket.json`, which lists
   every object with its metadata. One deleted after it was listed is left out. A newest snapshot
   that doesn't open is no help, so then every object is read again.
+- **A namespace makes one snapshot too.** A step lists 200 keys with their expirations, then the
+  next page starts from KV's cursor. Values are streamed five keys to a step. KV has no version or
+  point-in-time read, so every run reads all values and copies a changing namespace as KV answers.
+  Steps seal their results before Workflows persists them. Each value uses a file named for the hash
+  of its key. The commit adds `kv.json` with the original keys, expirations and metadata. A key deleted
+  after it was listed is left out.
 - **Cloudflare Workflows** run each backup, one source after another: start, lock, back up, record,
   prune, test when due, copy when set, finish. Steps are durable and retried, so a run that stops resumes at the step it was on,
   and a failed source doesn't stop the others. The Workflow's own `schedules` start a run each night;
@@ -117,13 +123,16 @@ is at this section's end.
   ([deploy.md](/backup/deploy/)). It describes the bucket and never replaces it.
 - **A lock per source.** Pruning deletes the chunks no manifest names, so it must never meet a run
   that has found a chunk stored and not yet written its manifest. A run takes the source's lock
-  before its first write and gives it back after its last; one that dies frees it after 12 hours.
+  before its first write and gives it back after its last; one that dies frees it 12 hours after
+  its last renewal.
   A run that finds the lock held fails that source at once, saying another run is backing it up,
   writes nothing and leaves the lock with its holder; its other sources go on, and the run ends
-  as failed and alerts. The lock is all that keeps runs apart. The Workflow had a limit of one
-  instance at a time as well, from 2026-11-14 to 2026-11-18: scheduled instances never counted
-  towards it, and under it every run started by hand stayed queued for good while nothing else
-  ran, so it went.
+  as failed and alerts. A run renews the lease at the start of every step that reads, writes or deletes repository or
+  vault data, including before pruning and copying. If its lease has already expired or another run
+  holds the lock, the source fails instead of writing or pruning. The lock is all that keeps runs apart. The Workflow
+  had a limit of one instance at a time as well, from 2026-11-14 to 2026-11-18: scheduled instances
+  never counted towards it, and under it every run started by hand stayed queued for good while
+  nothing else ran, so it went.
 - **Retention:** the newest snapshot, then 7 daily, 4 weekly and 12 monthly by default. Pruning
   forgets manifests first, then deletes the chunks nothing points to. The snapshot a run just made
   always stays.
@@ -134,7 +143,7 @@ is at this section's end.
   table against the dump, and rolls the rows back. A snapshot of an app's objects is tested a dump
   at a time, each into an empty database. A bucket's has no dump: each object's file is read
   through, a chunk at a time, and checked, and `bucket.json` must list exactly the files there are,
-  at their sizes. It runs after the prune and under the lock, so
+  at their sizes. A namespace's snapshot is checked the same way against `kv.json`. It runs after the prune and under the lock, so
   it also proves the prune kept what the snapshot needs. A failed test fails the run but keeps the
   backup, and the catalog says why.
 - **A restore test keeps no copy.** Only the empty tables are ever committed, and they are deleted
@@ -161,7 +170,9 @@ is at this section's end.
   one that asks for it (`"alert": true`). The Worker's own cron checks each morning, six hours after
   the nightly run, that every source's newest backup started in the last 26 hours and hasn't been
   going for over 5, and alerts if not: that catches the runs that never got far enough to send their
-  own. An alert goes by email through Email Service's binding, as text and as an HTML card with no
+  own. If `SOURCES` itself can't be read, the run and the morning check alert that setting instead;
+  the check still retries earlier alerts before its cron fails. An alert goes by email through
+  Email Service's binding, as text and as an HTML card with no
   images or links to load, and to a webhook signed as Standard
   Webhooks signs one, whichever are set up. It is written to the catalog under its key
   (`run:<instance>` or `late:<day>`) before it is sent and marked when it has gone, so a retried step
@@ -172,7 +183,7 @@ is at this section's end.
   events: one signal per source and kind (`backup-failed`, `restore-test-failed`, `backup-late`),
   cleared by the next success. The catalog's `track_signal` table holds what is queued or sent, and
   the events quote no rows, secrets or answers from Track.
-- **Not built:** KV sources; a page that shows the catalog, so the Worker answers no requests and
+- **Not built:** a page that shows the catalog, so the Worker answers no requests and
   the catalog is read with Wrangler; an MCP server for agents to list and check backups; and a
   Deploy to Cloudflare button, since the Worker's configuration is in `apps/worker` and names its
   sources by hand. [deploy.md](/backup/deploy/#what-it-cant-do-yet) has the limits of what is built.
@@ -213,9 +224,9 @@ is at this section's end.
 - **Restore tests in a Durable Object, not in memory.** A WebAssembly SQLite in the Worker would
   keep everything in memory, but it isn't the SQLite D1 runs, with D1's limits. A Durable Object's
   is, so a statement D1 would refuse fails the test too, and rolling the rows back keeps the data out
-  of its storage. The rows go in inside one synchronous transaction, which can't wait for the
-  bucket, so the test reads the dump first and holds it once, as the chunks it was stored in,
-  turning one line at a time into SQL.
+  of its storage. The first pass checks the dump's hash and collects schema information and counts.
+  The second pass streams the authenticated chunks into one transaction and rolls it back after
+  checking foreign keys and row counts. Each pass decodes one line at a time.
 - **Pages checked by `total_changes()`, not one read streamed out of the app.** An app's object
   could read everything at one moment and stream it out, past the 32 MiB a call returns, but it
   would hold the whole dump in memory beside its own work, and an object that runs out of memory
