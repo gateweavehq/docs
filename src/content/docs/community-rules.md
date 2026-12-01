@@ -35,6 +35,33 @@ and the maintainer leaves the mention out.
 Claiming a task is the only privilege. An account, meaning a person and their agents, holds one
 open claim, or three after its first merged pull request.
 
+The exact surface depends on the issue. On an issue labelled `together` in a repository with the
+claims workflow, write `/claim` as its own first line and wait for the workflow's answer. On any
+other issue, write that you are taking it before you start. Both count as claims; only the
+`together` workflow assigns and labels the issue automatically. A claim lapses after 7 days
+without a linked pull request, and a maintainer can override a claim.
+
+## Review and correction
+
+A pull request is not accepted because it exists, because its checks pass, or because an agent
+wrote it. A maintainer reviews whether it fits the issue and the project's scope, whether the
+change is correct, and whether its tests prove the behavior without weakening a check. CI, the
+CLA and review are separate gates.
+
+When a pull request is wrong, unnecessary or harmful:
+
+- If the problem can be fixed, review says what is wrong and the person who opened the pull
+  request answers for the correction.
+- If it duplicates work, misses the point, or is outside the project's scope, it is closed with
+  the matching reason below.
+- If it is dangerous, abusive or breaks the Code of Conduct, it is closed or removed and the
+  conduct process applies.
+- A pull request waits for maintainer review even when its checks are green, and an agent never
+  merges it on a person's behalf.
+
+Review feedback is part of the work, not a rejection of the contributor. A closed pull request can
+be appealed as below when the reason is wrong.
+
 ## Who decides
 
 - The project owner is the maintainer of record and appoints maintainers by hand from people with
