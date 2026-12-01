@@ -46,7 +46,9 @@ without a linked pull request, and a maintainer can override a claim.
 A pull request is not accepted because it exists, because its checks pass, or because an agent
 wrote it. A maintainer reviews whether it fits the issue and the project's scope, whether the
 change is correct, and whether its tests prove the behavior without weakening a check. CI, the
-CLA and review are separate gates.
+CLA and review are separate gates. On a contributor's first pull request, GitHub can hold CI for
+maintainer approval; that wait is a platform anti-abuse gate, not a failing check or a judgment of
+the work.
 
 When a pull request is wrong, unnecessary or harmful:
 
