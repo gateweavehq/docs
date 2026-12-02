@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Deploying the Worker"
   version: "main"
-  updatedAt: "2026-11-29T18:01:57Z"
+  updatedAt: "2026-12-01T22:55:32Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/deploy.md"
   markdownUrl: "/markdown/backup/deploy.md"
 ---
@@ -54,7 +54,8 @@ npx wrangler r2 bucket lock add my-backup keep-30-days "" --retention-days 30
 ```
 
 Retention still runs under a lock. What it would delete before the lock allows is left for a later
-run, and the catalog counts it as held.
+run, and the catalog counts it as held. Only the store's explicit lock refusal counts that way: a
+permission or transient failure fails the run instead.
 
 ## 3. The sources
 

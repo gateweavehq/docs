@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Architecture"
   version: "main"
-  updatedAt: "2026-11-30T16:56:53Z"
+  updatedAt: "2026-12-01T22:55:32Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/architecture.md"
   markdownUrl: "/markdown/backup/architecture.md"
 ---
@@ -121,6 +121,10 @@ is at this section's end.
 - **A D1 catalog** of runs, snapshots, locks, restore tests, copies and alerts is where the daily
   check and the alerts read from, and what an owner asks with `wrangler d1 execute`
   ([deploy.md](/backup/deploy/)). It describes the bucket and never replaces it.
+- **Only a lock refusal is held.** R2's `10069` and S3's `409 ObjectLockedByBucketPolicy` mean a
+  bucket lock still keeps an object, and only those refusals are counted as held. A transient
+  failure, a permission error or a bug is thrown again, so the step retries and a lasting failure
+  fails the run instead of looking like retention.
 - **A lock per source.** Pruning deletes the chunks no manifest names, so it must never meet a run
   that has found a chunk stored and not yet written its manifest. A run takes the source's lock
   before its first write and gives it back after its last; one that dies frees it 12 hours after
