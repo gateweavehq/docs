@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/ecosystem.md"
 source:
   product: "Gateweave Track"
   title: "The Gateweave ecosystem"
-  version: "v0.51.1"
-  updatedAt: "2026-11-20T14:55:28Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.51.1/docs/ecosystem.md"
+  version: "v0.52.1"
+  updatedAt: "2026-11-30T00:28:23Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/ecosystem.md"
   markdownUrl: "/markdown/track/ecosystem.md"
 ---
 > **Status:** The product table shows where each product stands. The sections that follow also
@@ -44,6 +44,8 @@ Every product follows the same principles as Track:
 | **Backup** | D1, Durable Object and R2 backups, encrypted and restore-tested   | In use, pre-release ([docs](https://docs.gateweave.com/backup/))           |
 | **CRM**    | Contacts, companies and deals                                     | Proposed                                                                   |
 | **ERP**    | Invoicing, inventory and orders, one module at a time             | Later                                                                      |
+
+For Track's built-in rules and external workflow templates, see the [automation guide](/track/automation/).
 
 ## Shared platform
 

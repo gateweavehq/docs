@@ -30,15 +30,18 @@ export const products: Product[] = [
 		summary:
 			"A realtime issue tracker on one Cloudflare Worker, with a local copy that works offline and AI agents as members.",
 		groups: {
-			concepts: ["ecosystem", "roadmap", "architecture"],
-			guides: ["self-hosting", "recipes"],
-			reference: ["mcp"],
+			concepts: ["ecosystem", "roadmap", "architecture", "external-writes"],
+			guides: ["self-hosting", "automation", "recipes"],
+			reference: ["mcp", "agent-workflows"],
 		},
 		labels: {
 			ecosystem: "The Gateweave ecosystem",
 			"recipes/notes-to-issues": "Meeting notes into issues",
 			"recipes/project-update": "Weekly project update",
 			"recipes/triage-intake": "Triage an intake",
+			"automation/make": "Make",
+			"automation/n8n": "n8n",
+			"automation/zapier": "Zapier",
 		},
 	},
 	{
