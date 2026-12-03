@@ -8,6 +8,58 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Track
 
+- 2026-12-02 · [v0.52.1](https://github.com/gateweavehq/track/releases/tag/v0.52.1)
+
+  - **The protocol stays at 33**, and there is no workspace or D1 migration.
+  - **`SECRETS_KEY` is still optional.** Without it nothing changes: webhook secrets are stored in
+    plaintext as before 0.52.0, and deliveries work as usual.
+  - **If you set it**, use 32 random bytes as base64 (`openssl rand -base64 32`). A malformed or
+    short `SECRETS_KEY` or `SECRETS_KEY_PREVIOUS` now stops sealing with a clear error in the logs,
+    instead of keeping plaintext: webhook create and rotate refuse, and deliveries wait until you
+    fix the key. Seals made under 0.52.0 still open.
+  - **Rotating the key:** put the current key in `SECRETS_KEY_PREVIOUS` before or together with the
+    new `SECRETS_KEY` (each `secret put` deploys on its own), wait at least 24 hours so every
+    workspace wakes and seals again, then delete `SECRETS_KEY_PREVIOUS`. A lost key means rotating
+    every webhook's secret. See "Sealing webhook signing secrets" in `docs/self-hosting.md`.
+  - **Rolling back to 0.52.0** works, but there a malformed key counts as unset again.
+
+- 2026-12-02 · [v0.52.0](https://github.com/gateweavehq/track/releases/tag/v0.52.0)
+
+  - **The protocol goes from 31 to 33.** Open tabs reload and sync again. Unsent changes survive
+    and are sent after the reload.
+  - **Four workspace migrations** run on their own when each workspace wakes:
+    - `0043_rules`: the `rules` and `rule_logs` tables.
+    - `0044_agent_issue_edits`: the journal of agents' direct edits that an undo reads.
+    - `0045_activity_undo`: an `undo` column on activities.
+    - `0046_webhook-secret-start`: a `secret_start` column on webhooks, filled from each secret.
+  - **Three D1 migrations.** `pnpm run deploy` applies them before the new code goes live:
+    - `0018_tired_sandman`: the `machine_client` table of machine readers.
+    - `0019_external-mcp-audit`: the `external_mcp_audit` table and its indexes.
+    - `0020_external-mcp-audit-prune-index`: an index on `external_mcp_audit` by time.
+  - **Check your Turnstile keys before you update.** If `TURNSTILE_SITE_KEY` or
+    `TURNSTILE_SECRET_KEY` is one of Cloudflare's published test keys, this version refuses every
+    request. Put a real widget's keys there, or remove both, which closes the request forms.
+  - **Set `SECRETS_KEY`** (optional; `openssl rand -base64 32`, as a secret) so webhook signing
+    secrets are sealed in each workspace's database. Keep a replaced key as `SECRETS_KEY_PREVIOUS`
+    until workspaces have woken and been sealed again. Without `SECRETS_KEY`, Track keeps the
+    previous plaintext-at-rest behavior. Secrets stored before this change remain in older backups,
+    so rotate webhook secrets if those backups are not trusted. Keep the key: if it is lost or
+    removed, sealed secrets cannot be opened, and each webhook needs a new secret.
+  - **New optional settings**, all off when unset:
+    - `ID_ISSUER`: Gateweave ID's issuer; turns on machine readers, with `BETTER_AUTH_URL`.
+    - `MCP_CIMD_CLIENT_IDS`, `MCP_CIMD_ADVERTISE` and the `MCP_CIMD_TRANSPORT` binding: the client
+      metadata pilot. See `docs/self-hosting.md`.
+    - `EXTERNAL_MCP`: `1` serves `/mcp/external`. Leave it unset outside staging.
+    - `GATEWEAVE_ENVIRONMENT`: `local` and `staging` allow Turnstile's test keys; anything else,
+      including unset, is production. Leave it unset on your own deployment.
+  - **The `/mcp/external` grant cleanup** matters only before you turn `EXTERNAL_MCP` on. Review
+    the dry run of `scripts/external-grant-cleanup.mjs` first, then run it again with
+    `--execute --confirm <env>`. See `docs/mcp.md`.
+  - **Rolling back to 0.51.1** works for the database, since it ignores the new tables and columns,
+    but rules stop firing and the undo goes away. Once `SECRETS_KEY` has sealed a workspace's
+    webhook secrets, 0.51.1 signs deliveries with the sealed text and receivers refuse them; roll
+    forward instead, or give each webhook a new secret after rolling back.
+
 - 2026-11-27 · [v0.51.1](https://github.com/gateweavehq/track/releases/tag/v0.51.1)
 
   No migration, variable or secret. Deploy as usual.
@@ -30,16 +82,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     They add the repository to signals and fill it in for attempts claimed before.
   - **Rolling back to 0.49.0** works, since it ignores the new column. Attempts claimed meanwhile
     have no repository after you update again, so the filter leaves them out.
-
-- 2026-11-25 · [v0.49.0](https://github.com/gateweavehq/track/releases/tag/v0.49.0)
-
-  - **Nothing to do.** There is no protocol, migration or setting change. Rolling back to 0.48.0
-    only takes the page away.
-
-- 2026-11-25 · [v0.48.0](https://github.com/gateweavehq/track/releases/tag/v0.48.0)
-
-  - **Nothing to do.** There is no protocol, migration or setting change, and rolling back to
-    0.47.1 only takes the row and the lookup away.
 
 [Full Gateweave Track changelog](/track/changelog/)
 

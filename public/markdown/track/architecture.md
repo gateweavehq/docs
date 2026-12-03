@@ -224,10 +224,16 @@ so it refuses to invite anyone as an agent or to give the role to anyone; only t
 plugin does. Code that decides what a role may do asks `isAdminRole` (in `packages/protocol`)
 rather than comparing with `member`, so an agent can never be taken for an admin.
 
-An invitation is for one email address and lasts seven days. Its link is `/invite/:id`. When email
-is on and the admin has verified their own address, Track emails the link (see
-[Email](#email)). Otherwise, the admin copies the link and sends it themselves. Accepting requires
-being signed in with the invited address; Better Auth checks that.
+An invitation is for one email address and lasts seven days. Its link is `/invite#id`: the bearer
+id stays in the fragment, which no request carries. The browser keeps one short-lived handoff per
+invitation in local storage while sign-in or verification leaves the page, binds that return with a
+random flow name rather than the bearer id, and clears only the matching handoff when the invitation
+is answered.
+An ordinary sign-out, signing out everywhere or deleting the account clears every handoff; the
+invite page's account-switch sign-out keeps them so the invited person can come back. Links made
+before this form, `/invite/:id`, still open until their invitations expire. When email is on and the admin has verified their own address, Track emails the
+link (see [Email](#email)). Otherwise, the admin copies the link and sends it themselves. Accepting
+requires being signed in with the invited address; Better Auth checks that.
 
 Where sign-up is open, which is the default, anyone can sign up with any address, so being signed
 in with the invited address proves nothing by itself. Where email is on, accepting also requires a verified address
@@ -758,6 +764,37 @@ The daily cron also deletes clients that were registered without a user (dynamic
 are over a day old, and have no consent and no refresh token still valid, because anyone can
 register one (`db/prune.ts`).
 
+#### External MCP façade
+
+`/mcp/external` is a separate read-only façade for outside AI applications, served only when
+`EXTERNAL_MCP` is `1` (staging, not production). It reuses the OAuth issuer and consent rows but
+requires the narrower `track:external-read` scope. Better Auth's post-login step sends the person
+to `/oauth/workspace`; the chosen workspace id becomes the consent's reference id, so the consent,
+the access token claim and every refresh of it stay tied to that one workspace. The façade looks
+the reference up for the exact `consent_id` in the token and uses the same workspace pinning as an
+agent key. Membership is still checked on every call; after a removal the grant check answers
+`401`, and the token endpoint refuses the refresh as invalid.
+
+An authorization request that omits `scope` receives the operator scope set, never the union a
+client stored while registering for both resources. The external resource's allowed scopes omit
+`profile` and `email`, so even a client that asks for them receives only the external read grant at
+this audience. Token issuance fails closed when an external grant has no workspace reference id;
+refreshing keeps the reference of the approval it is rotating rather than choosing the person's
+newest consent for the client.
+
+The façade registers only `list_workspaces`, `search_issues` and `get_issue`, no prompts or write
+tools. Registration is the enforcement point for tool visibility, and the tools still enforce
+their own schemas and pagination caps. A wrapping WorkspaceAccess pseudonymizes member email
+addresses before the shared read tools format them. Each accepted call is pre-written to D1's
+`external_mcp_audit` table and then marked success, error or refused; the row carries actor,
+client, consent, the verified pinned workspace, a fixed tool category, canonical-input hash,
+outcome and timestamps, never payloads. The daily prune closes a row still `started` after five
+minutes as an error before the thirty-day deletion. Unregistered tools are only the fixed
+`hidden-tool` category, even when their requested input names another workspace. The durable rate limiter
+applies per-client/person and per-client/workspace quotas. OAuth client,
+grant, key and sync internals remain authoritative in their existing tables; the façade adds no
+second source of truth.
+
 Each tool call resolves the workspace slug to the caller's membership in D1, as the sync gateway
 does, and then reads or mutates through the Durable Object's RPC (see
 [Server-side clients](#server-side-clients)). A workspace the caller does not belong to is
@@ -786,6 +823,17 @@ large file's bytes.
 
 The panel tools are `open_panel`, `submit_position` and `get_panel`. Their visibility rules and
 reveal timing are described in [Panels](#panels).
+
+**Machine readers.** When `ID_ISSUER` names a Gateweave ID issuer, `/mcp` also accepts a
+client-credentials token that ID signed for a machine client. The gateway checks it against ID's public
+JWKS, the exact issuer and this `/mcp` audience, and wants its `track:read` scope. The token's
+public client id must be in the workspace's `machine_client` rows, which its admins manage under
+Settings, Agents ("Machine readers"); no row is the same invalid-token answer as a bad signature,
+and removing the row ends access even before the token expires. One client id can be added to more
+than one workspace. The caller has no member row: it gets only the read tools that do not need one,
+and direct calls to write tools are refused with `403` naming `track:read` before dispatch.
+`get_panel` is left out because reading a panel upserts the caller as a member. OAuth tokens and
+agent keys are unchanged.
 
 Tokens must name one canonical URL, so the endpoint, and the authorization server, exist only
 when `BETTER_AUTH_URL` pins the base URL. Without it `/mcp` answers `404`.
@@ -1175,6 +1223,14 @@ and a delta whose `from` is beyond its version plus one means it missed somethin
    everyone else's subscriptions and inbox. Archived issues are slim, without their comments,
    activity, proposals and pull requests (see [Archive](#archive)). It is served over HTTP so it can be compressed and
    fetched in parallel with the socket.
+   The object captures one oplog version and encodes the body in one synchronous transaction.
+   It consumes each ordered SQL cursor before returning any bytes. Later writes leave the
+   captured body intact, and the socket catches up from its version. Bodies up to 1 MiB stay
+   in memory. Larger bodies use chunks up to 64 KiB in transient object key-value storage,
+   outside the SQL tables copied by backup and jurisdiction moves. The object limits concurrent
+   captures and caps spills per member. Progress renews the idle deadline. EOF, cancellation,
+   a sealed move, or an object restart reclaims stored chunks. A full capture slot returns `503`
+   with `Retry-After`.
 2. The client opens the socket and sends `hello { protocol, clientId, since: snapshot.version }`.
 3. The server streams any ops after `since` as `delta` messages, then `ready { version }`. From
    then on the socket receives every new op live.
@@ -1247,6 +1303,38 @@ without waking a hibernated Durable Object.
   on its own. The replica rebuilds its visible state when it is read, not on every change, and
   the client tells its subscribers once per animation frame. A burst of a thousand answers
   replays the pending mutations and re-renders a few times, not a thousand.
+
+### Rules
+
+A rule watches the workspace's writes and answers them, inside the same write
+(`packages/sync-server/src/rules.ts` and `packages/sync-server/src/mutations.ts`'s `fireRules`):
+after `applyMutation` has applied a mutation, each event it produced is checked against every
+enabled rule's trigger and conditions, and a matching rule's actions are applied as the rule's
+own actor (`rule:<id>`), in the same transaction. A rule therefore never fires halfway, and what
+it does is part of the write the person sees applied. Rules run only in the mutation path:
+writes the server makes itself, such as cycle automation and recurring templates, do not trigger
+them, so the deployment's own machinery cannot loop them.
+
+- **A rule never starts a run itself.** The only way a rule puts an agent to work is assigning
+  the issue to an agent member, from which the agent decides on its own. A rule is a member of no
+  team and is not in `members`; its actor id is made from its id, and the mutation handlers are
+  given a pseudo-member that proposes nothing and may do what a member may, so a rule's write is
+  validated exactly like a person's.
+- **What a firing does is validated before any of it applies** (`validateAction`), so a firing
+  either happens whole or not at all. An unexpected failure inside it is caught and logged as
+  `failed` without rolling back the person's write that caused it.
+- **Chains are cut at depth 3** (`MAX_RULE_DEPTH`): a firing's events are evaluated again, so a
+  rule may set off another, and a rule may even retrigger itself, but only until the cut, which
+  is logged as a `skipped` entry with the detail `depth`.
+- **Brakes.** Each firing records its time in the rule's `fireTimes` (server-only, never synced).
+  A rule that fires 50 times in an hour pauses itself (`enabled` goes false, which syncs, so the
+  person sees it in the rules list), and a workspace whose rules fire 500 times in an hour pauses
+  them all; both record a `paused` log entry. A paused rule is switched back on by a person
+  through `rule.update`.
+- **The log** (`rule_logs` table, synced like any entity) keeps each firing's outcome — `fired`,
+  `skipped` with the reason (`conditions`, `depth`, the brakes) or `failed` with what went wrong —
+  capped at the newest 100 entries per rule, pruned as entries are written. Deleting a rule
+  deletes its log in the same write.
 
 ### Server-side clients
 
@@ -1862,6 +1950,17 @@ removed. To keep the history readable:
 - The creation itself is not stored. The UI shows it from the issue's `creatorId` and
   `createdAt`, so issues older than activity still start their history correctly.
 
+A person can confirm undoing one priority or estimate entry from a direct agent patch limited
+to those fields. Before recording an eligible original as its own entry, the server checks
+whether a rule would answer the update or a webhook would queue it. Other direct edits keep
+the usual history merging. The replica compares the original write's version with the last
+confirmed write version of that field, so a later write to the same field makes Undo unavailable.
+The client sends the activity and issue IDs. The workspace looks up the original value in its
+private journal and checks the current field's exact version and client id. The undo expires
+after 30 days and applies only to live, unarchived issues. The reversal follows the ordinary
+issue update path under the person's name. Both entries stay distinct in the history, and the
+replica waits for the server's result.
+
 Deleting an issue sends delete ops for its comments, activity and proposals ahead of the issue's
 own, so clients drop them together. Deleting a label records nothing, and entries about it read
 as "a deleted label".
@@ -1904,19 +2003,27 @@ workspace's files are one prefix in the bucket.
   tricks. An id in use is refused, so a file never changes under its link.
 - **An agent uploads to an address it is given.** An agent working over MCP has no session, so
   the `attach_file` tool, after checking the caller's membership as every tool does, hands it an
-  upload address: the file's path with `?upload=<token>`. The token is signed with
+  upload address: the file's path, and the token separately in `uploadHeaders`. The token travels
+  in the `X-Track-Upload` header rather than the URL, so request logs do not write it down with the
+  path. It is signed with
   `BETTER_AUTH_SECRET` under a key of its own purpose (`track-file-upload`, through HKDF, as the
   undo token's is) and names the workspace, a new file id, the cleaned name, the type, the size,
-  the member who asked and an expiry ten minutes out. A `PUT` that carries one reads no cookies
-  and needs no Origin: it is refused with 403 when the signature, the expiry or the path fails,
-  with 400 when its length is not the size, with 404 when D1 no longer has the member in the
-  workspace, and with 413 past 25 MB or the quota, as people's uploads are. The file is stored
+  the member who asked, what they asked with and an expiry ten minutes out. That is the id of the
+  agent key, or the id of the one OAuth consent the access rested on together with the expiry of
+  the access credential, which Track's keys and consents do not have of their own. A `PUT` that
+  carries one reads no cookies and needs no Origin: it is refused with 403 when the signature, the
+  expiry or the path fails, with 400 when its length is not the size, with 413 past 25 MB or the
+  quota, as people's uploads are, and with 404 when D1 no longer has the member in the workspace,
+  no longer has that key (revoked, or its agent deleted), no longer has that very consent (taken
+  back, even if the person allowed the same client again, which is a new consent) or the
+  credential has expired. A token left in the old `?upload=` query parameter is refused rather
+  than read. All of these are the same answer as for a removed member. The file is stored
   with the token's type and `uploadedBy` its member, so a second upload to the address gets 409.
   A `PUT` with a token is never taken on a session's word, and one without a token is a
   session's upload as before. The tool also returns `attachmentMarkdown`, which the agent puts in
-  a description or comment: an image shows in place, and other files, a video among them, are a
-  link that opens and plays in a tab of its own. The demo and a deployment without a bucket hand
-  out no addresses.
+  a description or comment: an image shows in place, a video plays in place (its link's title
+  carries the type that Markdown itself cannot), and other files are a link. The demo and a
+  deployment without a bucket hand out no addresses.
 - **An upload belongs to whoever stored it.** Members see a link before its file is up, so the
   gateway stores a file with R2's conditional put (`If-None-Match: *`): of uploads to one id, only
   the first is kept, however close together they come. The object records `uploadedBy`, and an

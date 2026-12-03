@@ -120,6 +120,11 @@ The seed prints the sample accounts to sign in with. You can also sign up with a
 password and create a workspace from scratch. To enable "Sign in with GitHub", uncomment and
 fill in `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.dev.vars`.
 
+## Automate work
+
+Preview a built-in issue rule or file issues from external workflows with the
+[automation guide and n8n, Zapier and Make templates](/track/automation/).
+
 ## Connect an AI agent
 
 Track is an [MCP](https://modelcontextprotocol.io) server. An agent connects to `/mcp`, sends you
@@ -210,19 +215,25 @@ Read [docs/architecture.md](/track/architecture/) for how sync, auth and storage
 [docs/roadmap.md](/track/roadmap/) for what comes next, and [CHANGELOG.md](/track/changelog/) for what
 each release changed.
 
+## Sponsors
+
+[![Gateweave sponsors](https://gateweave.com/sponsors.svg)](https://gateweave.com/sponsors)
+
+Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.com/sponsors/xgame92); public sponsors are listed on [Gateweave's sponsors page](https://gateweave.com/sponsors).
+
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/track/blob/v0.51.1/CONTRIBUTING.md) and our
-[Code of Conduct](https://github.com/gateweavehq/track/blob/v0.51.1/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
-[AGENTS.md](https://github.com/gateweavehq/track/blob/v0.51.1/AGENTS.md). Questions and ideas go to [GitHub Discussions](https://github.com/gateweavehq/track/discussions).
-Report security issues privately, as described in [SECURITY.md](https://github.com/gateweavehq/track/blob/v0.51.1/SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/track/blob/v0.52.1/CONTRIBUTING.md) and our
+[Code of Conduct](https://github.com/gateweavehq/track/blob/v0.52.1/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
+[AGENTS.md](https://github.com/gateweavehq/track/blob/v0.52.1/AGENTS.md). Questions and ideas go to [GitHub Discussions](https://github.com/gateweavehq/track/discussions).
+Report security issues privately, as described in [SECURITY.md](https://github.com/gateweavehq/track/blob/v0.52.1/SECURITY.md).
 
 ## License
 
 Copyright © 2026 Yiğit Tanrıverdi.
 
-Gateweave Track is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/track/blob/v0.51.1/LICENSE). You can
+Gateweave Track is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/track/blob/v0.52.1/LICENSE). You can
 self-host, use and modify Track freely. If you run a modified version as a network service, you must
 make your changes available to its users under the same license.
 
-Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/track/blob/v0.51.1/CLA.md).
+Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/track/blob/v0.52.1/CLA.md).

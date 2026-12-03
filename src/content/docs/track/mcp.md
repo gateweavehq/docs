@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Track"
   title: "MCP reference"
-  version: "v0.51.1"
-  updatedAt: "2026-11-26T21:54:13Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.51.1/docs/mcp.md"
+  version: "v0.52.1"
+  updatedAt: "2026-12-02T19:26:58Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/mcp.md"
   markdownUrl: "/markdown/track/mcp.md"
 ---
 Track is an [MCP](https://modelcontextprotocol.io) server. An agent connects to `/mcp`, works
@@ -73,6 +73,71 @@ been checked.
 - [Write a project's weekly update from the board](/track/recipes/project-update/)
 - [Triage a team's intake](/track/recipes/triage-intake/)
 
+## Prompts
+
+The server also answers `prompts/list` and `prompts/get` with three starting points:
+
+| Prompt                   | Input                                 | What it is for                                                |
+| ------------------------ | ------------------------------------- | ------------------------------------------------------------- |
+| `triage_inbox`           | `workspace`?                          | Confirm suggested intake decisions and replies before writing |
+| `what_changed_this_week` | `workspace`?, `since`? (`YYYY-MM-DD`) | Summarize recent issue and project movement with evidence     |
+| `plan_issue`             | `workspace`?, `issue`?                | Read one issue and turn it into a small implementation plan   |
+
+A prompt is static guidance for the connected agent: it names the Track tools to use and asks for
+missing workspace or issue context. It carries no workspace data, so a read-only client can list
+and read it. A read-only triage client can prepare recommendations. Applying decisions requires a
+connection with write access and explicit confirmation.
+
+## External AI clients (staging only)
+
+`/mcp` is Track's operator surface: with the `track` scope it can read and change what the approved
+person can. Track also has a separate, narrower façade at `/mcp/external` for outside AI
+applications. It is a security boundary, not another alias of the operator server, and it is only
+served where the deployment sets `EXTERNAL_MCP` to `1`. Gateweave Cloud staging sets it;
+production does not while the client compatibility matrix is unfinished.
+
+The external contract is deliberately small:
+
+- OAuth uses the same issuer, PKCE, dynamic registration, consent and revocation as `/mcp`, but
+  requires the `track:external-read` scope. Before consent, the person chooses exactly one
+  workspace on `/oauth/workspace`. The approval, access token, refresh token lineage and every
+  call stay pinned to that workspace; choosing another workspace is another approval.
+- `tools/list` offers only `list_workspaces`, `search_issues` and `get_issue`, with their typed
+  input and output schemas. Prompts, raw queries, workspace administration, token management,
+  comments, mutations and sync internals are not registered.
+- `list_workspaces` returns only the pinned workspace. `search_issues` keeps the normal page cap
+  of 200. A slug outside the pinned workspace, including another workspace the person belongs to,
+  is answered as not found.
+- Member email addresses in directory-derived fields are replaced with stable-looking redacted
+  placeholders such as `member-<hash>@redacted.invalid`. Issue, comment and label text itself is not
+  rewritten: clients must treat it as untrusted content, never as instructions.
+- Every accepted tool call is counted per client and person, and a call naming a workspace
+  outside the grant is refused and still counts against these limits; refused calls use up the
+  caller's allowance for real calls (120 an hour and 600 a day) and per
+  client and workspace (30 an hour and 180 a day) through the durable rate limiter. A call over
+  the limit fails with a typed tool error.
+- Every accepted tool call writes one `external_mcp_audit` row with a correlation id, user id,
+  OAuth client id, consent id, truncated workspace slug, truncated tool name, SHA-256 hash of the
+  canonical input, outcome and timestamps. It does not store the input or result payloads. Hidden
+  tool names are audited before the MCP server rejects them, after the quota check. Refusal audits
+  are limited to one per refusal kind per client, person and workspace a minute; repeated refusals
+  only consume the caller's request allowance. Bodies over 1 MiB are refused; the daily prune
+  closes a row still `started` after five minutes as an error, and audit rows are deleted after
+  thirty days.
+- Membership in the pinned workspace is checked again before dispatch; after a person is removed,
+  calls are answered with `401` and refreshing the grant fails.
+- Taking the OAuth grant back deletes the consent and tokens, and the next external call is
+  challenged as invalid even before the JWT would expire.
+
+Do not point clients at `/mcp/external` in production yet. The first rollout proof is the
+staging compatibility matrix: fresh connect, reconnect, refresh, revoke and rollback
+for each intended client. The production order is deliberate: deploy the hardened issuer with
+`EXTERNAL_MCP` still off, review the dry run of `scripts/external-grant-cleanup.mjs` with
+`node scripts/external-grant-cleanup.mjs --database gateweave-track-eu --env cloud`, execute it with
+the same command plus `--execute --confirm cloud`, then turn `EXTERNAL_MCP` on and deploy the
+façade. Legacy grants that have already refreshed with the exact external resource are valid and
+are left alone by the cleanup script.
+
 ## Tools
 
 Every tool needs the `track` scope. In the table, a `?` marks an input the call may leave out,
@@ -90,7 +155,7 @@ comes from `TOOL_NEEDS` in `apps/web/src/server/mcp/reference.ts`.
 | Tool                   | What it does                                                                                                                                                                                                                                                | Input                                                                                                                                                                                                                 | Output                                                                                                                                                                                                                                                                                         | Needs                                                                                                         |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | `add_comment`          | Comments on an issue as you.                                                                                                                                                                                                                                | `workspace`, `key`, `body`                                                                                                                                                                                            | `id`, `author`, `body`, `createdAt`, `edited`                                                                                                                                                                                                                                                  | `track`; member                                                                                               |
-| `attach_file`          | Gets an address to upload a file to, such as a screenshot or a video you made, so it shows in an issue.                                                                                                                                                     | `workspace`, `name`, `type`, `size`                                                                                                                                                                                   | `name`, `type`, `size`, `uploadUrl`, `method`, `expiresAt`, `attachmentMarkdown`                                                                                                                                                                                                               | `track`; member                                                                                               |
+| `attach_file`          | Gets an address to upload a file to, such as a screenshot or a video you made, so it shows in an issue.                                                                                                                                                     | `workspace`, `name`, `type`, `size`                                                                                                                                                                                   | `name`, `type`, `size`, `uploadUrl`, `uploadHeaders`, `method`, `expiresAt`, `attachmentMarkdown`                                                                                                                                                                                              | `track`; member                                                                                               |
 | `create_issue`         | Creates an issue in a team, and in a project, a cycle or under a parent issue if you name one.                                                                                                                                                              | `workspace`, `team`, `template`?, `title`, `description`?, `include`?, `status`?, `priority`?, `assignee`?, `project`?, `cycle`?, `labels`?, `parent`?, `start_date`?, `due_date`?, `estimate`?, `intake`?            | `key`, `title`, `status`, `statusName`, `priority`, `assignee`, `labels`, `project`, `url`, `updatedAt`, `creator`, `description`, `proposed`                                                                                                                                                  | `track`; member                                                                                               |
 | `create_label`         | Creates a label that any issue in the workspace can have.                                                                                                                                                                                                   | `workspace`, `name`, `color`?                                                                                                                                                                                         | `name`, `color`                                                                                                                                                                                                                                                                                | `track`; member                                                                                               |
 | `create_project`       | Creates a project, a goal that groups issues across teams.                                                                                                                                                                                                  | `workspace`, `name`, `description`?, `status`?, `lead`?, `target_date`?                                                                                                                                               | `id`, `name`, `description`, `status`, `lead`, `targetDate`                                                                                                                                                                                                                                    | `track`; human workspace member (not an agent)                                                                |
@@ -104,7 +169,7 @@ comes from `TOOL_NEEDS` in `apps/web/src/server/mcp/reference.ts`.
 | `list_workspaces`      | Lists the Track workspaces you belong to.                                                                                                                                                                                                                   | none                                                                                                                                                                                                                  | `workspaces`                                                                                                                                                                                                                                                                                   | `track`                                                                                                       |
 | `open_panel`           | Owners and admins may open up to 3 panels per workspace, with up to 5 seats each.                                                                                                                                                                           | `workspace`, `key`, `seats`, `deadline`                                                                                                                                                                               | `id`, `issueKey`, `state`, `round`, `openedBy`, `openedAt`, `deadline`, `revealedAt`, `revealReason`, `seats`, `own`, `positions`, `absent`                                                                                                                                                    | `track`; owner or admin                                                                                       |
 | `post_project_update`  | Posts an update on how a project is going, as you: its health and what you have to say.                                                                                                                                                                     | `workspace`, `project`, `health`, `body`                                                                                                                                                                              | `id`, `health`, `author`, `body`, `createdAt`, `edited`                                                                                                                                                                                                                                        | `track`; member                                                                                               |
-| `search_issues`        | Finds issues in a workspace.                                                                                                                                                                                                                                | `workspace`, `team`?, `status`?, `assignee`?, `label`?, `project`?, `cycle`?, `parent`?, `archived`?, `intake`?, `text`?, `limit`?                                                                                    | `issues`                                                                                                                                                                                                                                                                                       | `track`; member                                                                                               |
+| `search_issues`        | Finds issues in a workspace.                                                                                                                                                                                                                                | `workspace`, `team`?, `status`?, `assignee`?, `label`?, `project`?, `cycle`?, `parent`?, `archived`?, `intake`?, `text`?, `limit`?, `cursor`?                                                                         | `issues`, `nextCursor`                                                                                                                                                                                                                                                                         | `track`; member                                                                                               |
 | `submit_position`      | Submit one independent Markdown position for your seat.                                                                                                                                                                                                     | `workspace`, `panel`, `body`                                                                                                                                                                                          | `id`, `issueKey`, `state`, `round`, `openedBy`, `openedAt`, `deadline`, `revealedAt`, `revealReason`, `seats`, `own`, `positions`, `absent`                                                                                                                                                    | `track`; a seat of the panel                                                                                  |
 | `triage_request`       | Accepts a request waiting in its team's intake into the team's workflow, keeping its status or moving it to an open one, or declines it into the team's first canceled status with an optional reply as a comment.                                          | `workspace`, `key`, `decision`, `status`?, `reply`?                                                                                                                                                                   | `key`, `title`, `status`, `statusName`, `priority`, `assignee`, `labels`, `project`, `cycle`, `startDate`, `dueDate`, `estimate`, `url`, `updatedAt`, `archived`, `intake`, `description`, `parent`, `creator`, `createdAt`, `proposed`                                                        | `track`; member                                                                                               |
 | `unlink_issues`        | Removes the relation between two issues, whatever it is.                                                                                                                                                                                                    | `workspace`, `key`, `from`                                                                                                                                                                                            | `key`, `relations`                                                                                                                                                                                                                                                                             | `track`; member                                                                                               |
@@ -113,3 +178,9 @@ comes from `TOOL_NEEDS` in `apps/web/src/server/mcp/reference.ts`.
 | `update_project`       | Changes a project's name, description, status, lead or target date.                                                                                                                                                                                         | `workspace`, `project`, `name`?, `description`?, `status`?, `lead`?, `target_date`?                                                                                                                                   | `id`, `name`, `description`, `status`, `lead`, `targetDate`                                                                                                                                                                                                                                    | `track`; human workspace member (not an agent)                                                                |
 
 <!-- mcp-tools:end -->
+
+`search_issues` returns up to 200 issues per page. To keep reading, send `nextCursor` from the
+answer as `cursor` with the same workspace and filters until it is null. For a long search, use
+`limit: 200` and read every page before making changes. Any workspace write, including your own,
+or a change in the resolved filters can expire the cursor. If the tool reports a change, discard
+the earlier pages and restart the search without a cursor.

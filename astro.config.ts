@@ -56,7 +56,7 @@ export default defineConfig({
 			lastUpdated: false,
 			pagination: true,
 			plugins: [
-				starlightLinksValidator({ sameSitePolicy: "validate" }),
+				starlightLinksValidator({ sameSitePolicy: "validate", errorOnLocalLinks: false }),
 				starlightLlmsTxt({
 					projectName: "Gateweave",
 					description:

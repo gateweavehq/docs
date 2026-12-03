@@ -117,6 +117,23 @@ database answers with `pnpm wrangler d1 execute DB --remote --command "select 1"
 uses `gcp:europe-central2`. Static files are still served from near each visitor. See
 [Cloudflare's placement docs](https://developers.cloudflare.com/workers/configuration/placement/).
 
+### D1 read replicas and sign-in
+
+Track reads the primary D1 database through its direct binding. D1 routes reads to replicas only
+through the Sessions API. The D1 binding handles sign-in, membership and workspace discovery.
+The workspace's Durable Object serves issues and live synchronization. To open a socket, Track
+checks the sign-in session and membership before passing the member profile to the object. If
+distant sign-ins or workspace opens are slow, try the Worker placement described above.
+
+A D1 bookmark sets the oldest database version a query may read. Another request can revoke a
+sign-in session or remove a membership at a later version. Track uses the primary for access
+checks so those decisions use current permission data. See
+[Cloudflare's read replication guide](https://developers.cloudflare.com/d1/best-practices/read-replication/).
+
+Evaluate replica reads on a path that can safely display older data. Time the complete operation
+and its database and sync steps from near and far regions. D1's `served_by_primary` and
+`served_by_region` fields show whether the primary answered and which region served the query.
+
 ## Settings
 
 Everything except `BETTER_AUTH_SECRET` is optional. Set them in the Cloudflare dashboard
@@ -134,6 +151,9 @@ updating. A site key missing there means the request forms were not open.
 | ----------------------------- | ----------------------------------------------------------------------------- |
 | `BETTER_AUTH_SECRET`          | Signs sessions. Required.                                                     |
 | `BETTER_AUTH_URL`             | The address people use, such as `https://track.example.com`. Turns on MCP.    |
+| `SECRETS_KEY`                 | Seals webhook signing secrets. Base64, at least 32 bytes.                     |
+| `SECRETS_KEY_PREVIOUS`        | The replaced `SECRETS_KEY`, while rows sealed under it are sealed again.      |
+| `ID_ISSUER`                   | Gateweave ID's issuer. Turns on machine readers, with `BETTER_AUTH_URL`.      |
 | `GITHUB_CLIENT_ID`            | Turns on "Sign in with GitHub", with `GITHUB_CLIENT_SECRET`.                  |
 | `GITHUB_CLIENT_SECRET`        | The client secret of the same GitHub OAuth app.                               |
 | `OIDC_ISSUER`                 | Turns on an OpenID Connect provider, with the two below. See below.           |
@@ -153,6 +173,27 @@ updating. A site key missing there means the request forms were not open.
 | `SIGN_UP_REQUEST_URL`         | Where to ask for an account, shown while sign-up is closed. See below.        |
 | `CONNECT_ORIGINS`             | Origins shown as known when an agent or source is connected. See below.       |
 | `DURABLE_OBJECT_JURISDICTION` | Keeps workspaces in a jurisdiction, such as `eu`. See above.                  |
+| `EXTERNAL_MCP`                | `1` serves the read-only external MCP façade. Staging only; see below.        |
+
+### Sealing webhook signing secrets
+
+Set `SECRETS_KEY` to 32 random bytes encoded as base64. One way to make one is:
+
+```sh
+openssl rand -base64 32
+```
+
+Copy the value into your secret store, then set it without writing it into the command line or shell history, for example:
+
+```sh
+read -s SECRETS_KEY
+printf '%s' "$SECRETS_KEY" | pnpm wrangler secret put SECRETS_KEY
+unset SECRETS_KEY
+```
+
+Workspaces seal plaintext rows and rows of the previous key when they wake. Each `secret put` deploys on its own, so `SECRETS_KEY_PREVIOUS` must already hold the current key before `SECRETS_KEY` changes; otherwise workspaces cannot open rows sealed under it. To rotate the key, first put the old value in `SECRETS_KEY_PREVIOUS` and the new value in `SECRETS_KEY` — or set both in one `pnpm wrangler secret bulk` update — then wait at least 24 hours so every workspace can wake and seal its rows again. After that, remove `SECRETS_KEY_PREVIOUS` (`pnpm wrangler secret delete SECRETS_KEY_PREVIOUS`). If the key is lost, no stored webhook secret can be opened: rotate every webhook's secret in its workspace settings.
+
+Do not roll back to a release from before sealing after rows have been sealed. That release cannot open them, so deliveries fail closed until each affected webhook secret is rotated.
 
 ### Your legal pages
 
@@ -212,9 +253,39 @@ Agents connect to `/mcp` and sign in through OAuth. Their tokens are bound to on
 endpoint is only on once `BETTER_AUTH_URL` names it, for example `https://track.example.com`.
 Agents then connect to `https://track.example.com/mcp`.
 
+Track supports dynamic client registration. To pilot Client ID Metadata Documents alongside it,
+set the space-separated `MCP_CIMD_CLIENT_IDS` to the exact HTTPS document URLs you trust and bind
+`MCP_CIMD_TRANSPORT` to a private metadata service. The service must reject non-public DNS answers,
+pin the approved address for each connection, verify TLS for the requested host and refuse
+redirects. The [Better Auth Node transport](https://better-auth.com/docs/plugins/cimd#fetch-transport)
+provides that network boundary on Node. Track sends only GET requests for the configured document
+URLs. Use inline keys for clients that need a key set. Track's Worker leaves network requests for
+client metadata disabled until both settings are present.
+
+Set `MCP_CIMD_ADVERTISE` to `1` once the intended clients have been verified. Clients that select
+registration from discovery can then choose metadata documents. An installation that has approved
+only some clients should keep this off on a shared issuer until compatibility is verified.
+
+To roll back, remove `MCP_CIMD_CLIENT_IDS`. Discovery then stops advertising metadata documents,
+new metadata clients are refused, and the provider uses the last stored metadata for existing
+clients. DCR and saved grants continue to work. People can revoke assistant grants from their
+account settings.
+
+`EXTERNAL_MCP=1` serves `/mcp/external`, the read-only staging façade described in
+[the MCP reference](/track/mcp/#external-ai-clients-staging-only). Leave it unset outside staging: the
+setting controls both the endpoint and advertisement of its `track:external-read` scope, and
+production stays closed while the client compatibility matrix is unfinished.
+
 An agent that works on its own, such as one that triages new issues, gets a member of its own
 instead: an admin creates it under Settings, Agents, and gives its MCP client the key shown there,
 as `Authorization: Bearer <key>`. It needs nothing else to be set up.
+
+A machine client of Gateweave ID can read a workspace without becoming a member. Set `ID_ISSUER`
+to the ID deployment's issuer, such as `https://id.example.com`, and add the client's public id
+under Settings, Agents, "Machine readers". Its client-credentials token must name the `/mcp`
+address as its audience and carry `track:read`; it sees only read tools, a write is refused with
+`403`, and removing the id ends access at once, even while a token is still valid. Without
+`ID_ISSUER`, machine tokens are off.
 
 ### Webhooks
 
@@ -288,7 +359,11 @@ account file requests into the team's intake. Forms take requests only once
 2. Set `TURNSTILE_SITE_KEY` to its site key and `TURNSTILE_SECRET_KEY` to its secret key, the
    second as a secret: `pnpm wrangler secret put TURNSTILE_SECRET_KEY`.
 
-Without both, admins can still turn a form on, but its link says the form is not open. Each
+Cloudflare's published test keys are for local development and Gateweave's staging only. Never
+put them on a production deployment: Track's deploy refuses any test key it can see in its own
+environment, Gateweave Cloud's Worker refuses to answer on one, and the post-deploy smoke test
+fails because the deployment serves nothing in that state. Do not turn Turnstile off instead;
+without both keys, admins can still turn a form on, but its link says the form is not open. Each
 client network can file 10 requests an hour and 30 a day across all forms.
 
 ### Intake email
@@ -379,7 +454,7 @@ PERSON=the-id-from-that-list
 TOKEN=$(openssl rand -hex 32)
 pnpm wrangler d1 execute DB --remote --command \
   "INSERT INTO verification (id, identifier, value, expires_at) VALUES ('$TOKEN', 'reset-password:$TOKEN', '$PERSON', (unixepoch() + 3600) * 1000)"
-echo "https://your-server/reset-password?token=$TOKEN"
+echo "https://your-server/reset-password#$TOKEN"
 ```
 
 To turn email on:

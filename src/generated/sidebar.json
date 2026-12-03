@@ -24,6 +24,10 @@
 					{
 						"label": "Architecture",
 						"slug": "track/architecture"
+					},
+					{
+						"label": "External writes: effect-bound approvals",
+						"slug": "track/external-writes"
 					}
 				]
 			},
@@ -33,6 +37,27 @@
 					{
 						"label": "Self-hosting",
 						"slug": "track/self-hosting"
+					},
+					{
+						"label": "Automation",
+						"items": [
+							{
+								"label": "Automate work in Track",
+								"slug": "track/automation"
+							},
+							{
+								"label": "Make",
+								"slug": "track/automation/make"
+							},
+							{
+								"label": "n8n",
+								"slug": "track/automation/n8n"
+							},
+							{
+								"label": "Zapier",
+								"slug": "track/automation/zapier"
+							}
+						]
 					},
 					{
 						"label": "Recipes",
@@ -59,6 +84,10 @@
 					{
 						"label": "MCP reference",
 						"slug": "track/mcp"
+					},
+					{
+						"label": "Track agent reference",
+						"slug": "track/agent-workflows"
 					}
 				]
 			},
