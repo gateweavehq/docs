@@ -41,6 +41,13 @@ jobs:
             echo "changed=true" >> "$GITHUB_OUTPUT"
             git diff --cached --stat
           fi
+      - name: Scan the staged documentation
+        if: steps.changes.outputs.changed == 'true'
+        # A push by the workflow token does not run the push-triggered Secret scan.
+        run: |
+          bash scripts/secret-scan/install-linux.sh
+          "$RUNNER_TEMP/gitleaks/gitleaks" git --staged --redact --no-banner \
+            --config .gitleaks.toml --exit-code 1
       - name: Check the new pages build
         if: steps.changes.outputs.changed == 'true'
         run: pnpm verify
