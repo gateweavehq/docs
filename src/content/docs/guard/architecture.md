@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Guard"
   title: "Architecture"
-  version: "v0.6.2"
-  updatedAt: "2026-11-20T17:29:50Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.6.2/docs/architecture.md"
+  version: "v0.7.0"
+  updatedAt: "2026-12-03T20:58:47Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.7.0/docs/architecture.md"
   markdownUrl: "/markdown/guard/architecture.md"
 ---
 How Gateweave Guard is built today, and the shape it is planned to take. This file changes with
@@ -234,6 +234,13 @@ functions with unit tests).
   200 with the permission and 403 without it. Cloudflare's docs (developers.cloudflare.com/waf/tools/security-level/,
   updated 2026-04-16) say the security level now only turns Under Attack mode on or off: the threat
   score is always 0, so `essentially_off`, `low`, `medium` and `high` no longer change who is challenged.
+- **The managed entrypoint describes explicit zone-level deployments.** Cloudflare's WAF setup
+  guide says the Cloudflare Free Managed Ruleset is deployed by default on Free plans, so a zone
+  with a recognized Free plan and no explicit deployment reads "Inferred on". A recognized paid
+  zone with no zone-level deployment remains actionable. It may have an account-level deployment
+  that Guard does not read. Missing or unfamiliar plan names stay unknown. An explicit deployment
+  takes precedence, including one whose execute rule is switched off. A malformed managed rules
+  response stays unreadable.
 - **A rule's expression is never read or kept.** An expression can hold the customer's own secrets
   (a header value, an address in a skip rule). The field is left out of every schema in
   `packages/scan/src/protection.ts`, so zod strips it at the boundary, no column could hold it, and
@@ -797,6 +804,29 @@ People change both on `/settings/account`, through Better Auth's `/update-user` 
   alone, and signing in is not part of it.
 - **It ends every session,** whatever the request asks, since whoever knew the old password may be
   why it is changing and may be the one asking.
+
+### When a guard cannot read the session
+
+Hooks in front of endpoints of Better Auth's or of a plugin decide by the session the request came
+with: who sees a workspace's invitations, and the tries at a password that one person's sessions
+share in front of changing a password and deleting an account. Each leaves a request with no
+session to the endpoint, which answers 401 by itself. So each steps aside only when it is known
+that nobody is signed in, and reads the session through `sessionOf`
+(`apps/web/src/server/auth/session-of.ts`):
+
+- **No session cookie**, or one this server did not sign, is nobody, and the endpoint answers as
+  it does. Nothing more is asked of the database.
+- **A cookie whose session the database does not have, or has as ended,** is nobody too: the
+  person signed out, or was signed out. That costs one more read, for a request that is refused
+  anyway, and signing in again works as ever.
+- **A cookie whose session could not be read** is refused with 500, like any other request whose
+  query failed, and the reference is in the log. The endpoint is never reached, so nothing is
+  changed and nothing is listed.
+
+With the database answering, a hook reads the session once, as before, and decides as before.
+The signed session cookie is the only thing these endpoints take for a session: there is no
+cookie cache and no bearer plugin, and the tokens and keys of `/mcp` are checked by its own
+gateway.
 
 ## Not built yet
 

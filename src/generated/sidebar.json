@@ -200,6 +200,10 @@
 				"slug": "id"
 			},
 			{
+				"label": "Quickstart",
+				"slug": "id/quickstart"
+			},
+			{
 				"label": "Concepts",
 				"items": [
 					{
@@ -317,6 +321,10 @@
 			{
 				"label": "Overview",
 				"slug": "guard"
+			},
+			{
+				"label": "Quickstart",
+				"slug": "guard/quickstart"
 			},
 			{
 				"label": "Concepts",

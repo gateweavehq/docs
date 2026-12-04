@@ -2,10 +2,24 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<id>https://docs.gateweave.com/changelog.xml</id>
 	<title>Gateweave: what's new</title>
-	<updated>2026-12-02T00:00:00Z</updated>
+	<updated>2026-12-04T00:00:00Z</updated>
 	<author><name>Gateweave</name></author>
 	<link rel="self" type="application/atom+xml" href="https://docs.gateweave.com/changelog.xml"/>
 	<link rel="alternate" type="text/html" href="https://docs.gateweave.com/changelog/"/>
+	<entry>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.17.0</id>
+		<title>Gateweave ID 0.17.0</title>
+		<updated>2026-12-04T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.17.0"/>
+		<summary type="text">One migration applies automatically at deploy. It ends outstanding password reset links: links asked for before reset identifiers were hashed cannot be carried over, so anyone in the middle of a reset asks for a fresh link after you update. Nothing else is needed. Machine clients stay off unless you opt in. The upgrade needs no new required setting; to use them, set OIDC_MACHINE_CLIENTS to &quot;1&quot; as a variable. The hosted cloud and staging configurations now supply their environment marker (GATEWEAVE_ENVIRONMENT), which the production Turnstile guard reads; a self-hosted copy needs nothing for it. No secret or binding is new, renamed or required. Deploy as usual, with pnpm install first so the new dependency versions are installed.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.7.0</id>
+		<title>Gateweave Guard 0.7.0</title>
+		<updated>2026-12-04T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.7.0"/>
+		<summary type="text">Two migrations apply automatically at deploy. The first adds a nullable column for remediation text and preserves every existing finding. The second ends outstanding password reset links: links asked for before reset identifiers were hashed cannot be carried over, so anyone in the middle of a reset asks for a fresh link after you update. Nothing else is needed. No new or renamed variable, secret or binding. Deploy as usual, with pnpm install first so the new dependency versions are installed. The secrets preflight in Gateweave's own deploy workflow (#70) and the commit scanning in its CI (#76) change only those workflows; a self-hosted copy needs nothing for them.</summary>
+	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/track/releases/tag/v0.52.1</id>
 		<title>Gateweave Track 0.52.1</title>
@@ -147,13 +161,6 @@
 		<summary type="text">No migration, variable or secret. Deploy as usual.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.4.1</id>
-		<title>Gateweave Guard 0.4.1</title>
-		<updated>2026-11-19T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.4.1"/>
-		<summary type="text">No migration, variable or secret. Deploy as usual.</summary>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.16.2</id>
 		<title>Gateweave ID 0.16.2</title>
 		<updated>2026-11-18T00:00:00Z</updated>
@@ -173,12 +180,5 @@
 		<updated>2026-11-16T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.16.0"/>
 		<summary type="text">Update. Nothing to set. &quot;Products you use&quot; lists the apps registered with apps:add that the account has signed in to, each with a link to the origin of its first https redirect address.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.15.2</id>
-		<title>Gateweave ID 0.15.2</title>
-		<updated>2026-11-16T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.15.2"/>
-		<summary type="text">Update.</summary>
 	</entry>
 </feed>

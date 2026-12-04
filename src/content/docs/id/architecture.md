@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/architecture.md"
 source:
   product: "Gateweave ID"
   title: "Architecture"
-  version: "v0.16.3"
-  updatedAt: "2026-11-19T14:51:29Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.16.3/docs/architecture.md"
+  version: "v0.17.0"
+  updatedAt: "2026-12-03T00:34:26Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.17.0/docs/architecture.md"
   markdownUrl: "/markdown/id/architecture.md"
 ---
 Gateweave ID is an OpenID Connect provider that runs entirely on Cloudflare, with no server to run.
@@ -199,9 +199,11 @@ else's account, so it holds to more than an invitation does:
 - The person's activity names the owner, and says so again when the password changes. The row is the owner's to
   write anyway, as they run the database, so what this adds is that the person can see it.
 
-Better Auth keeps this token as it comes, rather than a hash of it as invitations have, because its route looks
-it up that way. Whoever can read the database for those 24 hours could use it, as they could a reset email's for
-an hour. They are no one new on a server like this, since its owner runs the database.
+Better Auth stores only a SHA-256 of a reset token's identifier and hashes what it is given the same way when
+looking it up, as invitations do. The non-secret `reset-password:` prefix stays, so asking again can take the
+earlier link away. The upgrade ends every reset link stored before this, which is safe because whoever holds one
+asks for another. Whoever can read the database no longer gets a usable token, though the owner could write one
+on a server like this because they run the database.
 
 ## Signing in with GitHub
 
@@ -724,11 +726,12 @@ Other rules:
   and Agents read discovery when an isolate starts, and keep the answer for as long as it lives. Until then
   they refuse every token of the new algorithm, logout tokens too, which ID does not try again. So redeploy
   them straight after ID, and again after rolling ID back over such a change.
-- **Access tokens are opaque, and `resource` is refused.** A JWT access token's subject is the real user
-  id, whatever the app's subject type. Registering no resources is not enough: the provider always accepts
-  its own userinfo endpoint as one, so any app could ask for a JWT by naming it. So a request that names
-  any resource gets `invalid_target`, at authorization and at the token endpoint. Lifting this for APIs
-  later takes a way to give such a JWT the pairwise subject.
+- **Access tokens for people are opaque, and `resource` is refused for user grants.** A JWT access
+  token for a person would subject the real user id to whatever API its audience allowed, whatever the
+  app's subject type. Registering no resources is not enough: the provider always accepts its own
+  userinfo endpoint as one, so any app could ask for a JWT by naming it. So a user grant that names any
+  resource gets `invalid_target`, at authorization and at the token endpoint. Machine clients are the
+  one exception below: their tokens have no person in them.
 - **`/token`, the JWT plugin's own endpoint, is closed** for the same reason.
 - **The ID token carries `email`, `email_verified`, `name` and `picture`** through `customIdTokenClaims`
   when their scopes are granted. They are not there by default, and Cloudflare Access reads the ID token.
@@ -739,6 +742,10 @@ Other rules:
   so `amr` cannot be added that way and `acr` is always `"0"`. Do not promise an app that it can tell
   how someone signed in until this is solved.
 - **Refresh tokens rotate,** and reusing an old one revokes the newer one too.
+- **A second code for one authorization request does not revoke the first.** RFC 9700's replay rule
+  is about presenting the same code again, not about two distinct codes. The `state` only correlates
+  the app's own request and is not the secret: the code and, where required, the PKCE verifier are
+  what are redeemed. This is deliberate, since two tabs can share one sign-in request.
 - **Apps need exact redirect URIs, and PKCE unless they say they cannot.** There is no open dynamic
   client registration: admins choose apps. A pairwise app's redirect URIs must share one host. RFC 9700
   lets an app with a secret use a nonce in place of PKCE, and not every library can do PKCE, so an app can
@@ -850,6 +857,30 @@ protects the members who use the app.
 
 An app belongs to its workspace, so it stays when the admin who added it leaves. If they run its host,
 the members who agreed to it can still reach it until someone deletes it.
+
+### Machine clients
+
+A workspace can also hold service clients for machines, only on a deployment with
+`OIDC_MACHINE_CLIENTS` set to `"1"`. Without that setting the endpoints are not registered, discovery
+lists neither `client_credentials` nor `private_key_jwt`, and the grant is closed. These clients are not
+apps people sign in to: they have no redirect URIs, no consent, no refresh token and no ID token.
+
+An owner or admin makes one through the workspace endpoint, with a name, an owner who is a
+member, audiences, scopes and the public half of its JWK Set. As with apps, the endpoint writes a fixed
+row: no shared secret, `private_key_jwt` as the only token-endpoint method, `client_credentials` as the
+only grant, and the workspace in `metadata` and `reference_id`. The private key never reaches ID; a JWK
+with private material is refused. Making or deleting one wants a recent sign-in and is written to the
+audit log. The owner in metadata names who is operationally responsible. The workspace owns the
+credential, so the client survives when that person's account is deleted. A deleted client cannot
+authenticate its next token request.
+
+The provider checks the assertion's signature against the registered public keys, its issuer, subject,
+audience and expiry, and spends each `jti` once. A token request must name exactly one audience linked
+to the client, so a token never stands for every API the client may call. Its scopes are the requested
+subset of the client's `client_credentials` scopes; asking for more is refused. Because the token acts
+for no person, the pairwise-subject rule for user access tokens does not apply. It is a JWT for that
+one audience and lives at most 15 minutes (`m2mAccessTokenExpiresIn` says 900 seconds, as do the
+resource rows this endpoint makes).
 
 ### Groups
 

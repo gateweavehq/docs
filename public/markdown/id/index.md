@@ -79,19 +79,26 @@ with the callback URL `http://localhost:4730/api/auth/callback/github`, then unc
 `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.dev.vars`.
 
 `pnpm verify` runs everything CI does: lint, types, tests and a build. See
-[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.16.3/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.16.3/AGENTS.md) for how the code is organized and
+[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.17.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.17.0/AGENTS.md) for how the code is organized and
 what must never break.
 
 ## Running your own
 
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/gateweavehq/id)
 
-[docs/self-hosting.md](/id/self-hosting/) has the steps and every setting, including what you give
+The [quickstart](/id/quickstart/) takes you from a fresh clone to a first registered app, with no
+custom domain and no email. [docs/self-hosting.md](/id/self-hosting/) has the steps and every setting, including what you give
 up without email. The first account owns a new server and sign-up closes behind it, so claim yours as
 soon as it is up.
 
+## Sponsors
+
+[![Gateweave sponsors](https://gateweave.com/sponsors.svg)](https://gateweave.com/sponsors)
+
+Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.com/sponsors/xgame92); public sponsors are listed on [Gateweave's sponsors page](https://gateweave.com/sponsors).
+
 ## License
 
-[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.16.3/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.16.3/CLA.md) once, which covers every Gateweave project.
-Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.16.3/THIRD_PARTY_NOTICES.md). Report security
-problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.16.3/SECURITY.md) describes.
+[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.17.0/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.17.0/CLA.md) once, which covers every Gateweave project.
+Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.17.0/THIRD_PARTY_NOTICES.md). Report security
+problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.17.0/SECURITY.md) describes.

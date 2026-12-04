@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave ID"
   title: "Self-hosting"
-  version: "v0.16.3"
-  updatedAt: "2026-11-15T04:28:01Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.16.3/docs/self-hosting.md"
+  version: "v0.17.0"
+  updatedAt: "2026-12-03T10:05:29Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.17.0/docs/self-hosting.md"
   markdownUrl: "/markdown/id/self-hosting.md"
 ---
 Gateweave ID runs on your own Cloudflare account as one Worker, with a D1 database for accounts, a Durable
@@ -19,6 +19,9 @@ Paid plan too. ID has not been run on the Free plan.
 
 There are two ways to deploy: the button, which also sets up deploys on every push, or the command line.
 Either way, [claim your server](#claim-your-server) as soon as it is up.
+
+For a first server in a few steps, with no custom domain and no email, follow the
+[quickstart](/id/quickstart/).
 
 ## Deploy with the button
 
@@ -165,8 +168,11 @@ ID works without email, with less. Compared with a server that sends it:
 
   ```sh
   TOKEN=$(openssl rand -hex 32)
+  IDENTIFIER="reset-password:$TOKEN"
+  HASH=$(printf %s "$IDENTIFIER" | openssl dgst -sha256 -binary | openssl base64 -A | tr '+/' '-_' | tr -d '=')
+  ROW_ID=$(openssl rand -hex 16)
   pnpm wrangler d1 execute DB --remote --command \
-    "INSERT INTO verification (id, identifier, value, expires_at) SELECT '$TOKEN', 'reset-password:$TOKEN', owner_id, (unixepoch() + 3600) * 1000 FROM deployment"
+    "INSERT INTO verification (id, identifier, value, expires_at) SELECT '$ROW_ID', 'reset-password:$HASH', owner_id, (unixepoch() + 3600) * 1000 FROM deployment"
   echo "https://your-server/reset-password#$TOKEN"
   ```
 
@@ -189,22 +195,26 @@ Text variables and secrets both stay through a deploy, because `wrangler.jsonc` 
 v0.10.1 lost its text variables on every deploy, so look through them after updating. A site key missing there means
 Turnstile was off.
 
-| Name                          | What it does                                                             |
-| ----------------------------- | ------------------------------------------------------------------------ |
-| `BETTER_AUTH_SECRET`          | Signs sessions. Required.                                                |
-| `BETTER_AUTH_URL`             | The address people use, such as `https://id.example.com`. See below.     |
-| `OIDC_PAIRWISE_SECRET`        | With `BETTER_AUTH_URL`, turns on the OpenID Connect provider. See below. |
-| `EMAIL_FROM`                  | Turns on email, such as `Gateweave ID <id@example.com>`.                 |
-| `GITHUB_CLIENT_ID`            | Turns on "Continue with GitHub", with `GITHUB_CLIENT_SECRET`.            |
-| `GITHUB_CLIENT_SECRET`        | The client secret of the same GitHub OAuth App.                          |
-| `TURNSTILE_SITE_KEY`          | Turns on Turnstile, with `TURNSTILE_SECRET_KEY`.                         |
-| `TURNSTILE_SECRET_KEY`        | The secret key of the same widget.                                       |
-| `CHECK_BREACHED_PASSWORDS`    | `1` refuses passwords known from breaches.                               |
-| `DURABLE_OBJECT_JURISDICTION` | Keeps the rate limits in a jurisdiction, such as `eu`. See above.        |
-| `LEGAL_NOTICE_URL`            | The address of your legal notice. See below.                             |
-| `PRIVACY_POLICY_URL`          | The address of your privacy policy.                                      |
-| `TERMS_URL`                   | The address of your terms.                                               |
-| `SIGN_UP_REQUEST_URL`         | An https address where people can ask for an account. See below.         |
+| Name                          | What it does                                                                                     |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ |
+| `BETTER_AUTH_SECRET`          | Signs sessions. Required.                                                                        |
+| `BETTER_AUTH_URL`             | The address people use, such as `https://id.example.com`. See below.                             |
+| `OIDC_PAIRWISE_SECRET`        | With `BETTER_AUTH_URL`, turns on the OpenID Connect provider. See below.                         |
+| `EMAIL_FROM`                  | Turns on email, such as `Gateweave ID <id@example.com>`.                                         |
+| `GITHUB_CLIENT_ID`            | Turns on "Continue with GitHub", with `GITHUB_CLIENT_SECRET`.                                    |
+| `GITHUB_CLIENT_SECRET`        | The client secret of the same GitHub OAuth App.                                                  |
+| `TURNSTILE_SITE_KEY`          | Turns on Turnstile, with `TURNSTILE_SECRET_KEY`.                                                 |
+| `TURNSTILE_SECRET_KEY`        | The secret key of the same widget.                                                               |
+| `CHECK_BREACHED_PASSWORDS`    | `1` refuses passwords known from breaches.                                                       |
+| `DURABLE_OBJECT_JURISDICTION` | Keeps the rate limits in a jurisdiction, such as `eu`. See above.                                |
+| `LEGAL_NOTICE_URL`            | The address of your legal notice. See below.                                                     |
+| `PRIVACY_POLICY_URL`          | The address of your privacy policy.                                                              |
+| `TERMS_URL`                   | The address of your terms.                                                                       |
+| `SIGN_UP_REQUEST_URL`         | An https address where people can ask for an account. See below.                                 |
+| `OIDC_MACHINE_CLIENTS`        | `1` turns on machine clients with the provider.                                                  |
+| `TURNSTILE_TEST_MODE`         | `1` marks a test environment for Cloudflare's always-pass test pair. Never on a real deployment. |
+| `GATEWEAVE_ENVIRONMENT`       | Gateweave Cloud's own deployment marker. Never set it yourself.                                  |
+| `LOGOUT_RETRY_SECONDS`        | Seconds before a missed back-channel logout is first tried again. 60 unless set.                 |
 
 ### Your own domain
 
@@ -285,6 +295,14 @@ first person to sign in with a verified address there owns it.
 1. In the Cloudflare dashboard, add a [Turnstile](https://developers.cloudflare.com/turnstile/) widget for your
    hostname (Managed mode).
 2. Set `TURNSTILE_SITE_KEY` to its site key and `TURNSTILE_SECRET_KEY` to its secret key, the second as a secret.
+
+For a local trial or CI, use Cloudflare's published always-pass pair instead:
+`1x00000000000000000000AA` as the site key and `1x0000000000000000000000000000000AA` as the secret.
+Set `TURNSTILE_TEST_MODE=1` on a CI Worker using that pair so ID accepts the always-pass test response,
+which omits widget metadata. `pnpm test:e2e` sets it in the browser-test build, and `pnpm dev:setup` writes
+it and the pair to a new `.dev.vars`. Before making the server public, remove `TURNSTILE_TEST_MODE` and
+configure a real widget's keys. `pnpm doctor` warns while a test key is configured, and Gateweave's
+production deployment refuses to run on one.
 
 ### Breached passwords
 

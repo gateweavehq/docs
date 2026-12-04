@@ -141,6 +141,18 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave ID
 
+- 2026-12-04 · [v0.17.0](https://github.com/gateweavehq/id/releases/tag/v0.17.0)
+
+  - **One migration applies automatically at deploy.** It ends outstanding password reset links:
+    links asked for before reset identifiers were hashed cannot be carried over, so anyone in the
+    middle of a reset asks for a fresh link after you update. Nothing else is needed.
+  - **Machine clients stay off unless you opt in.** The upgrade needs no new required setting;
+    to use them, set `OIDC_MACHINE_CLIENTS` to `"1"` as a variable. The hosted cloud and staging
+    configurations now supply their environment marker (`GATEWEAVE_ENVIRONMENT`), which the
+    production Turnstile guard reads; a self-hosted copy needs nothing for it. No secret or binding
+    is new, renamed or required.
+  - Deploy as usual, with `pnpm install` first so the new dependency versions are installed.
+
 - 2026-11-19 · [v0.16.3](https://github.com/gateweavehq/id/releases/tag/v0.16.3)
 
   - **Update.** Migrations `0020` and `0021` add the outbox table. A deploy applies them before the
@@ -163,10 +175,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   - **Update.** Nothing to set.
   - "Products you use" lists the apps registered with `apps:add` that the account has signed in to,
     each with a link to the origin of its first `https` redirect address.
-
-- 2026-11-16 · [v0.15.2](https://github.com/gateweavehq/id/releases/tag/v0.15.2)
-
-  - **Update.**
 
 [Full Gateweave ID changelog](/id/changelog/)
 
@@ -204,6 +212,19 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Guard
 
+- 2026-12-04 · [v0.7.0](https://github.com/gateweavehq/guard/releases/tag/v0.7.0)
+
+  - **Two migrations apply automatically at deploy.** The first adds a nullable column for
+    remediation text and preserves every existing finding. The second ends outstanding password
+    reset links: links asked for before reset identifiers were hashed cannot be carried over, so
+    anyone in the middle of a reset asks for a fresh link after you update. Nothing else is needed.
+  - **No new or renamed variable, secret or binding.** Deploy as usual, with `pnpm install` first
+    so the new dependency versions are installed.
+  - The secrets preflight in Gateweave's own deploy workflow
+    ([#70](https://github.com/gateweavehq/guard/pull/70)) and the commit scanning in its CI
+    ([#76](https://github.com/gateweavehq/guard/pull/76)) change only those workflows; a self-hosted
+    copy needs nothing for them.
+
 - 2026-11-27 · [v0.6.2](https://github.com/gateweavehq/guard/releases/tag/v0.6.2)
 
   - No migration, variable or secret. Deploy as usual, with `pnpm install` first so the new
@@ -232,10 +253,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   - `pnpm run deploy` applies the D1 migration (`0010_track_sources`).
   - Reporting needs Track 0.44.0 or later. Against an older Track, every event gets a 404, and
     after seven days Guard stops sending for that connection until a new key is pasted.
-
-- 2026-11-19 · [v0.4.1](https://github.com/gateweavehq/guard/releases/tag/v0.4.1)
-
-  No migration, variable or secret. Deploy as usual.
 
 [Full Gateweave Guard changelog](/guard/changelog/)
 

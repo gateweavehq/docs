@@ -18,7 +18,7 @@
 		"name": "Gateweave ID",
 		"summary": "An OpenID Connect provider with passkeys and access rules: one sign-in for Gateweave's products and your own apps.",
 		"repo": "gateweavehq/id",
-		"version": "v0.16.3"
+		"version": "v0.17.0"
 	},
 	{
 		"key": "mail",
@@ -32,7 +32,7 @@
 		"name": "Gateweave Guard",
 		"summary": "See Cloudflare and repository security findings in one place, then connect them to Track issues and Agents fixes.",
 		"repo": "gateweavehq/guard",
-		"version": "v0.6.2"
+		"version": "v0.7.0"
 	},
 	{
 		"key": "backup",

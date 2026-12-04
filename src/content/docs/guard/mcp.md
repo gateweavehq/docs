@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Guard"
   title: "MCP"
-  version: "v0.6.2"
-  updatedAt: "2026-11-26T20:53:15Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.6.2/docs/mcp.md"
+  version: "v0.7.0"
+  updatedAt: "2026-11-30T09:23:04Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.7.0/docs/mcp.md"
   markdownUrl: "/markdown/guard/mcp.md"
 ---
 Guard has an MCP server, so an AI assistant can ask what is wrong in your Cloudflare account and
@@ -54,6 +54,21 @@ JSON config:
 ```
 
 For a self-hosted copy, use its own address in place of `https://guard.gateweave.com/mcp`.
+
+## Prompts
+
+The server also answers `prompts/list` and `prompts/get` with three starting points:
+
+| Prompt                | Input                 | What it is for                                                       |
+| --------------------- | --------------------- | -------------------------------------------------------------------- |
+| `triage_findings`     | `workspace`?          | Review open findings and propose what to fix, investigate or dismiss |
+| `investigate_traffic` | `workspace`?, `zone`? | Explain WAF and bot movement from aggregate evidence                 |
+| `review_finding`      | `workspace`?, `id`?   | Read one finding and choose the smallest safe next step              |
+
+A prompt is static guidance: it names the Guard tools to use and asks for missing workspace,
+finding or zone context. It carries no workspace data or token. Its cautions do not replace the
+server's own checks: scanning and dismissing still need an owner or admin, and Guard never changes
+a connected Cloudflare account or repository.
 
 ## Tools
 

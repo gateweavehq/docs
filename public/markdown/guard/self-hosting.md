@@ -54,6 +54,8 @@ updates that were tested together. Delete the file unless you want them, and clo
 
 ## Deploy from the command line
 
+The [quickstart](/guard/quickstart/) walks this path from a fresh clone to a connected Cloudflare account.
+
 Requirements: Node.js 24 (22+ works) and pnpm 12.
 
 ```sh
@@ -319,9 +321,12 @@ Whoever opens it can choose the password, so send it only to them:
 ```sh
 PERSON=the-id-from-that-list
 TOKEN=$(openssl rand -hex 32)
+IDENTIFIER="reset-password:$TOKEN"
+HASH=$(printf %s "$IDENTIFIER" | openssl dgst -sha256 -binary | openssl base64 -A | tr '+/' '-_' | tr -d '=')
+ROW_ID=$(openssl rand -hex 16)
 pnpm wrangler d1 execute DB --remote --command \
-  "INSERT INTO verification (id, identifier, value, expires_at) VALUES ('$TOKEN', 'reset-password:$TOKEN', '$PERSON', (unixepoch() + 3600) * 1000)"
-echo "https://your-server/reset-password?token=$TOKEN"
+  "INSERT INTO verification (id, identifier, value, expires_at) VALUES ('$ROW_ID', '$HASH', '$PERSON', (unixepoch() + 3600) * 1000)"
+echo "https://your-server/reset-password#$TOKEN"
 ```
 
 ### Sign in through an OpenID Connect provider
