@@ -6,7 +6,7 @@
  */
 import { getCollection } from "astro:content";
 import { OGImageRoute } from "astro-og-canvas";
-import { DEFAULT_DESCRIPTION } from "../../social-card.ts";
+import { cardTitle, DEFAULT_DESCRIPTION } from "../../social-card.ts";
 import { cardImageOptions } from "../../social-card-image.ts";
 
 const entries = await getCollection("docs");
@@ -15,5 +15,8 @@ const pages = Object.fromEntries(entries.map(({ data, id }) => [id, { data }]));
 export const { getStaticPaths, GET } = await OGImageRoute({
 	pages,
 	getImageOptions: (_id, page: (typeof pages)[string]) =>
-		cardImageOptions(page.data.title, page.data.description ?? DEFAULT_DESCRIPTION),
+		cardImageOptions(
+			cardTitle(page.data.title, page.data.source?.product),
+			page.data.description ?? DEFAULT_DESCRIPTION,
+		),
 });

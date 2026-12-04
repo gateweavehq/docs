@@ -1,6 +1,6 @@
 /** Adds social card tags and, when available, a Markdown alternate to each page's head. */
 import { defineRouteMiddleware } from "@astrojs/starlight/route-data";
-import { CARD_HEIGHT, CARD_WIDTH, cardPath } from "./social-card.ts";
+import { CARD_HEIGHT, CARD_WIDTH, cardPath, cardTitle } from "./social-card.ts";
 
 export const onRequest = defineRouteMiddleware((context) => {
 	const { head, entry } = context.locals.starlightRoute;
@@ -10,7 +10,13 @@ export const onRequest = defineRouteMiddleware((context) => {
 		{ tag: "meta", attrs: { property: "og:image:type", content: "image/png" } },
 		{ tag: "meta", attrs: { property: "og:image:width", content: String(CARD_WIDTH) } },
 		{ tag: "meta", attrs: { property: "og:image:height", content: String(CARD_HEIGHT) } },
-		{ tag: "meta", attrs: { property: "og:image:alt", content: entry.data.title } },
+		{
+			tag: "meta",
+			attrs: {
+				property: "og:image:alt",
+				content: cardTitle(entry.data.title, entry.data.source?.product),
+			},
+		},
 		{ tag: "meta", attrs: { name: "twitter:image", content: image } },
 	);
 	if (entry.data.source?.markdownUrl) {

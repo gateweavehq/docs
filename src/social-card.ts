@@ -12,6 +12,14 @@ export function cardPath(id: string): string {
 	return `/og/${id || "index"}.png`;
 }
 
+/**
+ * The title a page's card shows. Every product's quickstart page is titled "Quickstart", so the
+ * card (and its alt text) names the product it came from; any other page keeps its own title.
+ */
+export function cardTitle(title: string, product?: string): string {
+	return title === "Quickstart" && product ? `${title}: ${product}` : title;
+}
+
 /** A description that fits under the title: cut at a word boundary, with an ellipsis. */
 export function cardDescription(text: string, max = 150): string {
 	const flat = text.replace(/\s+/g, " ").trim();

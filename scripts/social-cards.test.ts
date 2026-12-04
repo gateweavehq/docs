@@ -4,7 +4,7 @@ import { dirname, join } from "node:path";
 import { crc32, deflateSync } from "node:zlib";
 import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cardDescription, cardPath } from "../src/social-card.ts";
+import { cardDescription, cardPath, cardTitle } from "../src/social-card.ts";
 import { checkSocialCards, metaTags, pngSize } from "./social-cards.ts";
 
 const site = "https://docs.gateweave.com";
@@ -280,6 +280,16 @@ describe("helpers", () => {
 	it("names the card by page id, with the home page as index", async () => {
 		expect(cardPath("track/self-hosting")).toBe("/og/track/self-hosting.png");
 		expect(cardPath("")).toBe("/og/index.png");
+	});
+
+	it("names a product's quickstart card distinctly, and leaves other titles alone", async () => {
+		const id = cardTitle("Quickstart", "Gateweave ID");
+		const guard = cardTitle("Quickstart", "Gateweave Guard");
+		expect(id).not.toBe(guard);
+		expect(id).toContain("Gateweave ID");
+		expect(guard).toContain("Gateweave Guard");
+		expect(cardTitle("Quickstart")).toBe("Quickstart");
+		expect(cardTitle("Self-hosting", "Gateweave ID")).toBe("Self-hosting");
 	});
 
 	it("shortens long descriptions at a word boundary", async () => {
