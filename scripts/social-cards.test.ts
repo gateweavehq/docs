@@ -4,7 +4,12 @@ import { dirname, join } from "node:path";
 import { crc32, deflateSync } from "node:zlib";
 import sharp from "sharp";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { cardDescription, cardPath, cardTitle } from "../src/social-card.ts";
+import {
+	cardDescription,
+	cardPath,
+	cardTitle,
+	quickstartCardDescription,
+} from "../src/social-card.ts";
 import { checkSocialCards, metaTags, pngSize } from "./social-cards.ts";
 
 const site = "https://docs.gateweave.com";
@@ -290,6 +295,15 @@ describe("helpers", () => {
 		expect(guard).toContain("Gateweave Guard");
 		expect(cardTitle("Quickstart")).toBe("Quickstart");
 		expect(cardTitle("Self-hosting", "Gateweave ID")).toBe("Self-hosting");
+		expect(id.startsWith("Gateweave ID")).toBe(true);
+		expect(quickstartCardDescription("Quickstart", "Gateweave ID")).toBe(
+			"Set up Gateweave ID on your own Cloudflare account.",
+		);
+		expect(quickstartCardDescription("Quickstart", "Gateweave Guard")).not.toBe(
+			quickstartCardDescription("Quickstart", "Gateweave ID"),
+		);
+		expect(quickstartCardDescription("Quickstart")).toBeUndefined();
+		expect(quickstartCardDescription("Self-hosting", "Gateweave ID")).toBeUndefined();
 	});
 
 	it("shortens long descriptions at a word boundary", async () => {
