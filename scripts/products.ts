@@ -158,9 +158,9 @@ export const entryPoints: EntryPoint[] = [
 		use: "the route from an empty Cloudflare account to an agent that opens a pull request",
 	},
 	{
-		path: "/markdown/id/connect-an-app.md",
-		title: "Connect an app to Gateweave ID",
-		use: "add OpenID Connect sign-in to your own app",
+		path: "/markdown/id/quickstart.md",
+		title: "Quickstart: ID on your own Cloudflare account",
+		use: "deploy ID, claim the first owner account, and register an OpenID Connect app",
 	},
 	{
 		path: "/markdown/backup/restore.md",
@@ -168,9 +168,9 @@ export const entryPoints: EntryPoint[] = [
 		use: "restore Cloudflare data from an encrypted backup",
 	},
 	{
-		path: "/markdown/guard/self-hosting.md",
-		title: "Self-hosting Guard",
-		use: "run Guard and connect Cloudflare accounts and repositories",
+		path: "/markdown/guard/quickstart.md",
+		title: "Quickstart: Guard on your own Cloudflare account",
+		use: "deploy Guard, sign in, and prepare to connect a Cloudflare account",
 	},
 	{
 		path: "/markdown/mail/quickstart.md",

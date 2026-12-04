@@ -3,6 +3,7 @@ import { join } from "node:path";
 import { fromMarkdown } from "mdast-util-from-markdown";
 import { toString as textOf } from "mdast-util-to-string";
 import { visit } from "unist-util-visit";
+import { products } from "./products.ts";
 
 const EXPECTED_H2 = [
 	"Recommended entry points",
@@ -63,6 +64,12 @@ export function checkLlms(dist: string): string[] {
 		const stat = statSync(file);
 		if (!stat.isFile() || stat.size === 0) {
 			problems.push(`llms.txt: linked Markdown copy is empty: ${url.pathname}`);
+		}
+	}
+	for (const { key } of products) {
+		const quickstart = `/markdown/${key}/quickstart.md`;
+		if (existsSync(join(dist, quickstart.slice(1))) && !links.includes(`${SITE}${quickstart}`)) {
+			problems.push(`llms.txt: missing Quickstart entry point: ${quickstart}`);
 		}
 	}
 	return problems;
