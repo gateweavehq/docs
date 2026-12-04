@@ -12,6 +12,26 @@ export function cardPath(id: string): string {
 	return `/og/${id || "index"}.png`;
 }
 
+/**
+ * The title a page's card shows. Every product's quickstart page is titled "Quickstart", so the
+ * card (and its alt text) names the product it came from, first: the product is what tells the
+ * cards apart, and putting it first keeps it off an orphan line of its own. Any other page keeps
+ * its own title.
+ */
+export function cardTitle(title: string, product?: string): string {
+	return title === "Quickstart" && product ? `${product} quickstart` : title;
+}
+
+/**
+ * The one-line description a product's quickstart card falls back to when the page has none of
+ * its own. Undefined for anything else, so the site-wide default still applies there.
+ */
+export function quickstartCardDescription(title: string, product?: string): string | undefined {
+	return title === "Quickstart" && product
+		? `Set up ${product} on your own Cloudflare account.`
+		: undefined;
+}
+
 /** A description that fits under the title: cut at a word boundary, with an ellipsis. */
 export function cardDescription(text: string, max = 150): string {
 	const flat = text.replace(/\s+/g, " ").trim();
