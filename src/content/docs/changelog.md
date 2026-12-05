@@ -87,6 +87,7 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Agents
 
+- 2026-12-05 · [v0.37.0](https://github.com/gateweavehq/agents/releases/tag/v0.37.0)
 - 2026-11-27 · [v0.36.0](https://github.com/gateweavehq/agents/releases/tag/v0.36.0)
 
   - **Update.** There is no migration, in D1 or in the workspace registry. The registry records
@@ -128,14 +129,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   - **`TARGET_RULE`** decides what happens to a flagged call: `log`, the default in this release,
     records it, and `enforce` refuses it. To refuse now, set `enforce`; see "Tool destinations" in
     `docs/self-hosting.md`.
-
-- 2026-11-20 · [v0.33.0](https://github.com/gateweavehq/agents/releases/tag/v0.33.0)
-
-  - **Update.** The migration is in each workspace's registry and runs by itself when the workspace
-    is next used; there is no step for you.
-  - **Old copies.** From a week after a move, the daily run erases the old copies, at its next
-    run; a copy it could not erase is tried again the day after. A deployment that never
-    moved its objects into a jurisdiction has nothing to erase.
 
 [Full Gateweave Agents changelog](/agents/changelog/)
 
@@ -180,6 +173,7 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Mail
 
+- 2026-12-05 · [v0.5.0](https://github.com/gateweavehq/mail/releases/tag/v0.5.0)
 - 2026-11-27 · [v0.4.1](https://github.com/gateweavehq/mail/releases/tag/v0.4.1)
 
   No migration, variable or secret. Deploy as usual.
@@ -201,10 +195,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   No migration, variable or secret. Deploy as usual.
 
 - 2026-11-19 · [v0.2.2](https://github.com/gateweavehq/mail/releases/tag/v0.2.2)
-
-  No migration, variable or secret. Deploy as usual.
-
-- 2026-11-19 · [v0.2.1](https://github.com/gateweavehq/mail/releases/tag/v0.2.1)
 
   No migration, variable or secret. Deploy as usual.
 

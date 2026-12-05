@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/track-triage.md"
 source:
   product: "Gateweave Agents"
   title: "Triaging Gateweave Track issues"
-  version: "v0.36.0"
-  updatedAt: "2026-11-20T15:04:49Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/track-triage.md"
+  version: "v0.37.0"
+  updatedAt: "2026-12-03T11:09:37Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.37.0/docs/track-triage.md"
   markdownUrl: "/markdown/agents/track-triage.md"
 ---
 An agent run by Gateweave can triage each new issue in a
@@ -110,6 +110,16 @@ In Track, **Settings → Agents** lets an admin choose which kinds of change the
 proposes, such as the priority. Track holds those on the issue for a person to accept or dismiss,
 and tells the agent, which then says in its comment that it proposed them. Labels can stay
 direct while priority waits for a person, for example.
+
+### Runs group themselves in Track's activity
+
+When the agent writes through the Cloud endpoint (`https://track.gateweave.com/mcp`) with its
+agent key, each run sends one random value as the `X-Gateweave-Run-Id` header. Track recognizes
+it only after the key authenticates and uses it only to group that run's edits in the issue's
+activity, so a person can review or undo exactly what one run changed. The value is random,
+proves nothing by itself, and never leaves the connection to Track. Other MCP servers, and any
+self-hosted Track, receive no such header; their callers may still pass run metadata of their
+own, which Track treats as optional.
 
 ## Costs and limits
 

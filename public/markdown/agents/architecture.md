@@ -89,6 +89,30 @@ The UI, the API and auth ship as one Worker (`apps/web`), the same shape as Gate
   reports. They only see the pages they open, so a change to what a page loads still needs a look
   in a browser.
 
+### When a guard cannot read the session
+
+Hooks in front of endpoints of Better Auth's or of a plugin decide by the session the request
+came with: who sees a workspace's invitations, the tries at a password that one person's sessions
+share ("Changing a name or password") in front of changing a password and deleting an account,
+and the duplicate-member check before an invitation. Each leaves a request with no session to
+the endpoint, which answers 401 by itself. So each steps aside only when it is known that nobody
+is signed in, and reads the session through `sessionOf` (`apps/web/src/server/auth/session-of.ts`):
+
+- **No session cookie**, or one this server did not sign, is nobody, and the endpoint answers as
+  it does. Nothing more is asked of the database.
+- **A cookie whose session the database does not have, or has as ended,** is nobody too: the
+  person signed out, or was signed out. That costs one more read, for a request that is refused
+  anyway, and signing in again works as ever.
+- **A cookie whose session could not be read** is refused with 500, like any other request whose
+  query failed, and the reference is in the log. The endpoint is never reached, so nothing is
+  changed and nothing is listed.
+
+With the database answering, a hook reads the session once, as before, and decides as before.
+The signed session cookie is the only thing these endpoints take for a session: there is no
+cookie cache and no bearer plugin, and the tokens and keys of `/mcp` are checked by its own
+gateway. A hook that only writes to the audit log after an endpoint has answered still takes a
+session it cannot read for nobody, and writes nothing: the answer has been given by then.
+
 ### Signing in through a provider
 
 With `OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` set, Agents is a client of an OpenID
@@ -244,9 +268,10 @@ not synced to the browser yet (see "Decisions" in the spec).
   stays, since it is what lists the conversations, and the note stays too; nothing is reachable
   meanwhile, since no member is left. The daily run, after the prune and before the moves, notes
   any location row whose workspace is gone, then finishes two notes a run, those never tried
-  first; deleting a conversation or registry twice is harmless. Every try starts again from the
-  registry's list, so a workspace with thousands of conversations can need more calls than one run
-  has. A note for a workspace that still exists is dropped and nothing is deleted. The GitHub App installation stays on GitHub until
+  first; deleting a conversation or registry twice is harmless. The registry records each
+  conversation whose object is gone, so a retry continues where the last one stopped, and the
+  daily run tries at most 200 conversations across its notes, so one big deletion cannot take the
+  moves' calls. A note for a workspace that still exists is dropped and nothing is deleted. The GitHub App installation stays on GitHub until
   someone uninstalls it there.
 
 ### Where a workspace lives
@@ -849,6 +874,15 @@ with no repository and its own id as its key, and a row in `agent_definitions` b
 - **The model** is a provider and the provider's id for it. The form lists the models the
   workspace's key can use (`listModels`), and takes any id, so an agent can be defined before the
   key is added.
+- **Spending caps.** An owner or admin with a fresh session can set the workspace's daily and
+  monthly caps in US dollars on model use with its own keys. Empty means no cap; a value that is
+  not a non-negative number is kept but reads as zero, so a typo never lifts a cap, and zero
+  refuses every new turn. Runs with every keyed provider are summed at list prices for the UTC day
+  or month. Once a cap is reached the next turn is refused with the cap and its reset, as a
+  `budget-limit` to Track; with either cap set, an unpriced model is refused because its cost
+  cannot count. When a finished run passes 80% or 100% of a positive cap, owners and admins are
+  emailed once for that share in that period. A cap covers only runs through Agents, not other use
+  of the same provider account, and the settings page says so.
 - **Instructions** are a library asset of kind instructions or prompt, pinned to a version as a
   setup's assets are, and all text. The agent reads it through `agent_assets`, so the asset's
   page lists the agent. A new version in the library changes nothing until someone moves the pin.
@@ -1057,7 +1091,10 @@ to, through Better Auth's MCP plugin (the `jwt()` and `mcp()` plugins in
    client under any name, so the consent page also says where the grant will go, and consent is
    never skipped.
 3. The agent gets an access token, a JWT bound to the `/mcp` URL with the `agents` scope, and a
-   refresh token. The gateway (`apps/web/src/server/mcp/index.ts`) verifies the signature, the
+   refresh token. New authorization codes and every refresh-token rotation carry the approving
+   consent row's id. Where exact approval binding is staged, the access token names it as
+   `consent_id`; a replacement approval does not inherit those credentials. The gateway
+   (`apps/web/src/server/mcp/index.ts`) verifies the signature, the
    audience and the scope (`protect.ts`). It reads Agents' signing keys in-process rather than
    from the JWKS URL, because a Worker cannot reliably fetch its own hostname. Session cookies are
    never accepted there, so a web page cannot make a signed-in browser call it, and no Origin
@@ -1269,9 +1306,12 @@ until their operator opts in. Cloud offers them only to the workspaces it invite
   - **Monthly budget.** `SANDBOX_MONTHLY_BUDGET` covers the whole deployment. Before such a turn
     and after it ends, the registry reports the workspace's figure for the month to `SandboxMeterDO`
     (`packages/registry/src/sandbox-meter.ts`). That is one Durable Object per deployment, bound as
-    `SANDBOX_METER`, with no route. It keeps each workspace's latest figure, and prices the total
-    at `SANDBOX_SECOND_PRICE`, the most a second of the machine costs. Turns are refused once that
-    reaches the budget.
+    `SANDBOX_METER`, with no route. It keeps each workspace's latest figure and each turn's
+    outstanding reservation, keyed by the run, and prices the total at `SANDBOX_SECOND_PRICE`, the
+    most a second of the machine costs. The admission or refusal is made in that object's
+    transaction, so two workspaces cannot spend the same remaining budget at once. A report moves
+    the time it measured out of that workspace's outstanding reservations; settlement removes the
+    run's reservation, and a failed settlement is retried rather than dropped.
     - The first report to pass 80% or 100% calls `sandboxBudgetPassed` once a month. The app's
       `RegistryDO` emails `SANDBOX_ALERT_EMAIL` from there.
     - A budget without the meter refuses too.
@@ -1371,10 +1411,40 @@ until their operator opts in. Cloud offers them only to the workspaces it invite
     a `package.json` at the base names. Snapshots, fixtures and Vite or Python test and lint
     configuration count as well. Added files are never flagged. A comparison that cannot be read,
     or that lists 300 files (GitHub's limit), is a draft too. The turn's abort signal is checked
-    right after the review, so a stopped turn creates, updates and converts nothing. A pull
-    request that is open already is converted to a draft (GraphQL `convertPullRequestToDraft`,
-    which REST cannot do) and its section is rewritten; a pull request that failed its checks
-    still stays as it is.
+    right after the review, so a stopped turn creates, updates and converts nothing. The section
+    carries the evidence of the tool's `checkEdits` input — why the files had to change, the
+    expected effect, what the checks did before, what they did after, and the model — marked as
+    the agent's answers except for the after result. A pull request that is open already is
+    converted to a draft (GraphQL `convertPullRequestToDraft`, which REST cannot do) whenever the
+    comparison is unverified or a check file is edited, even when the agent supplied its why, and
+    its section is rewritten. The workspace registry records only whether trusted evidence is
+    missing for the repository, pull request and compared head; an unverified comparison counts
+    as missing. Before the first write, the proposal queues the registry write and any exact-head
+    draft conversion in the conversation's own SQLite outbox with a one-time identity and schedules its
+    enforcement. Sends of the same exact head are serialized, and only the one-time identity they belong to
+    can complete or reschedule the row. An immediate failure or a restart retries that unit with
+    bounded backoff (five tries, then it is given up); the conversation memory additionally lets an identical tool-call replay write it
+    again. After the write, and again when GitHub delivers `ready_for_review`, the live pull
+    request is read and draft status is restored if it is open, ready and still at the same head.
+    The same exact-head read guards the conversion made while an existing pull request is updated.
+    The registry keeps three states for that exact head: missing evidence (`true`), compared and
+    cleared (`false`) and no record yet. The app writes the commit status
+    `gateweave/check-evidence`: pending while no record has arrived, failure when evidence is
+    missing, and success when it is present. An ordinary pull request or fork outside Gateweave's
+    exact conversation-branch shape receives success because this gate does not apply to it.
+    Pull-request webhook deliveries refresh the status, so a delayed or replayed delivery re-reads
+    the registry rather than trusting editable pull-request text. A merge-queue delivery reads the
+    queued pull request back from GitHub, verifies that the group commit's first parent is the
+    group's base and its only other parent is the pull request's current head, and writes the
+    status on the group commit itself. When the why is there, a person's ready-for-review choice
+    stands. Requiring `gateweave/check-evidence` in a repository ruleset is the merge gate; it must
+    not be required on a queue-protected branch until the app has the merge-queue event and that
+    path has been qualified against a test repository.
+    A pull request that failed its checks still stays as it is.
+    Disconnecting a GitHub installation waits for status POSTs already dispatched for that
+    installation before its registry scope is removed. Full workspace deletion has a separate
+    limit: it releases the D1 installation link before an already dispatched status POST drains,
+    so that deletion does not guarantee the POST has finished.
   - **A script is named by its words, not by what a shell would do with it.** The tool reads
     every `package.json` of the base commit (one recursive tree read at the merge base, and the
     commit the comparison saw for the branch's side). A file that existed at the base and that
@@ -1649,6 +1719,11 @@ The disclosure and trailer cannot be turned off.
 
 ## Chat
 
+Members talk to agents run by Gateweave on the Chat page. Each conversation is a Durable Object
+of its own, `ConversationAgent` (`packages/runtime`), built on the Agents SDK's `AIChatAgent`: it
+keeps the messages in its SQLite, streams the reply over a WebSocket, and picks a stream back up
+after a reconnect.
+
 Workspace owners and admins can pause an agent with their session cookie. Resuming it requires
 a fresh Better Auth session. The registry refuses new chat, trigger and outside-task turns for a
 paused agent, including turns answered by a team lead. A refused team call records the reason in
@@ -1659,11 +1734,6 @@ stops with the pause reason. The runtime reads the pause by agent id, so removin
 does not hide it from a run under way. A failed read fails open in the loop, where it costs at most
 one more step and stopping a whole run on a transient error would be worse, and fails closed for
 the CLI's requests, which answer a transient `503` that the CLI retries.
-
-Members talk to agents run by Gateweave on the Chat page. Each conversation is a Durable Object
-of its own, `ConversationAgent` (`packages/runtime`), built on the Agents SDK's `AIChatAgent`: it
-keeps the messages in its SQLite, streams the reply over a WebSocket, and picks a stream back up
-after a reconnect.
 
 - **A conversation belongs to the member who started it.** The registry keeps the index
   (`conversations`: the agent, who started it, the title and when), and nobody else lists, opens
@@ -1799,8 +1869,9 @@ conversation's Durable Object keeps its trace (`packages/runtime/src/trace.ts`).
 - **A restart can cut a run short.** When a conversation wakes, it closes the runs it finds still
   open as `interrupted`, at the last moment its trace saw them move, and reports them. A
   conversation nobody opens again never wakes, so the registry marks runs older than an hour
-  `interrupted` itself, with no end, before it lists or sums them. If the conversation does wake
-  later, its report still fills in what the run used, once.
+  `interrupted` itself, with no end, in its maintenance, before it admits a turn, and before it
+  lists or sums them. If the conversation does wake later, its report still fills in what the run
+  used, once.
 - **Cost is an estimate**, in millionths of a dollar: each request at the list prices of the day
   it ran (`packages/model/src/prices.ts`), with cache reads and writes at their own rates and the
   long-context rates when a request crosses its model's threshold. A model the table does not
@@ -1843,6 +1914,15 @@ conversation's Durable Object keeps its trace (`packages/runtime/src/trace.ts`).
   fails the run, and without the binding nothing is written. It lets whoever runs the server see
   usage across workspaces, for charts and billing, without asking each registry; docs/self-hosting.md
   has the fields and a query.
+
+### Synthetic run baseline
+
+From the repository root, run
+`pnpm --filter @gateweave/agents-runtime test test/harness-baseline.test.ts --reporter=verbose --no-color`.
+The fixed fixtures check one read-only Track lookup, one exact sandbox file diff, and resuming a
+WebSocket reply after disconnecting without repeating the edit. The fixtures assert the first run
+and exact tool counts. Record the commit and elapsed test time alongside the results. The fake
+provider uses scripted usage values, and elapsed time measures local test execution.
 
 ## Teams
 
@@ -1932,6 +2012,15 @@ many runs it may start a day.
   run and starts nothing. A retry while its run is starting gets `409` with `Retry-After`, since
   that run may yet fail to begin. One that was over a limit or could not begin is taken again;
   one left starting for a minute, as when the Worker stopped in between, too.
+- **Pinned Mail receiver.** Internal trigger creation can pin one receiver per Agents workspace to
+  a Mail workspace, mailbox and arrival cutoff. It starts paused. Leave it paused until the matching
+  Worker version and mailbox-scoped draft credential have been verified. This receiver verifies the
+  original request bytes, then checks for a `message.received` event from its pinned source with a
+  matching arrival timestamp at or after the cutoff and at most 24 hours old. Its fixed prompt carries
+  only the workspace, mailbox and message IDs. A Registry receipt keyed by those IDs stays for
+  24 hours from admission, independently of trigger or run deletion. A retry or replacement receiver
+  acknowledges the prior run while it exists. If it was removed, the receipt still acknowledges the
+  duplicate without starting another run.
 - **Limits.** A trigger starts at most 10 runs a minute and its own number a day (50 unless set,
   up to 1,000), counting the runs that began and those about to, in the write that admits the
   delivery. Past either, the sender gets `429` with `Retry-After`. A workspace has at most 50
@@ -1990,7 +2079,8 @@ many runs it may start a day.
   every five minutes, and one that never runs is refused. A scheduled trigger takes no webhooks:
   its URL answers `404` and its secret is never shown. The registry keeps each one's next time
   (`triggers.next_run_at`, null while paused) and sets its alarm for the earliest, together with
-  the label scans. When the alarm fires, each due schedule is admitted in one write as a delivery
+  the label scans and the oldest running run's timeout. When the alarm fires, each due schedule is
+  admitted in one write as a delivery
   with the id `schedule:<due time>`, under the same limits as a webhook's, and its next time is
   taken from then on. A schedule that fell behind, as when nothing woke the registry, runs once
   rather than once for each time it missed. The run starts in its own conversation, as a
@@ -2002,6 +2092,144 @@ many runs it may start a day.
   run, was skipped, went over a limit or failed, and why.
 - **Deleting a trigger** deletes its deliveries; the conversations and runs it started stay. A
   team's triggers go with the team.
+
+### Pull request reviews
+
+A review agent has a trigger of the kind `pull_request` (`triggers.pull_request`). Like a scheduled
+trigger it has no URL, so a webhook posted to it answers `404`, and it has no secret at all: it is
+made with `createReviewTrigger`, which seals and returns nothing (`createTrigger` refuses the
+kind, and `replaceTriggerSecret` has nothing to replace). The trigger list gives it no URL and the
+trigger page no webhook or secret controls. Its deliveries are made by the registry (`packages/registry/src/pull-request-reviews.ts`), and nothing
+is started from GitHub's webhook: in v1 only pull requests the workspace's own agents opened are
+reviewed.
+
+- **The ready-made setup.** Until an owner or admin sets it up, a repository has no review. The
+  Agents page offers **Review pull requests** only while `REVIEW_GATE.passed` records a passed
+  replay-gate run. The dialog shows its date, engine and model, hits out of 35, the findings judged
+  real and the blind precision check as counts, for that model only, and its notice for a server
+  without sandboxes shows them too. The server function is owners' and admins' alone and refuses
+  the write while the gate has no checked pass; the deployment setting `REVIEW_GATE_UNPASSED`
+  closes the gate there too, and nothing can open it. Only the exact value `1` counts. It exists
+  so the closed-gate refusal can be tested, and it is in the settings table of
+  [self-hosting.md](/agents/self-hosting/#settings). While it is set the Agents page does not offer the
+  card (`getAgents` returns the gate this deployment goes by, never the setting), and a refused
+  setup names the setting in its error. It applies the server's offers first: no
+  provider key, no sandboxes, a GitLab repository or an engine that does not fit the provider
+  makes nothing. In one registry write `setUpPullRequestReview` makes the instructions as a
+  library asset, the agent with a sandbox on the chosen repository and memory off, and its
+  `pull_request` trigger, limited to 30 runs a day. A reviewer bound to a repository reviews only
+  pull requests there. Memory stays off for any agent with such a trigger: the write that would
+  turn it on is refused, because review runs stay confined to the pull request. Reviews count
+  toward the workspace's sandbox minutes, like every other run. They are paid with the
+  workspace's own key for a keyed provider, or by the deployment for Workers AI (see Workers AI).
+  The reviewer is a second reader, never the approval.
+
+- **One source of deliveries.** When `finishRun` closes a run that recorded a pull request, the
+  registry makes one review for the head the run left (`runPullRequest` carries `head`, the pull
+  request's `state`, and whether it is a `draft` and why). There is one for each repository, pull
+  request and head in the whole workspace, whatever the number of its `pull_request` triggers: the
+  id is the row's key, and the trigger that reviews it is chosen once, the oldest that is on (the
+  lowest id breaks a tie; a paused one only when none is on). Deleting that trigger moves a queued
+  review to the one that remains, or drops it with the last, and leaves a review that began or
+  ended in place with no trigger, so a trigger that replaces it does not review the head again.
+  `open_pull_request` records the head each push leaves on a pull request the run recorded, even
+  when the update of the pull request's words fails after the push. Only a run that ended `succeeded` or `step-limit` does; a run that ended `failed`,
+  `stopped` or `interrupted` makes none. Nor does a closed or merged pull request, or one in a
+  repository the workspace's app no longer reaches. A head that already has a delivery makes no
+  other, whatever came of that review, so a second run that ends at the same head makes none.
+- **A draft is reviewed.** An agent opens a draft when its checks failed or its branch edits its
+  own tests or checks; those are the pull requests most worth a second reader. `draft` is
+  GitHub's word, read before the review is admitted and again by the turn. The run's account of why
+  is made by the tool of the checks' status (which check ended how) and of the changed files (their
+  paths and how they changed), never of a command or its output, since the Runs page shows it. The
+  completed review, the result of `submit_review`, opens with `summary` (`reviewSummary`): the
+  counts, and that the pull request is a draft and why, or that the run recorded none.
+- **Admitted as a trigger's delivery.** The alarm first reads each due pull request from GitHub,
+  outside the registry's synchronous write (`readReviewPull`), and ends as `skipped`, with no
+  delivery, conversation or run, one that was closed or merged since the builder's run, whose head
+  moved on or that GitHub no longer has. A pull request GitHub cannot be read about makes no
+  delivery either: only GitHub's word that it is open at the reviewed head does, so the review
+  stays `queued` and is read again on its next try (the tries of "No delivery is lost"). The rest
+  are admitted with `admitDelivery`,
+  under the id `review:<repository id>:<number>:<head>`, so the trigger's limits per minute and
+  per day, its pause, "What came lately" and the ownership of its runs apply as to a webhook's.
+  At most three are admitted by one alarm. A review whose run never reports is failed after the
+  run's time limit and ten minutes, and the alarm is scheduled for that moment beside the queued
+  reviews' times, so it happens in a workspace with nothing else to do.
+- **No delivery is lost.** A review the trigger's limits, the workspace's sandboxes
+  (`MAX_WORKSPACE_SANDBOXES`) or the day's or month's sandbox minutes cannot take yet stays
+  `queued` and is tried again by the alarm after 5 minutes, then 15, 60, 180, 360 and 720: six
+  times in about twenty-two hours (`REVIEW_RETRY_MINUTES`), and then `failed`. The sandbox slot
+  invariant of "Sandboxes" holds: a run is what holds a slot, and `beginReviewTurn` decides on
+  the limits in the write that opens the run, so no sandbox is used before a run exists. That is
+  why the pull request, its diff and its size are read before the run begins, from GitHub.
+- **The turn.** `ConversationAgent.reviewTurn` reads the pull request and its diff from GitHub
+  with the workspace's app and makes the message, `reviewMessage(diff, criteria)`, from the diff
+  and the pull request's title and description without Gateweave's checks section and AI
+  disclosure (`reviewCriteria`), both whole. The message is held to one limit that the registry
+  shares (`REVIEW_MESSAGE_LIMIT`), the longest message a diff within `REVIEW_LIMITS.diffBytes`, its
+  fences, and the longest title and description GitHub allows can make. The turn also reads the
+  commit where the head left the branch the pull request is based on, and reads the diff between
+  those two commits, so the diff is pinned to commits and does not change when the base branch
+  advances. That text is read once per turn and kept: `submit_review` checks the findings'
+  lines (`offDiff`) against it as it is, and the sandbox makes no diff of its own, so the model and
+  the check cannot differ. It ends the review as `skipped`, with the reason and no run, when
+  the pull request is closed, when its head is no longer the one reviewed, or when the diff is
+  over `REVIEW_LIMITS.diffBytes` ("The diff is too large to review"). Each review has a fresh
+  conversation of its own; it holds no message of the builder's, no review thread and no memory.
+  Its tools are the sandbox's and `submit_review`: no `open_pull_request`, no `remember` or
+  `recall`, no MCP server and no edge. Only agents on Gateweave's own loop with a sandbox can
+  review.
+- **The checkout.** `RunnerSandbox.checkout` takes a `review` mode: it fetches
+  `refs/pull/<number>/head`, checks that the commit it finds is the head it was given, checks that
+  commit out detached, and opens no push window, so nothing in it can be pushed. A head that is
+  no longer on GitHub answers `gone`, which ends the review as `skipped`.
+- **Storage.** `pull_request_reviews` (migration `0050`) holds one row for each head, keyed by the
+  delivery's id: the trigger (null once deleted), the repository, number, head, the builder's run and the review's own, the status (`queued`,
+  `running`, `posted`, `failed` or `skipped`) and why, the counts (found, shown, proven) and the
+  retries. The findings' text stays in the review conversation, as the result of `submit_review`,
+  and not in the registry, which follows the rule of "Runs" that a trace holds no message text.
+  `posted` means the run ended with its counts recorded; where the findings are shown is
+  the next slice's. `shown` counts the findings on the diff.
+
+### Review continuation evidence
+
+`setReviewContinuationConsent` lets a signed-in workspace owner designate up to 20 GitHub
+reviewer IDs for a repository. Consent starts off, and an empty list revokes it. The Registry
+records the owner, the time, and an opaque revision in its local key-value storage. The server
+rechecks the signed-in owner after reading the D1 link. The Registry's synchronous transaction
+rechecks the repository, connection, reachability epoch, and last observed policy revision.
+Revocation keeps an empty policy with a new revision. A grant based on the earlier revision
+then fails. A repository transferred between installations gets a new reachability epoch,
+including when it returns to an earlier installation.
+
+A signed changes-requested receipt supplies the reviewer ID. The allowlist identifies accounts
+the owner designated. GitHub may report a machine account as a user, so this cannot establish
+who wrote a particular review. The owning run records immutable repository identity when a
+GitHub create or update response confirms the repository on both sides of the pull request and
+matches the pushed head and branch. An update must also confirm the selected pull request number.
+The read-only evaluator requires that identity, a signed receipt for the same head, and a current
+agent binding to that repository. It checks stop and pause state and requires the current
+responder to match the owning run's agent. The signed submission time must be strictly later
+than the current consent revision's timestamp and at or before the Registry's first receipt time.
+Duplicate deliveries keep that first receipt and its submission time, even if it was missing.
+GitHub's authenticated current review must report the same submission instant. The evaluator
+compares the consent revision, connection, epoch, times and exact pull request coordinates on
+both sides of the provider read. Revoking and granting consent again sets a new cutoff.
+
+The comparisons use UTC epoch milliseconds. GitHub commonly reports whole seconds, which
+normalize to the start of that second. A whole-second submission at or before the consent
+timestamp fails the cutoff, including when both were recorded in the same second. The evaluator
+requires timestamps that can be represented exactly in milliseconds. These checks establish
+ordering of the recorded timestamps. Clock skew and GitHub's precision limit what the records
+can say about the physical order of events. D1 and the Registry are observed separately. An exact
+pull request write timestamp and a fresh once-only claim are separate work. The application
+currently has no caller for this evaluator.
+
+Workspace moves omit consent, and imports clear the destination's prior copy. A new Registry
+requires a fresh grant. SQL backups omit consent because they omit key-value storage. An
+out-of-band point-in-time rollback of the same object's entire storage could restore an older
+grant, so such a rollback requires clearing consent before making the restored object available.
 
 ### Track triage
 

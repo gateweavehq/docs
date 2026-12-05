@@ -85,6 +85,9 @@ The first deploy does three things:
 Every later `pnpm run deploy` builds, applies new migrations, and only then deploys. Durable
 Objects migrate their own storage when each one wakes.
 
+Finish any workspace moves before deploying an update with registry migrations. A registry
+that is frozen for a move refuses migration writes until the move ends.
+
 Workspaces can save model keys and secret values at once, encrypted under a key made from
 `BETTER_AUTH_SECRET`. That secret was generated and never shown, and Cloudflare does not show a
 secret again, so nobody can keep a copy of it: delete or recreate the Worker, and everything
@@ -167,37 +170,102 @@ through a deploy, because `wrangler.jsonc` sets `keep_vars`. A server older than
 plain variables on every deploy, and a limit that is not set is no limit, so look through them
 after updating.
 
-| Name                          | What it does                                                                                                                                                              |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET`          | Signs sessions. Required: a generated value of at least 32 characters. Also encrypts workspaces' secrets while `SECRETS_KEY` is unset.                                    |
-| `BETTER_AUTH_URL`             | The address people use, such as `https://agents.example.com`. Inferred from each request when unset, and then `/mcp` is off.                                              |
-| `SECRETS_KEY`                 | Encrypts what workspaces entrust to the server (32 random bytes, base64). Set it for anything beyond a first try; see [below](#the-key-that-encrypts-workspaces-secrets). |
-| `SECRETS_FROM_AUTH_SECRET`    | `off` stops the server from encrypting under a key made from `BETTER_AUTH_SECRET`: without a `SECRETS_KEY` it then keeps no secrets at all.                               |
-| `GITHUB_CLIENT_ID`            | Turns on "Sign in with GitHub", with `GITHUB_CLIENT_SECRET`.                                                                                                              |
-| `GITHUB_CLIENT_SECRET`        | The client secret of the same GitHub OAuth app.                                                                                                                           |
-| `OIDC_ISSUER`                 | Turns on an OpenID Connect provider, with the two below. See [below](#sign-in-through-an-openid-connect-provider).                                                        |
-| `OIDC_CLIENT_ID`              | This deployment's client ID at the provider.                                                                                                                              |
-| `OIDC_CLIENT_SECRET`          | Its client secret there.                                                                                                                                                  |
-| `OIDC_PROVIDER_NAME`          | What the sign-in button calls it. Unset: "single sign-on".                                                                                                                |
-| `GITHUB_APP_*`                | The six settings of the GitHub App that connects workspaces to repositories; see [github-app.md](/agents/github-app/).                                                          |
-| `EMAIL_FROM`                  | Turns on email (invitations, password reset), such as `Gateweave Agents <agents@example.com>`.                                                                            |
-| `LEGAL_NOTICE_URL`            | The address of your legal notice. See [below](#your-legal-pages).                                                                                                         |
-| `PRIVACY_POLICY_URL`          | The address of your privacy policy.                                                                                                                                       |
-| `TERMS_URL`                   | The address of your terms.                                                                                                                                                |
-| `SIGN_UP_REQUEST_URL`         | Where "Ask for access" leads while sign-up is by invitation: an https address. See [below](#who-may-sign-up).                                                             |
-| `AI_GATEWAY_URL`              | Sends model calls through a Cloudflare AI Gateway: `https://gateway.ai.cloudflare.com/v1/<account>/<gateway>`.                                                            |
-| `AI_GATEWAY_TOKEN`            | The gateway's token, when it is authenticated.                                                                                                                            |
-| `WORKERS_AI_TOKEN`            | Offers Workers AI models to every workspace, paid by your account. A Cloudflare API token with Workers AI.                                                                |
-| `CLOUDFLARE_ACCOUNT_ID`       | The account that pays for Workers AI. Taken from `AI_GATEWAY_URL` when unset.                                                                                             |
-| `WORKERS_AI_WORKSPACES`       | The ids of the workspaces that may use Workers AI, separated by commas; `sandbox` for those `SANDBOX_WORKSPACES` invites. Every workspace when unset.                     |
-| `WORKERS_AI_DAILY_DOLLARS`    | US dollars each workspace may spend on Workers AI in a day (UTC), at its list prices.                                                                                     |
-| `SANDBOX_WORKSPACES`          | The ids of the workspaces that may use sandboxes, separated by commas. Every workspace when unset.                                                                        |
-| `SANDBOX_DAILY_MINUTES`       | Minutes of sandbox time each workspace may use in a day (UTC).                                                                                                            |
-| `SANDBOX_MONTHLY_MINUTES`     | Minutes of sandbox time each workspace may use in a month (UTC). Unset or empty leaves it unlimited.                                                                      |
-| `SANDBOX_MONTHLY_BUDGET`      | US dollars the server may spend on sandboxes in a month (UTC).                                                                                                            |
-| `SANDBOX_ALERT_EMAIL`         | Who hears when sandboxes have spent 80% and then all of the monthly budget. Needs email.                                                                                  |
-| `INVITATION_CONTACT`          | Where a workspace asks for an invitation to Workers AI or sandboxes: an email address or an https URL. Settings > Models links to it. Keep an address as a secret.        |
-| `DURABLE_OBJECT_JURISDICTION` | Keeps workspaces in a jurisdiction, such as `eu`. See [above](#keeping-data-in-one-jurisdiction).                                                                         |
+| Name                          | What it does                                                                                                                                                                                                                                                                                                                                          |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BETTER_AUTH_SECRET`          | Signs sessions. Required: a generated value of at least 32 characters. Also encrypts workspaces' secrets while `SECRETS_KEY` is unset.                                                                                                                                                                                                                |
+| `BETTER_AUTH_URL`             | The address people use, such as `https://agents.example.com`. Inferred from each request when unset, and then `/mcp` is off.                                                                                                                                                                                                                          |
+| `EXTERNAL_MCP`                | `1` serves the staging-only read-only external MCP façade at `/mcp/external`. Leave it unset in production while the client compatibility matrix is unfinished.                                                                                                                                                                                       |
+| `OAUTH_CIMD`                  | `1` accepts OAuth Client ID Metadata Documents beside dynamic client registration. It needs `BETTER_AUTH_URL`; without one the setting is ignored. Leave it unset in production until the client compatibility matrix verifies CIMD sign-in, refresh, revoke and rollback.                                                                            |
+| `SECRETS_KEY`                 | Encrypts what workspaces entrust to the server (32 random bytes, base64). Set it for anything beyond a first try; see [below](#the-key-that-encrypts-workspaces-secrets).                                                                                                                                                                             |
+| `SECRETS_FROM_AUTH_SECRET`    | `off` stops the server from encrypting under a key made from `BETTER_AUTH_SECRET`: without a `SECRETS_KEY` it then keeps no secrets at all.                                                                                                                                                                                                           |
+| `GITHUB_CLIENT_ID`            | Turns on "Sign in with GitHub", with `GITHUB_CLIENT_SECRET`.                                                                                                                                                                                                                                                                                          |
+| `GITHUB_CLIENT_SECRET`        | The client secret of the same GitHub OAuth app.                                                                                                                                                                                                                                                                                                       |
+| `OIDC_ISSUER`                 | Turns on an OpenID Connect provider, with the two below. See [below](#sign-in-through-an-openid-connect-provider).                                                                                                                                                                                                                                    |
+| `OIDC_CLIENT_ID`              | This deployment's client ID at the provider.                                                                                                                                                                                                                                                                                                          |
+| `OIDC_CLIENT_SECRET`          | Its client secret there.                                                                                                                                                                                                                                                                                                                              |
+| `OIDC_PROVIDER_NAME`          | What the sign-in button calls it. Unset: "single sign-on".                                                                                                                                                                                                                                                                                            |
+| `GITHUB_APP_ID`               | The GitHub App that connects workspaces to repositories: its id. All six are needed; see [github-app.md](/agents/github-app/).                                                                                                                                                                                                                              |
+| `GITHUB_APP_SLUG`             | The app's slug.                                                                                                                                                                                                                                                                                                                                       |
+| `GITHUB_APP_CLIENT_ID`        | The app's client id.                                                                                                                                                                                                                                                                                                                                  |
+| `GITHUB_APP_CLIENT_SECRET`    | The app's client secret.                                                                                                                                                                                                                                                                                                                              |
+| `GITHUB_APP_PRIVATE_KEY`      | The app's private key.                                                                                                                                                                                                                                                                                                                                |
+| `GITHUB_APP_WEBHOOK_SECRET`   | The app's webhook secret.                                                                                                                                                                                                                                                                                                                             |     |
+| `EMAIL_FROM`                  | Turns on email (invitations, password reset), such as `Gateweave Agents <agents@example.com>`.                                                                                                                                                                                                                                                        |
+| `LEGAL_NOTICE_URL`            | The address of your legal notice. See [below](#your-legal-pages).                                                                                                                                                                                                                                                                                     |
+| `PRIVACY_POLICY_URL`          | The address of your privacy policy.                                                                                                                                                                                                                                                                                                                   |
+| `TERMS_URL`                   | The address of your terms.                                                                                                                                                                                                                                                                                                                            |
+| `SIGN_UP_REQUEST_URL`         | Where "Ask for access" leads while sign-up is by invitation: an https address. See [below](#who-may-sign-up).                                                                                                                                                                                                                                         |
+| `AI_GATEWAY_URL`              | Sends model calls through a Cloudflare AI Gateway: `https://gateway.ai.cloudflare.com/v1/<account>/<gateway>`.                                                                                                                                                                                                                                        |
+| `AI_GATEWAY_TOKEN`            | The gateway's token, when it is authenticated.                                                                                                                                                                                                                                                                                                        |
+| `WORKERS_AI_TOKEN`            | Offers Workers AI models to every workspace, paid by your account. A Cloudflare API token with Workers AI.                                                                                                                                                                                                                                            |
+| `CLOUDFLARE_ACCOUNT_ID`       | The account that pays for Workers AI. Taken from `AI_GATEWAY_URL` when unset.                                                                                                                                                                                                                                                                         |
+| `WORKERS_AI_WORKSPACES`       | The ids of the workspaces that may use Workers AI, separated by commas; `sandbox` for those `SANDBOX_WORKSPACES` invites. Every workspace when unset.                                                                                                                                                                                                 |
+| `WORKERS_AI_DAILY_DOLLARS`    | US dollars each workspace may spend on Workers AI in a day (UTC), at its list prices.                                                                                                                                                                                                                                                                 |
+| `SANDBOX_WORKSPACES`          | The ids of the workspaces that may use sandboxes, separated by commas. Every workspace when unset.                                                                                                                                                                                                                                                    |
+| `SANDBOX_DAILY_MINUTES`       | Minutes of sandbox time each workspace may use in a day (UTC).                                                                                                                                                                                                                                                                                        |
+| `SANDBOX_MONTHLY_MINUTES`     | Minutes of sandbox time each workspace may use in a month (UTC). Unset or empty leaves it unlimited.                                                                                                                                                                                                                                                  |
+| `SANDBOX_MONTHLY_BUDGET`      | US dollars the server may spend on sandboxes in a month (UTC).                                                                                                                                                                                                                                                                                        |
+| `SANDBOX_ALERT_EMAIL`         | Who hears when sandboxes have spent 80% and then all of the monthly budget. Needs email.                                                                                                                                                                                                                                                              |
+| `SANDBOX_IDLE_MINUTES`        | Minutes without a request after which a sandbox stops (5 when unset).                                                                                                                                                                                                                                                                                 |
+| `SANDBOX_TURN_COST`           | US dollars a turn reserves against the workspace's model-key and Workers AI caps. No reservation when unset.                                                                                                                                                                                                                                          |
+| `SANDBOX_TURN_SECONDS`        | Seconds a turn reserves at sandbox admission, including projected idle time. No reservation when unset.                                                                                                                                                                                                                                               |
+| `TARGET_RULE`                 | `log` (the default) or `enforce` for destinations the agent learned only from outside content. See [below](#tool-destinations).                                                                                                                                                                                                                       |
+| `FILES_ONLY_RUNS`             | `1` lets through turns of agents set to work on a repository's files without a sandbox. Unset everywhere for now.                                                                                                                                                                                                                                     |
+| `AGENTS_DEMO`                 | Never for self-hosting. `1` is Gateweave's public demo switch, set by the demo environment.                                                                                                                                                                                                                                                           |
+| `AGENTS_RELEASE_PILOT`        | Private synthetic Flows staging pilot only. One JSON scope with `workspaceId`, `triggerId`, repository `gateweave-fixture/mmo-71`, and an exact `flowRevision` (1–128 letters, digits, dots, underscores, colons or hyphens). Leave unset in normal deployments.                                                                                      |
+| `AGENTS_RELEASE_LINKS`        | Staging-only JSON mapping of two synthetic releases to distinct Track sources and secret slots. See below.                                                                                                                                                                                                                                            |
+| `AGENTS_RELEASE_LINK_KEY_A`   | Scoped Track source bearer key for the release mapped to slot `a`. Staging secret.                                                                                                                                                                                                                                                                    |
+| `AGENTS_RELEASE_LINK_KEY_B`   | Scoped Track source bearer key for the release mapped to slot `b`. Staging secret.                                                                                                                                                                                                                                                                    |
+| `REVIEW_GATE_UNPASSED`        | `1` closes the pull request review gate on this server: **Review pull requests** is not offered and setting it up is refused, naming this setting. Only the exact value `1` counts; any other value, or none, leaves the recorded gate in charge. It exists so the closed-gate refusal can be tested, and it can never open the gate. Leave it unset. |
+| `INVITATION_CONTACT`          | Where a workspace asks for an invitation to Workers AI or sandboxes: an email address or an https URL. Settings > Models links to it. Keep an address as a secret.                                                                                                                                                                                    |
+| `DURABLE_OBJECT_JURISDICTION` | Keeps workspaces in a jurisdiction, such as `eu`. See [above](#keeping-data-in-one-jurisdiction).                                                                                                                                                                                                                                                     |
+
+The fixed release pilot admits one direct agent turn, or a team lead with no callable edges.
+Its permanent receipt pins the accepted route, prompt, root agent configuration, repository,
+referenced MCP server identities, OAuth connection identity, and opaque generations of only the
+environment secrets those servers reference. The registry checks that context at admission,
+preparation, and the final start. A team with callable edges is refused because a delegate's own
+runtime configuration is resolved later at dispatch and is outside this receipt's contract.
+Ordinary team workflows are unaffected. The receipt contains no credential values or headers.
+
+#### Committed release links in staging
+
+The optional Agents producer requires `BETTER_AUTH_URL=https://agents-staging.gateweave.com`
+(with or without a final slash), demo mode off, and the complete `AGENTS_RELEASE_PILOT` scope.
+Set `AGENTS_RELEASE_LINKS` to a JSON array of exactly two mappings. For example:
+
+```json
+[
+	{ "tag": "v0.0.0-fixture-a", "sourceId": "track-source-a", "secretSlot": "a" },
+	{ "tag": "v0.0.0-fixture-b", "sourceId": "track-source-b", "secretSlot": "b" }
+]
+```
+
+Use the exact Track `agentsSourceId` for each release. Tags, source IDs and slots must each be
+distinct. Tags use the pilot's `v0.0.0-` fixture format. Store the scoped Track bearer keys in
+the staging Worker secrets `AGENTS_RELEASE_LINK_KEY_A` and `AGENTS_RELEASE_LINK_KEY_B`. Rotate
+each key in its existing slot for the same Track source identity. The Registry pins the
+source ID and slot at run commit. A changed mapping suspends that queued link until the original
+mapping is restored. Enable the mapping before a fixture's run commits. Previously committed
+runs are never backfilled.
+
+Each committed link retries independently against Track staging's
+`/api/flows-pilot/ingest`. The Registry requires HTTP 200 with a bounded `{"ok":true}` receipt.
+Network failures, invalid receipts, HTTP 404, 408, 429 and 5xx use backoff from five seconds up to
+one hour, honoring numeric `Retry-After` within that cap. Missing credentials or a changed
+scope are checked again after five minutes. Redirects, conflicts and other non-retryable statuses
+leave a terminal unacknowledged record. The Registry logs delivery outcomes and expired lease
+recovery using the synthetic release key. The Registry schedules the first alarm in the same
+storage turn that commits the run and its link. A sender interrupted during delivery can replay
+the same bytes once its 30-second lease expires. The Registry also rebuilds its schedule when it
+wakes. A workspace move pauses delivery until the destination starts, and Cloudflare can deliver
+alarms late.
+
+The private named entrypoint `ReleaseLinks` offers `acknowledged(workspaceId, releaseKey)` to
+an authorized same-account Worker service binding. The key is
+`release:gateweave-fixture/mmo-71@<tag>:linkedin`. It returns a boolean for the exact current
+workspace, pilot scope and source mapping. The binding is intentionally absent from deployment
+configuration.
 
 Leave `AGENTS_DEMO` unset. It turns a deployment into Gateweave's public demo, where anyone gets a
 sandbox of made-up data that is deleted after a day, agents answer from a script, and nobody can
@@ -248,9 +316,11 @@ then on the server encrypts with `SECRETS_KEY`, still opens the earlier values w
 `BETTER_AUTH_SECRET` stays what it was, and encrypts each of those again with `SECRETS_KEY` the
 first time it is used: a chat turn with that provider's key, a scan through that GitLab token, a
 delivery to that trigger. Values nobody has used since stay under the old key and still depend
-on `BETTER_AUTH_SECRET`. Nothing lists them across workspaces yet, on the server's settings or
-anywhere else, so before you change `BETTER_AUTH_SECRET` on a server that ran without a
-`SECRETS_KEY`, expect that some workspaces will be asked for a value again.
+on `BETTER_AUTH_SECRET`. Owners and admins can check Settings > Models in each workspace: a
+notice appears while that workspace still has any values under the derived key. Do not rotate
+`BETTER_AUTH_SECRET` until the notice is gone in every workspace (the derived count is zero in
+each). Use or replace the stored values after setting `SECRETS_KEY` to move them to that key.
+There is no server-wide count; check every workspace before rotating.
 
 **Losing `SECRETS_KEY`.** If a deploy comes without it, a workspace that holds values it
 encrypted stores nothing new and uses none of them, and its pages say "Values here were sealed
@@ -289,6 +359,14 @@ means agreeing to them.
 
 ### Email
 
+To connect signed incoming Mail events to a drafting agent, set `AGENTS_MAIL_ORIGIN` to the exact
+HTTPS origin of the Gateweave Mail deployment, with no trailing slash. Use a dedicated Gateweave
+agent with no sandbox, file tools or memory. Give it only that deployment's `/mcp` connection and
+one mailbox's draft-replies credential. A Mail run checks the configured origin and the actual
+tool inventory before making a model request. It stops if the connection grants any other tools.
+Both tools are bound to the signed mailbox and message. Previously provisioned Mail receivers
+pause on upgrade and need their sender secret reinstalled before an admin can turn them on again.
+
 Agents sends email through [Cloudflare Email Service](https://developers.cloudflare.com/email-service/).
 Onboard the sender's domain once with `pnpm wrangler email sending enable example.com`, then set
 `EMAIL_FROM` to an address on it. Without email, Agents works, but invitations have to be accepted
@@ -307,9 +385,12 @@ Whoever opens it can choose the password, so send it only to them:
 ```sh
 PERSON=the-id-from-that-list
 TOKEN=$(openssl rand -hex 32)
+IDENTIFIER="reset-password:$TOKEN"
+HASH=$(printf %s "$IDENTIFIER" | openssl dgst -sha256 -binary | openssl base64 -A | tr '+/' '-_' | tr -d '=')
+ROW_ID=$(openssl rand -hex 16)
 pnpm wrangler d1 execute DB --remote --command \
-  "INSERT INTO verification (id, identifier, value, expires_at) VALUES ('$TOKEN', 'reset-password:$TOKEN', '$PERSON', (unixepoch() + 3600) * 1000)"
-echo "https://your-server/reset-password?token=$TOKEN"
+  "INSERT INTO verification (id, identifier, value, expires_at) VALUES ('$ROW_ID', '$HASH', '$PERSON', (unixepoch() + 3600) * 1000)"
+echo "https://your-server/reset-password#$TOKEN"
 ```
 
 ### Sign in through an OpenID Connect provider
@@ -425,9 +506,19 @@ bill in hand:
   time before each sandbox stops. At the cap, new turns that need a sandbox are refused and the
   message names the reset date. Running turns can finish. With email configured, the workspace's
   owners hear at 80% and 100%, once per threshold each month.
-- `SANDBOX_MONTHLY_BUDGET` limits the server's spending per month. Agents prices sandbox time at
-  the most it can cost, so Cloudflare's bill stays under the budget. Set `SANDBOX_ALERT_EMAIL` to
-  hear at 80% and at 100%.
+- `SANDBOX_TURN_COST` sets what one turn reserves in dollars against the workspace's model-key
+  caps and the Workers AI daily limit for that workspace. Once metered model cost reaches that
+  amount, the runtime refuses the next model request. `SANDBOX_TURN_SECONDS` sets what a turn
+  reserves against the workspace's sandbox minute limits at admission. Admission includes projected
+  idle time within the current UTC period. Running turns can carry over into the next period.
+- Workspace admission checks account for outstanding reservations in the same write that starts
+  the run. When metered use is reported, it replaces the reservation. If an interrupted turn's
+  use is unknown, the reservation stays as its estimate.
+- For `SANDBOX_MONTHLY_BUDGET`, the deployment's shared meter admits or refuses in one
+  transaction, from measured usage and outstanding reservations across every workspace. A usage
+  report moves the time it measured out of the reservation, so reported use is not counted twice.
+  Agents estimates sandbox cost from seconds of usage. Set `SANDBOX_ALERT_EMAIL` to hear at 80%
+  and at 100%.
 
 #### Checks before a pull request
 
@@ -582,6 +673,23 @@ architecture notes. Gateweave Backup binds to it with a service binding:
 
 Your D1 database is backed up by binding it directly. The copies hold people's conversations with
 agents: keep them as you keep the database, and say so in your privacy notice if you publish one.
+
+## Leaving Cloudflare
+
+Cloudflare is the supported platform, and Agents is more tightly bound to it than a plain web
+application: workspace registries and conversations are Durable Objects, repository wikis run as
+Workflows, sandboxes are Cloudflare containers, and email uses Cloudflare's Email Service. There
+is no supported deployment on another runtime or a Docker Compose file.
+
+Agents has no workspace export today. Some results already live outside it: agent instructions and
+skills in your repositories, and the pull requests agents opened there. The registry's projects,
+agent and asset metadata, library versions, setups, teams, triggers, conversations, runs, memories
+and wiki state are not portable as one file. D1 point-in-time recovery can roll a database back in
+place. Backup copies can read Durable Object state as SQL, excluding key-value storage, but
+restoring an object is not built in: the SQL restores into a SQLite database to read or load by
+hand. Those copies are not a migration to another platform. Credentials, provider tokens,
+installation keys and encrypted workspace secrets must never be exported as reusable secrets;
+connect them again wherever you rebuild.
 
 ## Updating
 

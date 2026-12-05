@@ -169,6 +169,10 @@
 								"slug": "agents/recipes/run-from-your-editor"
 							}
 						]
+					},
+					{
+						"label": "Pull request review",
+						"slug": "agents/pull-request-review"
 					}
 				]
 			},
@@ -292,6 +296,10 @@
 					{
 						"label": "Self-hosting",
 						"slug": "mail/self-hosting"
+					},
+					{
+						"label": "Agentic Inbox source export",
+						"slug": "mail/agentic-inbox-export"
 					}
 				]
 			},

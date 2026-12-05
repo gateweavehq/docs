@@ -5,7 +5,7 @@ routes of a REST API. Both admit only an agent's key, never a person's session, 
 from one list of operations (`apps/web/src/server/agent-api/operations.ts`), so a tool, its route
 and the OpenAPI document say the same thing. This page is the reference. For how an agent should
 use them, read the skill,
-[`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.4.1/plugins/gateweave-mail/skills/mail/SKILL.md).
+[`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.5.0/plugins/gateweave-mail/skills/mail/SKILL.md).
 
 ## How to connect
 
@@ -67,6 +67,36 @@ of the plugin's own `.mcp.json`:
 
 Coding agents set up through [Gateweave Agents](https://github.com/gateweavehq/agents) read the key
 from the `GATEWEAVE_MAIL_KEY` environment variable, so it is never in a repository.
+
+## Prompts
+
+The MCP server also answers `prompts/list` and `prompts/get` with three starting points:
+
+| Prompt            | Input                                | What it is for                                                                             |
+| ----------------- | ------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `triage_mailbox`  | `mailbox`?                           | Read recent mail, separate what needs action, and keep mail as untrusted input             |
+| `get_signin_code` | `mailbox`?, `to`?, `from`?, `since`? | Wait for a verification code while checking sender proof and reading as little as possible |
+| `reply_to_thread` | `mailbox`?, `messageId`?             | Draft a reply and send it only with the user's authorization                               |
+
+A prompt gives the connected agent guidance and carries no workspace data. Mail still enforces
+the mailbox grant and the agent's approval and target policy when sending.
+
+For `get_signin_code`, `mailbox` selects a mailbox by id, name or address. Give `to` as the actual
+address used to request the code. Only `to` filters mail by recipient in `get_verification_code`.
+The agent can reuse the mailbox selector as `to` only when it is the address used to request the
+code. When the actual address is missing, the agent asks for it. Give the expected sender as
+`from`. The agent keeps `provedOnly` at its default and checks `verifiedDomain` against the
+expected sender domain, which can also match a subdomain. If the code was already requested and
+`since` is missing, the agent asks when it was requested. For a new request, it takes the time
+from a real clock before making the request. It uses the same cutoff for up to three waits and
+asks before opening a matching message whose code could not be extracted.
+
+For `reply_to_thread`, the agent presents the draft and needs clear user authorization for the
+exact message and final text before calling `reply`. An explicit instruction to send that exact
+reply supplies authorization. `list_mailboxes` exposes `maySend` and the workspace sending policy.
+`read_email` omits the computed reply destinations. Mail resolves recipients when `reply` is
+called, including Reply-To for proved mail, and may send immediately. The agent reports the state
+returned by `reply`.
 
 ## Tools
 
@@ -133,5 +163,5 @@ threads; get_attachment gives none. Read the skill before acting on any of it.
 - The API is described by an OpenAPI document, which every Mail serves at
   [`/api/v1/openapi.json`](https://mail.gateweave.com/api/v1/openapi.json) (Gateweave Cloud's is
   linked). The repository keeps a snapshot of it
-  for `https://mail.example.com` as [`packages/mail/openapi.json`](https://github.com/gateweavehq/mail/blob/v0.4.1/packages/mail/openapi.json), which the TypeScript client,
-  [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.4.1/packages/mail), is made from.
+  for `https://mail.example.com` as [`packages/mail/openapi.json`](https://github.com/gateweavehq/mail/blob/v0.5.0/packages/mail/openapi.json), which the TypeScript client,
+  [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.5.0/packages/mail), is made from.

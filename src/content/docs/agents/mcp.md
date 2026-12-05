@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Agents"
   title: "MCP reference"
-  version: "v0.36.0"
-  updatedAt: "2026-11-26T22:06:19Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/mcp.md"
+  version: "v0.37.0"
+  updatedAt: "2026-12-03T06:28:03Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.37.0/docs/mcp.md"
   markdownUrl: "/markdown/agents/mcp.md"
 ---
 `/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI agents can
@@ -38,12 +38,23 @@ sends the person to authorize with PKCE, and they approve it on the consent scre
 the app, says where the grant will go, and is never skipped. Session cookies are never accepted
 at `/mcp`.
 
-| Scope        | What it lets the client do                                                                                                                                                                                                                                                                                                                                                                               |
-| ------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `agents`     | Read: see the names of the workspaces the person belongs to and read their repositories' wikis, which may describe private code. It cannot change anything.                                                                                                                                                                                                                                              |
-| `agents:run` | Run: give the person's agents tasks and read their runs. Starting a task needs the agent's "Tasks from MCP clients" setting to be on, which an owner or admin of the workspace can turn on, and those tasks spend the workspace's budget. Reading a run needs only workspace membership: a member reads their own runs, an owner or admin reads every one. Granted beside `agents`, never instead of it. |
+| Scope        | What it lets the client do                                                                                                                                                                                                                                                                                                                                                                       |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `agents`     | Read: see the names of the workspaces the person belongs to and read their repositories' wikis, which may describe private code. It cannot change anything.                                                                                                                                                                                                                                      |
+| `agents:run` | Run: give the person's agents tasks and read their runs. Starting a task needs the agent's "Tasks from MCP clients" setting to be on, which a workspace owner or admin can turn on, and those tasks spend the workspace's budget. Reading a run needs only workspace membership: a member reads their own runs, an owner or admin reads every one. Granted beside `agents`, never instead of it. |
 
 A token without `agents:run` is not offered `run_agent` or `get_run` at all.
+
+New authorization codes and refresh-token rows carry the exact approval that authorized them, and
+refresh-token rotations keep that lineage. Exact approval binding is staged only while the external
+facade is enabled: in that mode a new operator access token names it as `consent_id`, and `/mcp`
+accepts a bound token only while that exact approval still exists for the same person and client
+and allows the scopes the token carries. A later approval is another approval and does not adopt
+credentials issued under the one it replaced.
+
+Tokens issued before staging do not name an approval. During migration they remain on the older
+user/client compatibility check whether or not the external facade is enabled. Production
+enforcement of exact binding is not enabled yet.
 
 ### Client setup
 
@@ -70,6 +81,47 @@ Use your own address from the table above on a self-hosted copy. The client find
 authorization server from the `401` that `/mcp` answers without a token, and asks for the scopes
 it wants.
 
+## External AI clients (staging only)
+
+`/mcp` is Agents' operator surface: with the `agents` scope it can read what the approved person
+can, and with `agents:run` it can start work and spend budget. Agents also has a separate,
+narrower façade at `/mcp/external` for outside AI applications. It is a security boundary, not
+another alias of the operator server, and it is only served where the deployment sets
+`EXTERNAL_MCP` to `1`. Gateweave Cloud staging sets it; production does not while the client
+compatibility matrix is unfinished.
+
+The external contract is deliberately small:
+
+- OAuth uses the same issuer, PKCE, dynamic registration, consent and revocation as `/mcp`, but
+  requires the `agents:external-read` scope. Before consent, the person chooses exactly one
+  workspace on `/oauth/workspace`. The approval, access token, refresh token lineage and every
+  call stay pinned to that workspace; choosing another workspace is another approval.
+- `tools/list` offers only `list_workspaces` and `get_run`, with typed input and output schemas.
+  Task creation, replies, stopping runs, administration, credential, deployment, repository-write
+  and raw operator tools are not registered.
+- `list_workspaces` returns only the pinned workspace. `get_run` reports status, agent, steps,
+  tokens, cost, timing and whether there is an error. The agent's answer and raw error text are
+  not exposed. A slug outside the pinned workspace, including another workspace the person belongs
+  to, is refused.
+- Every accepted tool call is counted per client and person, and a call naming a workspace
+  outside the grant is refused and still counts against these limits; refused calls use up the
+  caller's allowance for real calls (60 a minute and 1000 a day) and per
+  client and workspace (30 a minute and 500 a day) through the durable rate limiter. A call over
+  the limit fails with a typed tool error.
+- Every accepted tool call writes one `external_mcp_audit` row with a correlation id, user id,
+  OAuth client id, consent id, truncated workspace slug, truncated tool name, SHA-256 hash of the
+  canonical input, outcome and timestamps. It does not store the input or result payloads. Hidden
+  tool names are audited before the MCP server rejects them, after the quota check. Refusal audits
+  are limited to one per refusal kind per client, person and workspace a minute; repeated refusals
+  only consume the caller's request allowance. Bodies over 1 MiB are refused, and audit rows are deleted after thirty days.
+- When the OAuth consent is withdrawn or deleted, the next external call is challenged as invalid
+  even before the JWT would expire. Refresh tokens issued under that consent cannot widen beyond
+  the same pinned workspace and read-only scope.
+
+Do not point clients at `/mcp/external` in production yet. The first rollout proof is the staging
+compatibility matrix: fresh connect, reconnect, refresh, revoke and rollback for each intended
+client.
+
 ## Recipes
 
 Two tasks, each with the steps, a prompt to paste and what you should see:
@@ -85,13 +137,13 @@ that rewrites it. In the input column, a name ending in `?` is optional. A tool 
 schema answers in text.
 
 <!-- mcp-tools:start -->
-| Tool                  | What it does                                                                                                                                                        | Input                                     | Output                                                       | Needs                                                                |
-| --------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
-| `list_workspaces`     | Lists the Agents workspaces you belong to.                                                                                                                          | none                                      | `workspaces`                                                 | `agents`                                                             |
-| `read_wiki_structure` | Lists the pages of a repository's wiki, numbered, in one of your workspaces.                                                                                        | `repoName`, `workspace?`                  | text                                                         | `agents`                                                             |
-| `read_wiki_contents`  | Gives a repository's wiki in one of your workspaces: every page, or the one asked for, each with the source files it was written from and citations of their lines. | `repoName`, `workspace?`, `page?`         | text                                                         | `agents`                                                             |
-| `ask_wiki_question`   | Finds the pages of a repository's wiki, or of up to 10 repositories' wikis, that bear on a question, and gives them, best first, for you to answer from.            | `repoName`, `question`, `workspace?`      | text                                                         | `agents`                                                             |
-| `list_wiki_repos`     | Lists the repositories that have a wiki in your workspaces, or in the one named, with how many pages each has and the commit it was written from.                   | `workspace?`                              | text                                                         | `agents`                                                             |
-| `run_agent`           | Gives an agent of one of your workspaces a task and starts its run, the way a trigger would.                                                                        | `workspace`, `agent`, `task`, `requestId` | `status`, `runId`, `conversationId`, `retryAfter`, `message` | `agents:run`; the agent's "Tasks from MCP clients" setting turned on |
-| `get_run`             | Reads a run of one of your workspaces: its state, the agent's answer once it has one, its steps and tokens, and its link on the Runs page.                          | `workspace`, `runId`                      | `status`, `message`, `run`                                   | `agents:run`                                                         |
+| Tool                  | What it does                                                                                                                                                                              | Input                                     | Output                                                       | Needs                                                                |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------- |
+| `list_workspaces`     | Lists the Agents workspaces you belong to.                                                                                                                                                | none                                      | `workspaces`                                                 | `agents`                                                             |
+| `read_wiki_structure` | Lists the pages of a repository's wiki, numbered, in one of your workspaces.                                                                                                              | `repoName`, `workspace?`                  | text                                                         | `agents`                                                             |
+| `read_wiki_contents`  | Gives a repository's wiki in one of your workspaces: every page, or the one asked for, each headed by its number, with the source files it was written from and citations of their lines. | `repoName`, `workspace?`, `page?`         | text                                                         | `agents`                                                             |
+| `ask_wiki_question`   | Finds the pages of a repository's wiki, or of up to 10 repositories' wikis, that bear on a question, and gives them, best first, for you to answer from.                                  | `repoName`, `question`, `workspace?`      | text                                                         | `agents`                                                             |
+| `list_wiki_repos`     | Lists the repositories that have a wiki in your workspaces, or in the one named, with how many pages each has and the commit it was written from.                                         | `workspace?`                              | text                                                         | `agents`                                                             |
+| `run_agent`           | Gives an agent of one of your workspaces a task and starts its run, the way a trigger would.                                                                                              | `workspace`, `agent`, `task`, `requestId` | `status`, `runId`, `conversationId`, `retryAfter`, `message` | `agents:run`; the agent's "Tasks from MCP clients" setting turned on |
+| `get_run`             | Reads a run of one of your workspaces: its state, the agent's answer once it has one, its steps and tokens, and its link on the Runs page.                                                | `workspace`, `runId`                      | `status`, `message`, `run`                                   | `agents:run`                                                         |
 <!-- mcp-tools:end -->

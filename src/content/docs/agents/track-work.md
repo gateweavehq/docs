@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/track-work.md"
 source:
   product: "Gateweave Agents"
   title: "Working on Gateweave Track issues"
-  version: "v0.36.0"
-  updatedAt: "2026-11-20T12:26:53Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.36.0/docs/track-work.md"
+  version: "v0.37.0"
+  updatedAt: "2026-11-28T02:57:04Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.37.0/docs/track-work.md"
   markdownUrl: "/markdown/agents/track-work.md"
 ---
 An agent run by Gateweave can take the issues you assign to it in a
@@ -180,6 +180,17 @@ not from an issue's text: the agent cannot change the list of commands, and neit
 writes an issue. The agent can change what those commands do by editing `package.json` scripts,
 and it is root in its sandbox. Reading them from a file on the default branch is not supported yet.
 
+**Edits to what the checks rely on.** When the agent proposes its pushed work, Gateweave compares
+the branch with its base for edits to tests, check scripts, CI, lint and type configuration, and
+`package.json` scripts or check configuration. A dependency change is allowed when it is only a
+version change, except for the runner a script names or a spec moved to an alias, local path,
+link or git address. A pull request with such an edit opens as a draft, and its checks section
+lists the path. This review is a heuristic, not a package or module graph: it does not follow
+imports, variables or globs inside scripts. When it scans the base's `package.json` files for
+scripts that name check files, it reads at most 40; comparing changed `package.json` files has no
+corresponding limit. When GitHub or those limits do not show whether the branch touches its
+checks, the pull request is a draft and says the review could not tell.
+
 The same holds for every engine: Claude Code, Codex and OpenCode open their pull requests with
 the same tool, so their work is checked the same way.
 
@@ -205,7 +216,7 @@ comments continue the work, open the agent's page, edit its trigger under **Trig
 `comment.created` to **Events**, tick **One conversation per issue**, and make the prompt fit any
 event, such as `Track sent {{type}} for the issue {{data.issue.key}}. It is assigned to you: work
 on it as your instructions say.` Then add **Comment added** to the webhook's events in Track, and
-bring the `Track issue work` instructions up to date from [the current ones](https://github.com/gateweavehq/agents/blob/v0.36.0/apps/web/src/server/track-work.md).
+bring the `Track issue work` instructions up to date from [the current ones](https://github.com/gateweavehq/agents/blob/v0.37.0/apps/web/src/server/track-work.md).
 
 ## When it does not work
 

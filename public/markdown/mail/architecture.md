@@ -251,9 +251,16 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
     workspace's Agents page: a user with the `agent` role in that one workspace, an address under
     `agents.invalid` that nobody can sign up, sign in or be invited with, and no password or
     session. It reads with a key, `gwm_` and 256 random bits, of which only a SHA-256 hash and the
-    first characters are kept, sent as `Authorization: Bearer`. `currentCaller` in `access.ts`
-    takes a request with a bearer token in that shape as the agent's alone: a key that doesn't
-    work, or works for another workspace, gets "not found", and the cookies that came with it are
+    first characters are kept, sent as `Authorization: Bearer`. New scoped or expiring keys add a
+    `_v2` suffix, which releases before key grants reject. The prefix and visible random characters
+    stay the same, and Mail still accepts previously issued keys and checks their stored grants.
+    Mail v0.4.1 accepts scoped or expiring keys issued in the old format before MAIL-79 and ignores
+    their restrictions. Revoke and reissue those keys before downgrading to a release without key
+    grants. The masked key start shown in settings cannot identify the format. If the issuance
+    inventory cannot establish which constrained keys use the new format, revoke all constrained
+    keys before the downgrade.
+    `currentCaller` in `access.ts` takes a request with Mail's bearer prefix as the agent's alone.
+    A key that doesn't work, or works for another workspace, gets "not found", and the cookies are
     never tried instead. Another bearer token or scheme, such as an ID token or Basic auth from a
     proxy in front of the app, carries no key, so the session decides. Only the role on an
     `agents.invalid` address makes a member an agent (`isAgentMember`): a person given the role by
@@ -398,7 +405,8 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
     16 MB for `send_email` and `reply`, whose files come in it), and
     answers
     what the tool would, checked against the same schema, or `{ "error" }` with 400, 401, 403,
-    404, 409, 413 or 429 (with `Retry-After` when known). A failure of Mail's own is a 500 over
+    404, 409, 413, 429 (with `Retry-After` when known) or 503. A 503 means a recipient check
+    cannot yet decide and the caller may retry. A failure of Mail's own is a 500 over
     REST and a tool error over MCP, in the same words, and is logged by its kind alone, as what a
     database or a message said may hold mail. Any site may call the API (CORS without
     credentials), as only a key counts and a browser sends none of its own.
@@ -1068,6 +1076,14 @@ both count owners and then act, and two owners leaving at once could each see th
 there. They let go of a workspace that is being deleted, which is why
 `beforeDeleteOrganization` deletes the organization row first and its members follow by cascade.
 
+An invitation's link is `/invite#id`: the bearer id stays in the fragment, which no request
+carries. The browser keeps one short-lived handoff per invitation in local storage while sign-in
+or verification leaves the page, binds that return with a random flow name rather than the bearer
+id, and clears only the matching handoff when the invitation is answered. An ordinary sign-out,
+signing out everywhere or deleting the account clears every handoff; the invite page's
+account-switch sign-out keeps them so the invited person can come back. Links in the older shape,
+`/invite/:id`, still open until their invitations expire.
+
 ### Signing in through a provider
 
 With `OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET` set, Mail is a client of an OpenID
@@ -1230,6 +1246,28 @@ sets `eu` in its `cloud` environment, beside a database, a bucket and a queue ma
   leaves every mailbox, webhook and template where it was, out of the Worker's sight. Local
   workerd has no jurisdictions and refuses one, so tests show which namespace an id comes from, not
   where an object ends up.
+
+## Imported mailbox history
+
+The mailbox page opens imported history as a separate read-only collection. People who can read
+the mailbox can search its archived messages, follow its recorded conversations and download
+attachments. Every read applies the same workspace and mailbox checks as ordinary mail. Attachment
+downloads use the standard forced-download policy. Displayed message bodies are rendered as text.
+
+An owner or admin submits one bounded history bundle through the same-origin Mail session. A
+source address must belong to the target mailbox on a proved domain. During preparation, before an
+address is added, the exact local part may identify one uniquely named mailbox in that workspace.
+The request names the expected active archive revision, or `none` for the first import. An exact
+replay returns the existing revision. A stale revision conflicts. Bundles fit within 8 MiB per
+mailbox and exclude the legacy draft folder. The archived dates and headers come from the source
+records, which may contain a processed body and parsed headers rather than the original MIME stream.
+
+The mailbox holds the active version in its Durable Object SQLite database. Each candidate is
+reserved there, sealed within the normal mailbox prefix in R2, and opened and checked before it
+becomes active. Old versions stay during the normal grace interval and the mailbox alarm removes
+them. Key retirement includes the archive pointer. The existing Mail D1, Durable Object and raw
+R2 backup sources cover the new records. Ordinary delivery and historical publication use separate
+storage and event paths.
 
 ## Backups
 

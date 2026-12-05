@@ -6,7 +6,7 @@
   <a href="https://gateweave.com/agents"><strong>See what it does</strong></a> ·
   <a href="#self-hosting"><strong>Deploy your own</strong></a> ·
   <a href="/agents/first-pull-request/"><strong>From zero to a first pull request</strong></a> ·
-  <a href="https://github.com/gateweavehq/agents/tree/v0.36.0/setups">Ready-made setups</a>
+  <a href="https://github.com/gateweavehq/agents/tree/v0.37.0/setups">Ready-made setups</a>
 </p>
 
 <p align="center">
@@ -64,8 +64,8 @@ tools that run on Cloudflare, next to [Gateweave Track](https://github.com/gatew
   which repositories carry each one and which are behind.
 - **Apply it.** Setups pin those assets for a set of coding agents, preview the files they write, apply
   them to a repository by pull request and show where a repository has drifted from them since.
-  Ready-made setups, kept as plain folders in [setups/](https://github.com/gateweavehq/agents/tree/v0.36.0/setups), are added to a workspace in one click,
-  and the [CLI](https://github.com/gateweavehq/agents/blob/v0.36.0/packages/cli) applies a setup to a working tree and checks it in CI.
+  Ready-made setups, kept as plain folders in [setups/](https://github.com/gateweavehq/agents/tree/v0.37.0/setups), are added to a workspace in one click,
+  and the [CLI](https://github.com/gateweavehq/agents/blob/v0.37.0/packages/cli) applies a setup to a working tree and checks it in CI.
 - **Read about the code.** A model writes a wiki of each repository, private ones included, with the
   workspace's own key: numbered pages that cite the lines they explain, steered by `.devin/wiki.json`
   as DeepWiki is. AI agents read it and ask it questions over MCP with DeepWiki's tools, signing in with
@@ -110,6 +110,10 @@ pnpm doctor      # checks your toolchain and setup, and explains how to fix anyt
 pnpm dev:setup   # creates .dev.vars with a random secret, migrates the local database
 pnpm dev         # http://localhost:4720
 ```
+
+With Docker installed, `pnpm dev:sandbox` runs the same app with real local sandboxes for Claude
+Code, Codex and OpenCode. Run it in WSL 2 with Docker integration on Windows. Its first start
+builds `sandbox/Dockerfile` on your machine. Plain `pnpm dev` needs no Docker.
 
 Sign up with any email and password, then create a workspace. The first account runs the server,
 and can close sign-up to people it has not let in (account page > This server). To enable "Sign in with GitHub",
@@ -176,12 +180,18 @@ setting, your own domain, email, sandboxes and their limits, and updating, and
 [docs/first-pull-request.md](/agents/first-pull-request/) for each step from the button to an
 agent's first pull request, with the plan and the accounts each one needs.
 
+## Sponsors
+
+[![Gateweave sponsors](https://gateweave.com/sponsors.svg)](https://gateweave.com/sponsors)
+
+Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.com/sponsors/xgame92); public sponsors are listed on [Gateweave's sponsors page](https://gateweave.com/sponsors).
+
 ## Contributing
 
-Read [CONTRIBUTING.md](https://github.com/gateweavehq/agents/blob/v0.36.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.36.0/AGENTS.md). Run `pnpm verify` before you
+Read [CONTRIBUTING.md](https://github.com/gateweavehq/agents/blob/v0.37.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.37.0/AGENTS.md). Run `pnpm verify` before you
 open a pull request.
 
 ## License
 
-[AGPL-3.0](https://github.com/gateweavehq/agents/blob/v0.36.0/LICENSE). Contributions are made under the [CLA](https://github.com/gateweavehq/agents/blob/v0.36.0/CLA.md), which covers every Gateweave
+[AGPL-3.0](https://github.com/gateweavehq/agents/blob/v0.37.0/LICENSE). Contributions are made under the [CLA](https://github.com/gateweavehq/agents/blob/v0.37.0/CLA.md), which covers every Gateweave
 project.

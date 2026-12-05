@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Mail"
   title: "Self-hosting"
-  version: "v0.4.1"
-  updatedAt: "2026-11-26T23:17:29Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.4.1/docs/self-hosting.md"
+  version: "v0.5.0"
+  updatedAt: "2026-11-30T11:06:11Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.5.0/docs/self-hosting.md"
   markdownUrl: "/markdown/mail/self-hosting.md"
 ---
 Gateweave Mail runs on your own Cloudflare account as one Worker. It is early: today it has
@@ -460,7 +460,7 @@ PERSON=the-id-from-that-list
 TOKEN=$(openssl rand -hex 32)
 pnpm wrangler d1 execute DB --remote --command \
   "INSERT INTO verification (id, identifier, value, expires_at) VALUES ('$TOKEN', 'reset-password:$TOKEN', '$PERSON', (unixepoch() + 3600) * 1000)"
-echo "https://your-server/reset-password?token=$TOKEN"
+echo "https://your-server/reset-password#$TOKEN"
 ```
 
 ### Sign in through an OpenID Connect provider
