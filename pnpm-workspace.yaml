@@ -6,3 +6,8 @@ minimumReleaseAgeExclude:
   - "@astrojs/starlight@0.42.11"
   - miniflare@5.20261110.2-beta
   - wrangler@4.161.0
+
+# Keep the affected ranges of these transitive dependencies on their patched versions.
+overrides:
+  ws@>=8.0.0 <8.23.0: 8.23.0 # GHSA-37g9-w4hg-h9qr
+  dompurify@<3.5.0: 3.5.0 # GHSA-hrxw-jjj6-2g2j
