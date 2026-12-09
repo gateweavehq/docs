@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Guard"
   title: "Self-hosting"
-  version: "v0.7.0"
+  version: "v0.8.0"
   updatedAt: "2026-12-03T01:27:53Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.7.0/docs/self-hosting.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.8.0/docs/self-hosting.md"
   markdownUrl: "/markdown/guard/self-hosting.md"
 ---
 Gateweave Guard runs on your own Cloudflare account as one Worker. It is early: today it has

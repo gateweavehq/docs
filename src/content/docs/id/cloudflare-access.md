@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/cloudflare-access.md"
 source:
   product: "Gateweave ID"
   title: "Put Cloudflare Access in front of an internal app"
-  version: "v0.17.0"
+  version: "v0.17.1"
   updatedAt: "2026-11-06T10:10:08Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.17.0/docs/cloudflare-access.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.17.1/docs/cloudflare-access.md"
   markdownUrl: "/markdown/id/cloudflare-access.md"
 ---
 Cloudflare Access can keep an app behind a sign-in, and Cloudflare Tunnel can reach that app with no port

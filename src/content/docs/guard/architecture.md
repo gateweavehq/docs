@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Guard"
   title: "Architecture"
-  version: "v0.7.0"
-  updatedAt: "2026-12-03T20:58:47Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.7.0/docs/architecture.md"
+  version: "v0.8.0"
+  updatedAt: "2026-12-09T10:54:54Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.8.0/docs/architecture.md"
   markdownUrl: "/markdown/guard/architecture.md"
 ---
 How Gateweave Guard is built today, and the shape it is planned to take. This file changes with
@@ -118,10 +118,14 @@ Findings screens, and the schemas both agree on are in `apps/web/src/lib/connect
   lockfile`), a title, a link, the fixed version, and when it was first and last seen, resolved and
   dismissed. No insight payload and no lockfile content is stored. The title of a Security Insight
   is Guard's own short English text per class (`server/connections/titles.ts`), since the API
-  sometimes sends translation keys; a class Guard has not seen gets its name made readable. The
-  link is the dashboard URL `packages/scan` builds, which can only point at `dash.cloudflare.com`,
-  or the advisory on osv.dev. Removing a connection deletes its token, findings and scans at once,
-  by foreign-key cascade.
+  sometimes sends translation keys; a class Guard has not seen gets its name made readable. Usable
+  remediation text is stored as Cloudflare's own. When the API instead sends a dashboard
+  translation key, only that key is stored (`finding.remediation_key`); the read model then says in
+  Guard's own words that Cloudflare sent no written guidance, points back to the dashboard, shows
+  the key as evidence and marks the fallback as Guard's rather than vendor text
+  (`server/connections/remediation.ts`). The link is the dashboard URL `packages/scan` builds,
+  which can only point at `dash.cloudflare.com`, or the advisory on osv.dev. Removing a connection
+  deletes its token, findings and scans at once, by foreign-key cascade.
 - **Scans without a Queue.** The hourly Cron Trigger (`0 * * * *`) scans the connections whose
   `next_scan_at` has passed, oldest first, at most 10 a run, one after another, and then sets
   the next scan a day ahead (an hour ahead after a failure that passes with time). "Scan now" runs
@@ -339,6 +343,38 @@ token or its hint, an address, a lockfile's path or anything read from a request
 `BETTER_AUTH_URL`: the hourly run has no request to take the address from, so without it the email
 has no button and no unsubscribe link, and says where to change the setting instead.
 
+### Credential incident reports
+
+A deployment can designate one private GitHub repository for one workspace through the
+`CREDENTIAL_IMPACT_SOURCE` Worker variable. Set it to JSON with `workspaceId`, the numeric
+`repositoryId`, the `repository` owner/name, and a `componentLabels` object mapping report IDs
+to the names people should see. An owner or admin then enables credential impact reports on that
+GitHub connection. Use a fine-grained token scoped to the designated repository with Contents read.
+
+The hourly run reads `security/credential-impact.json` from an immutable `main` commit after
+checking the repository identity and privacy. The connection opt-in and saved token are checked
+again before accepting a revision. Findings stay visible during a source error and use their
+existing Track incident. The report treats an explicitly resolved revision as an update.
+
+To consume the compiled v2 projection, add a `projectionV2` object to the same deployment
+variable. Its keys are the source's opaque incident IDs. Each value has an `issue` with the
+existing Track issue key and a `legacyRevision` with the last accepted v1 revision, or zero for
+an incident with no legacy report. Each Track issue may be mapped only once. Record this baseline
+when adopting the journal and keep it fixed as further source revisions arrive. Guard reads only
+`security/credential-impact-v2.json` in this mode and rejects the whole snapshot if it contains
+an unmapped ID. The first accepted revision pins the mapping to the workspace's actual legacy
+revision. After adoption that issue accepts only newer observations from the same source ID
+and baseline. One unchanged report at adoption advances the stored revision quietly. Changes
+to the material impact still follow the existing notification policy. Disable the feed while
+correcting source or mapping errors.
+
+Credential impact shares the workspace's normal alert preferences and hourly slot, and sends to
+verified addresses. Guard claims recipient and revision pairs before sending and checks each
+recipient and the current binding again at handoff. Disabling closes the feed's queued notices. If several versions are waiting for one incident,
+the email uses the latest material pending version. The recorded outcome refers to the request to
+Email Service. An ambiguous outcome is retained for review and receives the same one-attempt
+handling as a confirmed outcome.
+
 ### Actions: a finding in Gateweave Track, and a fix from Agents
 
 Guard can report findings automatically to a Track source. An owner or admin saves one source key
@@ -522,10 +558,12 @@ client and signs in in the browser. There is no key to copy.
   non-member gets the same "not found" as for a missing workspace, in the same words. What a role may
   do is not decided in the tools. Each tool calls the function the page's endpoint calls after
   "who is this member": `findingsOf`, `findingOf` and `changeFindingsAs` (`findings-gateway.ts`),
-  `scanNow` (`gateway.ts`) and `trafficOf` (`traffic-gateway.ts`). So a member's token can read and
-  nothing else, an owner's or admin's can also dismiss a finding, with a reason held to the page's
-  bounds, and start a scan under the page's limit of once in a few minutes per connection.
-- **Tools.** `list_workspaces`; `list_findings` (the page's filters, plus kind, connection and
+  `scanNow` (`gateway.ts`) and `trafficOf` (`traffic-gateway.ts`). `list_connections` reads the
+  same connection rows through `connectionRefs`, without token fields. So a member's token can read
+  and nothing else, an owner's or admin's can also dismiss a finding, with a reason held to the
+  page's bounds, and start a scan under the page's limit of once in a few minutes per connection.
+- **Tools.** `list_workspaces`; `list_connections` (name, kind, target and scan and traffic
+  health, never a token or hint); `list_findings` (the page's filters, plus kind, connection and
   "new since I last looked", in the page's order, 50 by default and at most 200 a call, with a cursor
   that is only an offset); `get_finding` (all the page shows, for a package its installed and fixed
   versions, lockfile and repository, and who dismissed it and why); `dismiss_finding`;

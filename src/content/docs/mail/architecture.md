@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Mail"
   title: "Architecture"
-  version: "v0.5.0"
+  version: "v0.5.1"
   updatedAt: "2026-12-05T00:03:44Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.5.0/docs/architecture.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.5.1/docs/architecture.md"
   markdownUrl: "/markdown/mail/architecture.md"
 ---
 How Gateweave Mail is built today, and the shape it is planned to take. This file changes with

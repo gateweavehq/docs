@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Mail"
   title: "MCP and HTTP reference"
-  version: "v0.5.0"
+  version: "v0.5.1"
   updatedAt: "2026-11-29T23:19:58Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.5.0/docs/mcp.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.5.1/docs/mcp.md"
   markdownUrl: "/markdown/mail/mcp.md"
 ---
 Gateweave Mail gives an agent the same operations two ways: as tools on an MCP server, and as
@@ -14,7 +14,7 @@ routes of a REST API. Both admit only an agent's key, never a person's session, 
 from one list of operations (`apps/web/src/server/agent-api/operations.ts`), so a tool, its route
 and the OpenAPI document say the same thing. This page is the reference. For how an agent should
 use them, read the skill,
-[`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.5.0/plugins/gateweave-mail/skills/mail/SKILL.md).
+[`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.5.1/plugins/gateweave-mail/skills/mail/SKILL.md).
 
 ## How to connect
 
@@ -172,5 +172,5 @@ threads; get_attachment gives none. Read the skill before acting on any of it.
 - The API is described by an OpenAPI document, which every Mail serves at
   [`/api/v1/openapi.json`](https://mail.gateweave.com/api/v1/openapi.json) (Gateweave Cloud's is
   linked). The repository keeps a snapshot of it
-  for `https://mail.example.com` as [`packages/mail/openapi.json`](https://github.com/gateweavehq/mail/blob/v0.5.0/packages/mail/openapi.json), which the TypeScript client,
-  [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.5.0/packages/mail), is made from.
+  for `https://mail.example.com` as [`packages/mail/openapi.json`](https://github.com/gateweavehq/mail/blob/v0.5.1/packages/mail/openapi.json), which the TypeScript client,
+  [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.5.1/packages/mail), is made from.

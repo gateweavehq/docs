@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Mail"
   title: "Self-hosting"
-  version: "v0.5.0"
+  version: "v0.5.1"
   updatedAt: "2026-11-30T11:06:11Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.5.0/docs/self-hosting.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.5.1/docs/self-hosting.md"
   markdownUrl: "/markdown/mail/self-hosting.md"
 ---
 Gateweave Mail runs on your own Cloudflare account as one Worker. It is early: today it has

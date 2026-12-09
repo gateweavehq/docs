@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/recipes/grafana.md"
 source:
   product: "Gateweave ID"
   title: "Sign in to Grafana with Gateweave ID"
-  version: "v0.17.0"
+  version: "v0.17.1"
   updatedAt: "2026-11-06T23:43:27Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.17.0/docs/recipes/grafana.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.17.1/docs/recipes/grafana.md"
   markdownUrl: "/markdown/id/recipes/grafana.md"
 ---
 Grafana works with ID's default settings, and can set each person's role from their groups.

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Mail"
   title: "Changelog"
-  version: "v0.5.0"
-  updatedAt: "2026-12-05T00:11:22Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.5.0/CHANGELOG.md"
+  version: "v0.5.1"
+  updatedAt: "2026-12-09T17:49:42Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.5.1/CHANGELOG.md"
   markdownUrl: "/markdown/mail/changelog.md"
 ---
 Notable changes to Gateweave Mail, newest first. The format follows
@@ -16,6 +16,25 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/mail/releases) carries the same
 notes. Publishing a release deploys it.
+
+## [0.5.1] - 2026-12-09
+
+Role addresses are easier to choose in settings, returning visitors reuse Mail's files from their browser cache, and Better Auth, which runs sign-in, is updated to 1.7.29.
+
+### Added
+
+- **Role address purpose cards.** The role-address planner in settings now shows purpose cards with realistic workspace examples instead of a plain dropdown. Common purposes come first, agent sending among them, and **Show all purposes** reveals the wider set: agencies, non-profits, newsletters, schools, events and open-source projects, with the extra role addresses those need, such as `membership`, `sponsors`, `speakers` and `tickets`. The verified-domain filter and the explicit step of adding an address to a mailbox are unchanged. [#118](https://github.com/gateweavehq/mail/pull/118)
+
+### Changed
+
+- **Static assets are cached as immutable.** Mail's fingerprinted files under `/assets/` are now served with `Cache-Control: public, max-age=31556952, immutable`, so a browser keeps them for a year instead of revalidating them on each visit. Pages, icons, manifests and other unversioned files are not covered by this rule. [#120](https://github.com/gateweavehq/mail/pull/120)
+- **The dependency audit policy runs in CI and fails closed.** A critical advisory always fails the check, and a high advisory passes only while it matches a reviewed entry in a checked-in policy file, which starts empty. Output that is not JSON, an advisory with an unknown severity, or advisory counts that disagree with the report's totals fail the check instead of passing it. [#119](https://github.com/gateweavehq/mail/pull/119)
+- **Better Auth is updated from 1.7.28 to 1.7.29,** together with other dependency updates, among them TanStack Start, Vite, Wrangler and Vitest. [#116](https://github.com/gateweavehq/mail/pull/116)
+- A new browser test covers an invitation that spans provider sign-in and email verification, and the [Agentic Inbox migration guide](/mail/agentic-inbox-export/) now walks through the delivery cutover: team access, a separate address canary, the final archive and route checks, rollback and retirement. [#117](https://github.com/gateweavehq/mail/pull/117), [#115](https://github.com/gateweavehq/mail/pull/115)
+
+### Upgrade
+
+No migration, variable or secret. Deploy as usual, with `pnpm install` first so the new dependency versions are installed.
 
 ## [0.5.0] - 2026-12-05
 

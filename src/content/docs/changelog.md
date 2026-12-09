@@ -134,6 +134,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave ID
 
+- 2026-12-09 · [v0.17.1](https://github.com/gateweavehq/id/releases/tag/v0.17.1)
+
+  No migration, variable, secret or binding. Deploy as usual, with `pnpm install` first so the new
+  dependency versions are installed.
+
 - 2026-12-04 · [v0.17.0](https://github.com/gateweavehq/id/releases/tag/v0.17.0)
 
   - **One migration applies automatically at deploy.** It ends outstanding password reset links:
@@ -163,16 +168,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   - **Update.** If an app you registered signs in from a development machine, check that its
     callback is registered with the exact host and port it uses.
 
-- 2026-11-16 · [v0.16.0](https://github.com/gateweavehq/id/releases/tag/v0.16.0)
-
-  - **Update.** Nothing to set.
-  - "Products you use" lists the apps registered with `apps:add` that the account has signed in to,
-    each with a link to the origin of its first `https` redirect address.
-
 [Full Gateweave ID changelog](/id/changelog/)
 
 ## Gateweave Mail
 
+- 2026-12-09 · [v0.5.1](https://github.com/gateweavehq/mail/releases/tag/v0.5.1)
 - 2026-12-05 · [v0.5.0](https://github.com/gateweavehq/mail/releases/tag/v0.5.0)
 - 2026-11-27 · [v0.4.1](https://github.com/gateweavehq/mail/releases/tag/v0.4.1)
 
@@ -194,13 +194,21 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
   No migration, variable or secret. Deploy as usual.
 
-- 2026-11-19 · [v0.2.2](https://github.com/gateweavehq/mail/releases/tag/v0.2.2)
-
-  No migration, variable or secret. Deploy as usual.
-
 [Full Gateweave Mail changelog](/mail/changelog/)
 
 ## Gateweave Guard
+
+- 2026-12-09 · [v0.8.0](https://github.com/gateweavehq/guard/releases/tag/v0.8.0)
+
+  - **Three migrations apply automatically at deploy.** `0014` adds three tables for the credential
+    incident impact feed and **rebuilds the `finding` table** to widen its source check: every column
+    is copied and no finding is lost. `0015` adds columns and an index to the impact revision table.
+    `0016` adds a nullable `remediation_key` column to `finding`; the previous version runs fine on
+    it. Nothing else is needed.
+  - **Incident impact updates stay off until you opt in.** After the deploy, a pilot binding and an
+    owner or admin's opt-in are required before anything is sent.
+  - **No new or renamed variable, secret or binding.** Deploy as usual, with `pnpm install` first so
+    the new dependency versions are installed.
 
 - 2026-12-04 · [v0.7.0](https://github.com/gateweavehq/guard/releases/tag/v0.7.0)
 
@@ -237,12 +245,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     Track, keep pasting source keys.
   - **If you are rotating `SECRETS_KEY`,** wait for a `settled=true` line from this version before
     removing the previous key: a line from an older version does not count.
-
-- 2026-11-20 · [v0.5.0](https://github.com/gateweavehq/guard/releases/tag/v0.5.0)
-
-  - `pnpm run deploy` applies the D1 migration (`0010_track_sources`).
-  - Reporting needs Track 0.44.0 or later. Against an older Track, every event gets a 404, and
-    after seven days Guard stops sending for that connection until a new key is pasted.
 
 [Full Gateweave Guard changelog](/guard/changelog/)
 

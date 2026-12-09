@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/connect-an-app.md"
 source:
   product: "Gateweave ID"
   title: "Connect an app"
-  version: "v0.17.0"
+  version: "v0.17.1"
   updatedAt: "2026-11-15T04:28:01Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.17.0/docs/connect-an-app.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.17.1/docs/connect-an-app.md"
   markdownUrl: "/markdown/id/connect-an-app.md"
 ---
 Your own app can sign people in with Gateweave ID. It works with any library that speaks OpenID Connect,
