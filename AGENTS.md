@@ -47,6 +47,7 @@ workflow.
 | `src/components/`, `src/styles/`, `src/assets/`, `astro.config.ts` | Yes: the site's look and behavior. |
 | `src/pages/og/`, `src/routeData.ts`, `src/social-card.ts`, `src/social-card-image.ts`, `src/footerLinks.ts` | Yes: the social card each page gets (built with astro-og-canvas, text fitted by `social-card-image.ts`, tags added in `routeData.ts`) and the footer links. `pnpm build` fails when a page lacks its card or tags (`scripts/social-cards.ts`, tested in `scripts/social-cards.test.ts`). |
 | `public/_headers`, `public/robots.txt`, `public/favicon.svg`, `public/apple-touch-icon.png` | Yes. |
+| `skills/gateweave/SKILL.md`, `scripts/agent-skill.ts` | Yes: the installable agent skill (`npx skills add docs.gateweave.com`). `SKILL.md` is hand-written; `pnpm build` generates `references/*.md` from `products.ts`, `src/generated/sources.json` and `public/markdown/`, packs the skill and writes `dist/.well-known/agent-skills/` (`pnpm test:built` checks it). |
 | `.github/workflows/`, `wrangler.jsonc` | Yes, carefully: Deploy runs from `main` with the Cloudflare token. |
 
 When a task is "this page says something wrong", find the file the page came from (every page

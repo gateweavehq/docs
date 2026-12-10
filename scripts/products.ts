@@ -195,4 +195,5 @@ export const llmsNotes: string = [
 	"- `/llms-full.txt` has every page, including changelogs and architecture notes. Use it when the answer needs them.",
 	"- The sets listed below include one per product plus Community rules. Each product set contains only that product's pages. Use it for tasks about a single product.",
 	"- Every product page also has a Markdown copy at `/markdown/<product>/<page>.md`.",
+	"- An installable agent skill that routes to these pages: `npx skills add docs.gateweave.com` (index at `/.well-known/agent-skills/index.json`).",
 ].join("\n");

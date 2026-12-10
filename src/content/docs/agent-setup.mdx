@@ -38,6 +38,44 @@ Read-only documentation does not require a login. Product MCP access does. Give 
 workspace access needed for its task, and keep passwords, API keys and recovery codes out of
 prompts and source files.
 
+## Install the Gateweave skill
+
+Gateweave publishes an agent skill that routes an agent to the right product and the right
+Markdown page, so it does not have to load every page. It installs with the
+[Vercel skills CLI](https://github.com/vercel-labs/skills) from this site's
+`/.well-known/agent-skills/index.json`:
+
+```sh
+npx skills add docs.gateweave.com
+npx skills add docs.gateweave.com --skill gateweave
+```
+
+The skill holds a short router (`SKILL.md`) and one reference per product and for the CLI. The
+references are generated from the same synced docs as the site and name the product version they
+describe. Browse the files at
+`/.well-known/agent-skills/gateweave/`.
+
+## Run the CLI as an agent (NO_DNA)
+
+The `gateweave` CLI follows [NO_DNA](https://no-dna.org), the convention for programs that are
+called by agents. In the CLI release that includes
+[gateweavehq/cli#33](https://github.com/gateweavehq/cli/pull/33), set `NO_DNA=1` and:
+
+- JSON is the default output, on stdout, errors included; `--no-json` brings the text back.
+- It never prompts. A step that needs a yes stops with exit code 7 and the code
+  `needs-confirmation`, and the error carries the plan.
+- `NO_DNA` never stands in for `--yes`. Show the plan to the person, and rerun with `--yes` only
+  after they approve it.
+- `gateweave help --json` prints the command catalogue: commands, options and exit codes.
+
+```sh
+NO_DNA=1 npx --yes gateweave doctor track
+NO_DNA=1 npx --yes gateweave help --json
+```
+
+With an earlier CLI release, pass `--json` yourself and add `--yes` only after the person has
+approved the plan.
+
 ## Contribute with an agent
 
 [Gateweave Together](https://gateweave.com/together) lists small open tasks chosen for outside
