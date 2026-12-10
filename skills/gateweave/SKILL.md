@@ -53,10 +53,8 @@ Always set `NO_DNA=1` ([no-dna.org](https://no-dna.org)) on the command, for exa
   human and they approved it. `NO_DNA` is never a yes.
 - `NO_DNA=1 npx --yes gateweave help --json` prints the command catalogue: commands, options,
   exit codes. Prefer it to guessing flags.
-- NO_DNA support arrives with the CLI release that includes gateweavehq/cli#33. Until you have
-  that release, use `--json` on every command instead; a command that would ask for a yes then
-  stops without a terminal, and you pass an explicit `--yes` only after the human approved the
-  plan. Check `npx --yes gateweave --version` and the CLI's release notes if unsure.
+- NO_DNA support needs CLI 0.3.0 or newer (`npx --yes gateweave --version`). With an older
+  release, use `--json` on every command and pass `--yes` only after the human approved the plan.
 
 ## Safety
 

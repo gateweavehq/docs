@@ -22,7 +22,7 @@ export const WELL_KNOWN = ".well-known/agent-skills";
 export const ARCHIVE = `${SKILL_NAME}.tar.gz`;
 
 /** The CLI release the CLI reference was written against (gateweavehq/cli). */
-export const CLI_VERSION = "v0.2.0";
+export const CLI_VERSION = "v0.3.0";
 
 export type SkillFiles = Map<string, string>;
 
@@ -125,7 +125,7 @@ function cliReference(): string {
 		"",
 		"- README and command reference: https://github.com/gateweavehq/cli#readme",
 		"- Commands: `deploy track|id`, `doctor track|id`, `update track|id`, `connect id track`.",
-		'- Run it as an agent: prefix `NO_DNA=1`, read the JSON, and never pass `--yes` before the human has seen the plan. A missing yes stops with exit 7 and `needs-confirmation`. See https://no-dna.org and the CLI\'s "For AI agents (NO_DNA)" section. NO_DNA support ships with the CLI release that includes gateweavehq/cli#33; before that, use `--json` and an explicit `--yes` after approval.',
+		'- Run it as an agent: prefix `NO_DNA=1`, read the JSON, and never pass `--yes` before the human has seen the plan. A missing yes stops with exit 7 and `needs-confirmation`. See https://no-dna.org and the CLI\'s "For AI agents (NO_DNA)" section. NO_DNA support needs CLI 0.3.0 or newer; with an older release, use `--json` and an explicit `--yes` after approval.',
 		"- Command catalogue: `NO_DNA=1 npx --yes gateweave help --json` (same release).",
 		"- Recorded deployments live in the CLI's config folder (`deployments.json`); it holds no secrets.",
 		`- Product quickstarts for the same deployments: ${products
