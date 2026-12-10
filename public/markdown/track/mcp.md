@@ -53,16 +53,18 @@ field names differ a little from client to client):
 }
 ```
 
-Leave `headers` out to sign in with OAuth instead.
+Leave `headers` out to sign in with OAuth instead. For LangChain's Python MCP support, see
+[Use Track from LangChain](/track/recipes/langchain/).
 
 ## Recipes
 
-Each recipe is a task with one prompt you can paste into a connected agent, and says how far it has
-been checked.
+Each recipe is a task or client setup with one prompt or script you can use with a connected agent,
+and says how far it has been checked.
 
 - [Turn meeting notes into issues](/track/recipes/notes-to-issues/)
 - [Write a project's weekly update from the board](/track/recipes/project-update/)
 - [Triage a team's intake](/track/recipes/triage-intake/)
+- [Use Track from LangChain](/track/recipes/langchain/)
 
 ## Prompts
 

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/automation/make.md
 source:
   product: "Gateweave Track"
   title: "Make starter template"
-  version: "v0.52.1"
+  version: "v0.53.0"
   updatedAt: "2026-11-30T00:28:23Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/automation/make.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.53.0/docs/automation/make.md"
   markdownUrl: "/markdown/track/automation/make.md"
 ---
 Use an on-demand scenario to send a synthetic report-delivery failure to Track. First

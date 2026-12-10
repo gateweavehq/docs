@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/notes-to-i
 source:
   product: "Gateweave Track"
   title: "Turn meeting notes into issues"
-  version: "v0.52.1"
+  version: "v0.53.0"
   updatedAt: "2026-11-26T21:54:13Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/recipes/notes-to-issues.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.53.0/docs/recipes/notes-to-issues.md"
   markdownUrl: "/markdown/track/recipes/notes-to-issues.md"
 ---
 An AI agent reads your notes, shows you the issues it would create, and creates them, with what blocks

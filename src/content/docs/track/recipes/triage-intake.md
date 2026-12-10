@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/triage-int
 source:
   product: "Gateweave Track"
   title: "Triage a team's intake"
-  version: "v0.52.1"
+  version: "v0.53.0"
   updatedAt: "2026-11-28T02:29:02Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/recipes/triage-intake.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.53.0/docs/recipes/triage-intake.md"
   markdownUrl: "/markdown/track/recipes/triage-intake.md"
 ---
 An AI agent reads each request waiting in a team's intake and suggests accepting or declining it, and

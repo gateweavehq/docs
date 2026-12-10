@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/recipes/ask-the-w
 source:
   product: "Gateweave Agents"
   title: "Find where something is handled, from a repository's wiki"
-  version: "v0.37.0"
+  version: "v0.38.0"
   updatedAt: "2026-11-27T18:36:27Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.37.0/docs/recipes/ask-the-wiki.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.38.0/docs/recipes/ask-the-wiki.md"
   markdownUrl: "/markdown/agents/recipes/ask-the-wiki.md"
 ---
 Ask your AI client where a repository handles something, and have it answer from the repository's wiki in

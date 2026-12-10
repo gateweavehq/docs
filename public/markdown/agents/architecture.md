@@ -444,8 +444,9 @@ Owners and admins see who changed the workspace, and when, in Settings > Audit l
   secrets set and removed, telemetry turned on and off. Names only, never a value; a telemetry
   endpoint by its host.
 - **Connections**: GitHub and GitLab connected and disconnected, a GitLab webhook's new secret,
-  MCP servers added, edited, signed in and out (by host), triggers created, changed, deleted and
-  given a new secret, and Track triage or Track work set up.
+  MCP servers added, edited, signed in and out (by host), MCP tool definitions pinned, held,
+  accepted or automatically accepted, the workspace's changed-tool policy set, triggers created,
+  changed, deleted and given a new secret, and Track triage or Track work set up.
 - **Agents, teams and setups**: created, changed (which fields) and deleted, and a setup's pull
   request opened or updated in a repository. An agent's pin moved by itself ("Use vN") is a change
   that names the pin's field alone and carries the asset's name and the versions it went from and
@@ -998,10 +999,30 @@ run as a local command.
   servers with the agent, before anything awaits, and returns each with its headers' values filled
   in from the opened environment set, in memory for that turn like the key. A server whose
   variables are not all there is left out, with which ones. The runtime connects to the rest at
-  once with `@ai-sdk/mcp`, ten seconds each to connect and list their tools, keeps only the tools
-  the pin allows before they reach the model, and closes every connection when the turn ends. It
-  does not use the Agents SDK's `addMcpServer`, which would keep the headers, secrets included, in
-  the conversation's SQLite.
+  once with `@ai-sdk/mcp`, ten seconds each to connect and list their tools, and closes every
+  connection when the turn ends. It does not use the Agents SDK's `addMcpServer`, which would keep
+  the headers, secrets included, in the conversation's SQLite.
+- **Tool definitions are pinned** (`packages/registry/src/mcp-tool-pins.ts`). The first successful
+  check or turn connection of a server version records every tool's name, description and input
+  and output schemas in `mcp_tool_pins` as canonical JSON, with object keys sorted recursively so
+  formatting and key order are not a difference. The turn itself receives only each accepted
+  tool's name and the SHA-256 digest of that canonical definition. It reports the live definitions
+  to the registry, computes the same digests, and offers the model only a tool whose live digest
+  matches its pin and whose name the agent's own tool limit allows. The first successful
+  observation is the trust-on-first-use baseline: a server cannot always connect the moment it is
+  added, because its variables resolve only through an agent's environment set and a local server
+  exists only inside a sandbox. Before that baseline no digest is trusted; the same connection
+  that makes the first successful observation may use it. A later added, changed or removed
+  tool is held out of turns and kept as the pin's pending observation, with the field-by-field
+  difference shown on the MCP page, until an owner or admin accepts it. Acceptance names the
+  digest of the shown pending list, so a difference that changed since the page loaded cannot be
+  accepted unseen. A workspace may instead
+  accept differences automatically (`mcp_tool_policy`), off by default; those acceptances are
+  logged as automatic. An edit that keeps the same remote transport and URL carries the pin to
+  the new server version; changing the transport or URL makes a new trust baseline. Pinning is
+  bounded (200 tools or 100,000 characters altogether, and bounded names, descriptions and
+  schemas): a definition outside those bounds cannot be pinned, so it is never offered; the first
+  200 tools of a longer list are the bounded observation.
 - **No redirects.** The MCP client refuses them with `redirect: "error"`, which Workers do not
   take, so the runtime gives it a `fetch` with `redirect: "manual"`: a 3xx is a failure, and the
   agent's headers never reach the address it names.
@@ -1017,11 +1038,13 @@ run as a local command.
   server function asks `mcpCheckTarget` for the server at its current version, with the headers
   filled in from the environment set of an agent that pins it (one pinned to the current version
   if there is one, else any live agent, else no environment), runs the check in the Worker and
-  keeps the result with `recordMcpCheck` in `mcp_checks`: when, which version, whether it worked,
-  the tools with their descriptions (cut to a sensible size), and the error in our words. The
-  headers live in that request's memory and never reach the browser; the check keeps no header
-  value and nothing the server said but its tools' names and descriptions. A server that runs as
-  a local command has no Check button: it starts only in an agent's sandbox (below).
+  keeps the display result with `recordMcpCheck` in `mcp_checks`: when, which version, whether it
+  worked, the tools with their descriptions (cut to a sensible size), and the error in our words.
+  The full canonical definitions go only into the pin above. The headers live in that request's
+  memory and never reach the browser; the check keeps no header value and nothing the server said
+  but its tools' names, descriptions and schemas. A server that runs as a local command has no
+  Check button: it starts only in an agent's sandbox (below), where the first turn connection pins
+  it in the same way.
 - **A local command starts in the agent's sandbox** (AGT-71). A server stored with a `command`
   (`npx -y @acme/mcp`, `uvx …`), as scans find them in `.mcp.json` and the other formats, keeps
   its arguments and its `env`, whose values name variables of the agent's environment set as
@@ -1915,6 +1938,34 @@ conversation's Durable Object keeps its trace (`packages/runtime/src/trace.ts`).
   usage across workspaces, for charts and billing, without asking each registry; docs/self-hosting.md
   has the fields and a query.
 
+### Evaluation draft setup
+
+An owner or admin sees the setup on a saved evaluation draft once the run has a trusted
+initial clean checkout for the repository prepared at admission. Fixture and verifier are
+still pending. Saving a draft and reading its setup are Registry operations.
+
+Registry captures v1 for the first admitted turn in a fresh direct Gateweave coding
+conversation with a sandbox and repository. Refused attempts have no model or checkout and do
+not count. The profile excludes teams, replays, reviews, deliveries, scripted models, files-only
+turns, mutable memory, environment sets, additional MCP servers and target overrides. The
+definition and its immutable instruction pin must agree with the snapshot as tools are
+prepared and again inside the run's admission transaction. Old runs carry no manifest.
+Removing the pinned instruction version makes the setup unavailable. Detaching the conversation
+clears the private evidence at the database layer, including when a previous Registry version
+writes the detachment after rollback.
+
+The manifest digest is lowercase SHA-256 of the UTF-8 bytes emitted by ECMAScript `JSON.stringify`
+without a replacer or indentation. Verifiers must produce the same bytes. The array contains,
+in order, the schema version, engine, provider, model ID, instruction asset ID,
+integer version, native instruction content hash, built-in tool policy ID and built-in runner
+policy ID. The repository identity used to match the checkout receipt and the run's timestamps
+are outside this digest. The v1 tool policy is `gateweave-sandbox-tools-log-v1`. The runtime only
+attests to it when its effective target rule is in log mode. A setup is pinnable when the checkout
+includes matching tool and runner policy IDs from the runtime build. The runner policy
+`gateweave-coding-runner-v1` identifies Gateweave's coding loop and sandbox application policy.
+Change the relevant ID when its policy changes. Image and package versions, provider model weights
+and exact tool replay are outside the claim.
+
 ### Synthetic run baseline
 
 From the repository root, run
@@ -2421,8 +2472,9 @@ slice: keyword recall in the registry. Vectors come once recall needs them.
   repository or person by id), who wrote it (`author_kind` and `author_id`: a person's user id or
   an agent's id), the run and conversation an agent wrote it in and what started that run
   (`origin`, read when the memory is written, since the conversations it is read from may be gone
-  later), a person's label and https link for its source, whether it is `trusted`, who approved
-  and who last edited it, when it was made and changed, when it stops being recalled
+  later), a person's label and https link for its source, an optional normalized topic key
+  (`topic_key`) and the memory it directly replaces (`supersedes`), whether it is `trusted`, who
+  approved and who last edited it, when it was made and changed, when it stops being recalled
   (`expires_at`), and when and in which run its agent took it back (`forgotten_at`,
   `forgotten_run_id`). People are ids here, as everywhere in the registry; the app names them.
 - **Full text.** An FTS5 table, `memory_search`, holds each memory's text under the memory's `seq`,
@@ -2436,6 +2488,23 @@ slice: keyword recall in the registry. Vectors come once recall needs them.
   deletion) also merges the index (`optimize`), because FTS5 otherwise keeps a deleted row's
   words in its pages until a merge. A merge rewrites the whole index, so nothing an agent calls
   runs one: when the oldest forgotten memories are dropped, their words go with the next merge.
+- **Replacement chains.** A topic key is a stable lowercase subject key in one scope, with one
+  unforgotten logical head at a time, whether or not that head has expired. A writer who uses it
+  again must name that head in `supersedes`, and the refusal names that memory's id. A replacement
+  must point at an unforgotten memory in the same scope, may not fork any memory with an
+  unforgotten descendant anywhere in its replacement graph, and inherits the target's topic key
+  when it names none. Expiry ends recall of the expired note, never the supersession: an expired
+  logical tip remains the head to replace, and until then recall has no current fact for the
+  chain. Extending an expired note's end date is refused when an unrelated unexpired root already
+  owns the topic, so two roots cannot both return to recall. Links otherwise never change, except
+  that removing a row moves each direct replacement to what the removed row replaced; this keeps
+  the transitive chain intact through manual deletion, account cleanup and pruning, and still
+  cannot write a cycle. Approval never carries across a link: the existing trust rule decides the
+  replacement on its own. Recall hides a trusted memory when a newer replacement in its chain is
+  itself trusted and unforgotten, regardless of the replacement's expiry, so only a waiting
+  replacement leaves the newest older trusted note visible. Forgetting the newest replacement lets
+  the note before it be recalled again, while forgetting or removing a middle note does not bring
+  back what its own replacement replaced.
 - **The trust rule.** A memory is recalled by every later run that can see it, so one written from
   an outsider's text would steer runs long after the run that read it: prompt injection that
   stays. An agent reads outsiders' text in any run: a trigger's event, and in a person's chat an
@@ -2447,7 +2516,10 @@ slice: keyword recall in the registry. Vectors come once recall needs them.
     a person lets it in;
   - what an agent writes about **itself or the person whose message started the run**, in a run a
     person's chat message started, is trusted at once: only that agent recalls the first, and
-    agents recall the second only in that person's runs;
+    agents recall the second only in that person's runs. A replacement is the exception when any
+    memory still linked behind it was written by a person or another agent: hiding that author's
+    fact needs explicit owner or admin approval, so the replacement waits even in a member-started
+    run. A chain written only by the same agent keeps the ordinary immediate trust;
   - what an agent writes in a run a trigger started (a webhook, a schedule), in a replay of one,
     or in a run whose start cannot be read, is stored not trusted, whatever it is about.
 
@@ -2476,14 +2548,16 @@ slice: keyword recall in the registry. Vectors come once recall needs them.
   agent's form, as the sandbox is, so agents made before memory have none; a turn without tools
   (an `ask`) has none either, and nor has an engine in the sandbox (`ConversationTurn.memory`).
   The form says that every member of the workspace can read what the agent notes.
-  - `remember({ text, kind, scope? })` answers `{ id, waiting }`. The scope is `agent` (this
-    agent alone, when none is given), `workspace`, `repository` (the one the agent works in) or
-    `person` (whoever's message started the run); the registry fills in the id, and refuses a
-    scope the run has nothing for. The description tells the model which notes wait and what
-    `waiting: true` means, and to use `person` for anything about the person it is talking to.
+  - `remember({ text, kind, scope?, expiresAt?, topicKey?, supersedes? })` answers
+    `{ id, waiting }`. The scope is `agent` (this agent alone, when none is given), `workspace`,
+    `repository` (the one the agent works in) or `person` (whoever's message started the run);
+    the registry fills in the id, and refuses a scope the run has nothing for. The description
+    tells the model which notes wait and what `waiting: true` means, and to use `person` for
+    anything about the person it is talking to.
   - `recall({ query, scope?, limit? })` answers `{ notice, memories }`: the trusted memories that
-    are not forgotten or expired and that this agent may see, which are the workspace's, its own,
-    its repository's, and those about the person whose message started the run. Each has its
+    are not forgotten, expired or replaced through their chain by a newer trusted memory and that
+    this agent may see, which are the workspace's, its own, its repository's, and those about the
+    person whose message started the run. Each has its
     text, kind, scope, who wrote it, its source and its date. Who wrote it is "the agent Scout"
     or "a person", with ", edited by a person" for an agent's memory a person changed, and for
     one that waited where it came from and that a person approved it: "in a run a trigger
@@ -2519,7 +2593,8 @@ slice: keyword recall in the registry. Vectors come once recall needs them.
 - **The Memory page** (`apps/web/src/lib/memory.ts`). Members read it. Owners and admins add,
   edit, approve, dismiss and delete; a delete removes the row and its index row. The registry is
   told who by the server function, which checked the role, and takes a memory about a person only
-  after the server function has checked that the person is a member. A conversation is its
+  after the server function has checked that the person is a member. Rows show their topic key and
+  direct replacement links, so a chain can be read without a graph. A conversation is its
   member's alone while memory is the workspace's, so every member reads what an agent noted in
   someone's chat; what they are not told is whose. The server function sends a run's id and who
   started it only to someone who may open that run (owners and admins, and the member who started
@@ -2694,8 +2769,11 @@ workspace.
   and remove values.
 - **MCP** lists the library's MCP servers: transport and URL, or the command a local one runs (or
   why an agent cannot reach it), the variables its headers or environment need, the agents that
-  pin it with their versions, and its last check with the tools it listed. Members see all of it;
-  owners and admins get a Check button per remote server.
+  pin it with their versions, and its last check with the tools it listed. It also lists each
+  pinned tool baseline and any added, changed or removed tools waiting for review, with the
+  before and after of descriptions and schemas. Members see all of it; owners and admins get a
+  Check button per remote server, accept waiting tool definitions, and choose whether differences
+  wait for review or are accepted automatically.
 - **Library** lists the library's assets by kind, with how many repository assets carry one of
   their versions and how many of those are behind. Owners and admins write instructions, prompts
   and skills there, and add MCP servers.

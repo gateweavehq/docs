@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/recipes/run-from-
 source:
   product: "Gateweave Agents"
   title: "Give an agent a task from your editor and follow its run"
-  version: "v0.37.0"
+  version: "v0.38.0"
   updatedAt: "2026-11-28T00:44:04Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.37.0/docs/recipes/run-from-your-editor.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.38.0/docs/recipes/run-from-your-editor.md"
   markdownUrl: "/markdown/agents/recipes/run-from-your-editor.md"
 ---
 Have your AI client hand a task to one of your Gateweave Agents agents, then watch the run until it ends. The

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/project-up
 source:
   product: "Gateweave Track"
   title: "Write a project's weekly update from the board"
-  version: "v0.52.1"
+  version: "v0.53.0"
   updatedAt: "2026-11-28T02:29:02Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/recipes/project-update.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.53.0/docs/recipes/project-update.md"
   markdownUrl: "/markdown/track/recipes/project-update.md"
 ---
 An AI agent reads a project's last week from the board, compares it with the previous update, and posts

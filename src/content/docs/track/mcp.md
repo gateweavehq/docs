@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Track"
   title: "MCP reference"
-  version: "v0.52.1"
-  updatedAt: "2026-12-02T19:26:58Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/mcp.md"
+  version: "v0.53.0"
+  updatedAt: "2026-12-06T08:39:25Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.53.0/docs/mcp.md"
   markdownUrl: "/markdown/track/mcp.md"
 ---
 Track is an [MCP](https://modelcontextprotocol.io) server. An agent connects to `/mcp`, works
@@ -62,16 +62,18 @@ field names differ a little from client to client):
 }
 ```
 
-Leave `headers` out to sign in with OAuth instead.
+Leave `headers` out to sign in with OAuth instead. For LangChain's Python MCP support, see
+[Use Track from LangChain](/track/recipes/langchain/).
 
 ## Recipes
 
-Each recipe is a task with one prompt you can paste into a connected agent, and says how far it has
-been checked.
+Each recipe is a task or client setup with one prompt or script you can use with a connected agent,
+and says how far it has been checked.
 
 - [Turn meeting notes into issues](/track/recipes/notes-to-issues/)
 - [Write a project's weekly update from the board](/track/recipes/project-update/)
 - [Triage a team's intake](/track/recipes/triage-intake/)
+- [Use Track from LangChain](/track/recipes/langchain/)
 
 ## Prompts
 

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/automation/n8n.md"
 source:
   product: "Gateweave Track"
   title: "n8n starter template"
-  version: "v0.52.1"
+  version: "v0.53.0"
   updatedAt: "2026-11-30T00:28:23Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/automation/n8n.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.53.0/docs/automation/n8n.md"
   markdownUrl: "/markdown/track/automation/n8n.md"
 ---
 Use **Manual Trigger** to send a synthetic missed-backup alert to Track. First

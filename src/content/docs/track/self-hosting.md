@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Track"
   title: "Self-hosting"
-  version: "v0.52.1"
-  updatedAt: "2026-12-02T21:13:09Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.52.1/docs/self-hosting.md"
+  version: "v0.53.0"
+  updatedAt: "2026-12-09T20:47:23Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.53.0/docs/self-hosting.md"
   markdownUrl: "/markdown/track/self-hosting.md"
 ---
 Track runs on your own Cloudflare account as one Worker, with a D1 database for accounts and the
@@ -156,35 +156,89 @@ Text variables and secrets both stay through a deploy, because `wrangler.jsonc` 
 copy older than v0.28.1 lost its text variables on every deploy, so look through them after
 updating. A site key missing there means the request forms were not open.
 
-| Name                          | What it does                                                                  |
-| ----------------------------- | ----------------------------------------------------------------------------- |
-| `BETTER_AUTH_SECRET`          | Signs sessions. Required.                                                     |
-| `BETTER_AUTH_URL`             | The address people use, such as `https://track.example.com`. Turns on MCP.    |
-| `SECRETS_KEY`                 | Seals webhook signing secrets. Base64, at least 32 bytes.                     |
-| `SECRETS_KEY_PREVIOUS`        | The replaced `SECRETS_KEY`, while rows sealed under it are sealed again.      |
-| `ID_ISSUER`                   | Gateweave ID's issuer. Turns on machine readers, with `BETTER_AUTH_URL`.      |
-| `GITHUB_CLIENT_ID`            | Turns on "Sign in with GitHub", with `GITHUB_CLIENT_SECRET`.                  |
-| `GITHUB_CLIENT_SECRET`        | The client secret of the same GitHub OAuth app.                               |
-| `OIDC_ISSUER`                 | Turns on an OpenID Connect provider, with the two below. See below.           |
-| `OIDC_CLIENT_ID`              | This deployment's client ID at the provider.                                  |
-| `OIDC_CLIENT_SECRET`          | Its client secret there.                                                      |
-| `OIDC_PROVIDER_NAME`          | What the sign-in button calls it. Unset: "single sign-on".                    |
-| `GITHUB_APP_SLUG`             | Turns on the GitHub App, with the three below. See below.                     |
-| `GITHUB_APP_CLIENT_ID`        | The GitHub App's client ID.                                                   |
-| `GITHUB_APP_CLIENT_SECRET`    | The GitHub App's client secret.                                               |
-| `GITHUB_APP_WEBHOOK_SECRET`   | The secret that signs the GitHub App's deliveries.                            |
-| `EMAIL_FROM`                  | Turns on email, such as `Gateweave Track <track@example.com>`.                |
-| `PUSH_VAPID_KEY`              | Turns on push notifications. A secret; see below.                             |
-| `ATTACHMENT_QUOTA_MB`         | Limits each workspace's attached files, such as `1024`. Unset or blank: none. |
-| `LEGAL_NOTICE_URL`            | The address of your legal notice. See below.                                  |
-| `PRIVACY_POLICY_URL`          | The address of your privacy policy.                                           |
-| `TERMS_URL`                   | The address of your terms.                                                    |
-| `SIGN_UP_REQUEST_URL`         | Where to ask for an account, shown while sign-up is closed. See below.        |
-| `CONNECT_ORIGINS`             | Origins shown as known when an agent or source is connected. See below.       |
-| `DURABLE_OBJECT_JURISDICTION` | Keeps workspaces in a jurisdiction, such as `eu`. See above.                  |
-| `EXTERNAL_MCP`                | `1` serves the read-only external MCP façade. Staging only; see below.        |
+| Name                           | What it does                                                                        |
+| ------------------------------ | ----------------------------------------------------------------------------------- |
+| `BETTER_AUTH_SECRET`           | Signs sessions. Required.                                                           |
+| `BETTER_AUTH_URL`              | The address people use, such as `https://track.example.com`. Turns on MCP.          |
+| `SECRETS_KEY`                  | Seals webhook, GitHub connection secrets, reply and intake keys. Base64, 32+ bytes. |
+| `SECRETS_KEY_PREVIOUS`         | The replaced `SECRETS_KEY`, while rows sealed under it are sealed again.            |
+| `ID_ISSUER`                    | Gateweave ID's issuer. Turns on machine readers, with `BETTER_AUTH_URL`.            |
+| `GITHUB_CLIENT_ID`             | Turns on "Sign in with GitHub", with `GITHUB_CLIENT_SECRET`.                        |
+| `GITHUB_CLIENT_SECRET`         | The client secret of the same GitHub OAuth app.                                     |
+| `OIDC_ISSUER`                  | Turns on an OpenID Connect provider, with the two below. See below.                 |
+| `OIDC_CLIENT_ID`               | This deployment's client ID at the provider.                                        |
+| `OIDC_CLIENT_SECRET`           | Its client secret there.                                                            |
+| `OIDC_PROVIDER_NAME`           | What the sign-in button calls it. Unset: "single sign-on".                          |
+| `GITHUB_APP_SLUG`              | Turns on the GitHub App, with the three below. See below.                           |
+| `GITHUB_APP_CLIENT_ID`         | The GitHub App's client ID.                                                         |
+| `GITHUB_APP_CLIENT_SECRET`     | The GitHub App's client secret.                                                     |
+| `GITHUB_APP_WEBHOOK_SECRET`    | The secret that signs the GitHub App's deliveries.                                  |
+| `EMAIL_FROM`                   | Turns on email, such as `Gateweave Track <track@example.com>`.                      |
+| `PUSH_VAPID_KEY`               | Turns on push notifications. A secret; see below.                                   |
+| `ATTACHMENT_QUOTA_MB`          | Limits each workspace's attached files, such as `1024`. Unset or blank: none.       |
+| `LEGAL_NOTICE_URL`             | The address of your legal notice. See below.                                        |
+| `PRIVACY_POLICY_URL`           | The address of your privacy policy.                                                 |
+| `TERMS_URL`                    | The address of your terms.                                                          |
+| `SIGN_UP_REQUEST_URL`          | Where to ask for an account, shown while sign-up is closed. See below.              |
+| `CONNECT_ORIGINS`              | Origins shown as known when an agent or source is connected. See below.             |
+| `DURABLE_OBJECT_JURISDICTION`  | Keeps workspaces in a jurisdiction, such as `eu`. See above.                        |
+| `EXTERNAL_MCP`                 | `1` serves the read-only external MCP façade. Staging only; see below.              |
+| `TRACK_FLOWS_PILOT`            | Staging-only JSON array of exact workspace, issue and release mappings.             |
+| `TRACK_FLOWS_TIMELINE_SOURCES` | Optional staging-only JSON array of Agents and Growth source bindings per release.  |
+| `TRACK_FLOWS_GROWTH_CLIENT_ID` | Public Growth OAuth client ID for the staged Flows pilot.                           |
+| `MCP_CIMD_CLIENT_IDS`          | Approved client metadata document URLs for the MCP pilot.                           |
+| `MCP_CIMD_ADVERTISE`           | Set to `1` to advertise the configured MCP pilot.                                   |
+| `TURNSTILE_SITE_KEY`           | The widget's site key. Both Turnstile keys enable public request forms.             |
+| `TURNSTILE_SECRET_KEY`         | The secret key for the same Turnstile widget.                                       |
+| `INTAKE_EMAIL_DOMAIN`          | The Email Routing domain that delivers intake mail to this Worker.                  |
+| `GATEWEAVE_ENVIRONMENT`        | Deployment mode. Use `cloud`, `staging` or `local` as described below.              |
+| `TRACK_DEMO`                   | `1` enables the public demo mode. Set by the demo Wrangler environment.             |
 
-### Sealing webhook signing secrets
+The Flows review requires `GATEWEAVE_ENVIRONMENT=staging`, `TRACK_FLOWS_PILOT`,
+`TRACK_FLOWS_GROWTH_CLIENT_ID`, and the private `GROWTH_FLOWS_REVIEW` service binding. Deploy
+Growth's `TrackFlowsReview` entrypoint before enabling the Track staging binding. The mapping is a bounded JSON array of
+`{"workspaceId":"…","issueId":"…","releaseKey":"…"}` entries; omit it to keep the pilot off.
+
+The durable timeline also requires `TRACK_FLOWS_TIMELINE_SOURCES`. Each entry has
+`releaseKey`, `agentsSourceId`, and `growthSourceId`. The release must appear in
+`TRACK_FLOWS_PILOT`. Use a distinct Track source for each role on each mapped issue's team.
+Within a workspace a source can appear only once in this array. A missing or invalid array
+disables ingest and timeline reads, while the current Growth review keeps its existing settings.
+
+Both producers POST JSON of at most 2,048 UTF-8 bytes to
+`https://track-staging.gateweave.com/api/flows-pilot/ingest` with their own scoped Track source
+bearer key. Track chooses the destination from the key's workspace and source. Producers send
+only the fields listed below. The release key must match the configured value. IDs and references
+are opaque ASCII tokens starting with a letter or digit, with letters, digits, dots, underscores,
+colons, and hyphens allowed. Release keys allow up to 200 characters and also allow `/` and `@`,
+as in `release:gateweave-fixture/mmo-71@v1.2.3-rc1:linkedin`. Producer IDs and references allow
+up to 128 characters. Use dedicated sources and rotate their keys on the same source ID.
+
+- **Agents** sends `kind: "release_link"`, `releaseKey`, `agentsWorkspaceId`, `agentsRunId`,
+  `flowRevision`, and `signedSourceDigest`. The digest is the 64-character lowercase hex
+  SHA-256 digest of the signed source supplied by the bound Agents producer. Track keeps the
+  reported digest and the exact revision. It does not retrieve the signed source or verify a
+  detached signature. The first accepted link pins those values and both configured source IDs.
+- **Growth** sends `kind: "growth_transition"`, `releaseKey`, `transitionId`, `sequence`,
+  and `state` after the Agents link is acknowledged. Use the ID and positive safe integer
+  sequence of the saved canonical transition within each release. Reuse both values on retries.
+  Track accepts gaps and late arrivals and displays the records by sequence.
+  States are `waiting`, `unknown`, `sent`, `rejected`, and `failed`. For `sent`, include
+  `evidence: { "kind": "provider_confirmed", "ref": "<opaque receiver reference>" }`.
+  Emit that state only after the receiver confirms delivery. The reference can name a synthetic
+  receiver receipt during staging tests. The other states take no evidence object.
+
+New and exact repeated records return 200. A missing link or conflicting release, transition
+identity, sequence, or content returns 409 without changing the timeline. Malformed reports
+return 400. An inactive or unbound source and an ineligible issue return 404. A source removal
+or workspace move in progress returns 503, and source rate limits return 429. Admission counts
+requests, including retries, against the source's existing limits.
+
+Track does not contact providers on either timeline path. The issue page reads the latest 32
+recorded states in sequence order with a same-origin session and current workspace membership.
+Producer IDs, evidence references, and digests stay in the workspace database.
+
+### Sealing stored secrets
 
 Set `SECRETS_KEY` to 32 random bytes encoded as base64. One way to make one is:
 
@@ -200,9 +254,11 @@ printf '%s' "$SECRETS_KEY" | pnpm wrangler secret put SECRETS_KEY
 unset SECRETS_KEY
 ```
 
-Workspaces seal plaintext rows and rows of the previous key when they wake. Each `secret put` deploys on its own, so `SECRETS_KEY_PREVIOUS` must already hold the current key before `SECRETS_KEY` changes; otherwise workspaces cannot open rows sealed under it. To rotate the key, first put the old value in `SECRETS_KEY_PREVIOUS` and the new value in `SECRETS_KEY` — or set both in one `pnpm wrangler secret bulk` update — then wait at least 24 hours so every workspace can wake and seal its rows again. After that, remove `SECRETS_KEY_PREVIOUS` (`pnpm wrangler secret delete SECRETS_KEY_PREVIOUS`). If the key is lost, no stored webhook secret can be opened: rotate every webhook's secret in its workspace settings.
+The key seals the signing secrets of webhooks and GitHub connections, the keys of the addresses where requesters reply to decisions, and the keys inside each team's request form link and intake email address. With it set, a workspace database or one of its backups no longer carries them in plaintext: whoever reads one cannot sign as the workspace's webhooks, file events as its GitHub connections, answer a decision as a requester, or file requests through a team's form link or intake address. Without it, or until a workspace has finished sealing after it is set, those rows are plaintext. A workspace seals a page of rows each time it wakes and continues on later alarms, so a workspace with many teams can take more than one pass — so backups of the workspace databases still need the care their secrets do.
 
-Do not roll back to a release from before sealing after rows have been sealed. That release cannot open them, so deliveries fail closed until each affected webhook secret is rotated.
+Workspaces seal plaintext rows and rows of the previous key when they wake. Each `secret put` deploys on its own, so `SECRETS_KEY_PREVIOUS` must already hold the current key before `SECRETS_KEY` changes; otherwise workspaces cannot open rows sealed under it. To rotate the key, first put the old value in `SECRETS_KEY_PREVIOUS` and the new value in `SECRETS_KEY` — or set both in one `pnpm wrangler secret bulk` update — then wait at least 24 hours so every workspace can wake and seal its rows again. After that, remove `SECRETS_KEY_PREVIOUS` (`pnpm wrangler secret delete SECRETS_KEY_PREVIOUS`). If the key is lost, no stored secret can be opened: rotate every webhook's and GitHub connection's secret in the workspace settings. Reply keys fail closed too: replies to an address whose key nothing opens are refused, and a decision whose key cannot be opened waits — its notice pending, a fixed error in the logs — until the deployment opens it again. Request forms and intake addresses keep taking requests, because they are matched by a digest, but an admin can no longer read their link or address in the sharing dialog; turning each off and on again makes new ones. Keep the key recoverable.
+
+Do not roll back to a release from before sealing after rows have been sealed. That release cannot open them: webhook and GitHub deliveries fail closed until each affected secret is rotated, replies are refused, and request form links and intake addresses stop filing requests.
 
 ### Your legal pages
 
@@ -368,12 +424,13 @@ account file requests into the team's intake. Forms take requests only once
 2. Set `TURNSTILE_SITE_KEY` to its site key and `TURNSTILE_SECRET_KEY` to its secret key, the
    second as a secret: `pnpm wrangler secret put TURNSTILE_SECRET_KEY`.
 
-Cloudflare's published test keys are for local development and Gateweave's staging only. Never
-put them on a production deployment: Track's deploy refuses any test key it can see in its own
-environment, Gateweave Cloud's Worker refuses to answer on one, and the post-deploy smoke test
-fails because the deployment serves nothing in that state. Do not turn Turnstile off instead;
-without both keys, admins can still turn a form on, but its link says the form is not open. Each
-client network can file 10 requests an hour and 30 a day across all forms.
+Cloudflare's published test keys are accepted only when `GATEWEAVE_ENVIRONMENT` is explicitly
+`local` or `staging`. The deploy checks the variables from the selected Wrangler environment before
+building. If you select the `cloud` environment, set `GATEWEAVE_ENVIRONMENT = "cloud"` in its `vars`
+in `wrangler.jsonc`. The Worker also treats a missing or unrecognised mode as production. The
+post-deploy smoke test checks that production serves a real Turnstile site key. Without both keys,
+admins can still turn a form on, but its link says the form is not open. Each client network can
+file 10 requests an hour and 30 a day across all forms.
 
 ### Intake email
 
@@ -543,6 +600,25 @@ Gateweave's own demo (a private sandbox per visitor, deleted after a day) is a s
 deployment, the `demo` environment in `wrangler.jsonc`. You do not need it: it is off unless the
 `TRACK_DEMO` variable is `"1"`, which only that environment sets. See
 [the architecture notes](/track/architecture/#the-public-demo).
+
+## Leaving Cloudflare
+
+Cloudflare is the supported platform. Track's core production bundle has run on the open-source
+`workerd` runtime in a local rehearsal: the login page rendered, email sign-up created a session,
+workspace creation, realtime sync, experimental R2 attachment writes and reads, and persistence
+across a process restart worked after the database schema was applied by hand. A separate sign-in
+was not measured.
+That is not a deployment you can use. It has no migration runner, scheduler, email replacement,
+supported object store, packaging, upgrade path or operations guide, and email sending and intake
+are Cloudflare services.
+
+What you can take away today is a workspace export from **Settings → Export**. JSON carries the
+workspace's teams, statuses, members, labels, projects, cycles, live issues, comments, history,
+relations and portable source rows; archived issues are included when the browser can reach the
+server. CSV carries one row per issue. It is not a whole-installation migration: attachment bytes,
+webhooks, credentials and agent keys, operational settings, intake settings, saved views,
+templates, automation rules and their logs, subscriptions, proposals and linked pull requests do
+not travel. Source keys are deliberately stripped, and protected respondent feedback is omitted.
 
 ## Updating
 

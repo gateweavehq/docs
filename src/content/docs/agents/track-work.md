@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/track-work.md"
 source:
   product: "Gateweave Agents"
   title: "Working on Gateweave Track issues"
-  version: "v0.37.0"
+  version: "v0.38.0"
   updatedAt: "2026-11-28T02:57:04Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.37.0/docs/track-work.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.38.0/docs/track-work.md"
   markdownUrl: "/markdown/agents/track-work.md"
 ---
 An agent run by Gateweave can take the issues you assign to it in a
@@ -216,7 +216,7 @@ comments continue the work, open the agent's page, edit its trigger under **Trig
 `comment.created` to **Events**, tick **One conversation per issue**, and make the prompt fit any
 event, such as `Track sent {{type}} for the issue {{data.issue.key}}. It is assigned to you: work
 on it as your instructions say.` Then add **Comment added** to the webhook's events in Track, and
-bring the `Track issue work` instructions up to date from [the current ones](https://github.com/gateweavehq/agents/blob/v0.37.0/apps/web/src/server/track-work.md).
+bring the `Track issue work` instructions up to date from [the current ones](https://github.com/gateweavehq/agents/blob/v0.38.0/apps/web/src/server/track-work.md).
 
 ## When it does not work
 

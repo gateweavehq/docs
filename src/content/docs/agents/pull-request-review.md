@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/pull-request-revi
 source:
   product: "Gateweave Agents"
   title: "Pull request review"
-  version: "v0.37.0"
+  version: "v0.38.0"
   updatedAt: "2026-11-29T00:16:49Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.37.0/docs/pull-request-review.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.38.0/docs/pull-request-review.md"
   markdownUrl: "/markdown/agents/pull-request-review.md"
 ---
 Gateweave can review pull requests that your workspace's agents open. The reviewer is **a second

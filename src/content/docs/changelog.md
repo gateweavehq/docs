@@ -8,6 +8,49 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Track
 
+- 2026-12-09 · [v0.53.0](https://github.com/gateweavehq/track/releases/tag/v0.53.0)
+
+  - **The protocol goes from 33 to 38.** Open tabs ask to be reloaded, then sync again. The local
+    copy of each workspace is discarded and fetched fresh. Unsent changes are sent after the reload,
+    unless they have waited on the device past the resend window of about four weeks; those are
+    refused as expired.
+  - **One D1 migration.** `pnpm run deploy` applies it before the new code goes live:
+    - `0021_agent-key-expiry`: an `expires_at` column on agent keys.
+  - **Five workspace migrations** run on their own when each workspace wakes:
+    - `0047_watery_sentinel`: a `reply_key_hash` column and index on requesters.
+    - `0048_dark_makkari`: `intake_form_key_hash` and `intake_email_key_hash` columns and unique
+      indexes on teams.
+    - `0049_great_unicorn`: the `outbound_excluded_issues` table.
+    - `0050_feedback_receipts`: the `feedback_grants` and `feedback_receipts` tables.
+    - `0051_flows_timeline`: the `flows_release_links` and `flows_transitions` tables.
+  - **`SECRETS_KEY` is still optional, but set it before you upgrade if you want the new secrets
+    sealed.** Without it, GitHub connection secrets, reply keys and intake keys stay in plaintext as
+    before, and nothing else changes. With it (32 random bytes as base64, `openssl rand -base64 32`,
+    set as a secret), each workspace seals those rows, with the webhook secrets, the next time it
+    wakes. The reply and intake keys are sealed in batches, so a workspace with many rows finishes
+    over a few alarms. Existing links keep working: the form link, the intake address and the reply
+    addresses are the same, and a GitHub connection keeps the secret it already shares with GitHub.
+    See "Sealing stored secrets" in `docs/self-hosting.md` for making, setting and rotating
+    the key.
+  - **Keep the key.** If it is lost, sealed secrets cannot be opened: replies to an address whose key
+    nothing opens are refused, and GitHub deliveries are refused until an admin rotates the
+    connection's secret. Request forms and intake addresses keep taking requests, but an admin can
+    no longer read their link or address; turning each off and on again makes new ones.
+  - **Rolling back after sealing is not supported.** Once a workspace has sealed these secrets, an
+    earlier version cannot open them. Under an earlier version, request form links and intake
+    addresses stop filing requests, replies are refused and GitHub deliveries fail. Roll forward
+    instead.
+  - **Staging only: the Flows review and its timeline.** On two configured staging issues, Track
+    shows Growth's current Flows approval and keeps the reported delivery states in the issue's own
+    workspace. It is off unless the staging settings below are set, and Gateweave Cloud's production
+    Worker does not use it.
+    ([#499](https://github.com/gateweavehq/track/pull/499),
+    [#502](https://github.com/gateweavehq/track/pull/502))
+  - **No new variable, secret or binding for your own deployment.** The new settings
+    `TRACK_FLOWS_PILOT`, `TRACK_FLOWS_TIMELINE_SOURCES` and `TRACK_FLOWS_GROWTH_CLIENT_ID`, and the
+    `GROWTH_FLOWS_REVIEW` service binding in the `staging` environment, are for Gateweave's staging
+    only. Leave them unset.
+
 - 2026-12-02 · [v0.52.1](https://github.com/gateweavehq/track/releases/tag/v0.52.1)
 
   - **The protocol stays at 33**, and there is no workspace or D1 migration.
@@ -75,18 +118,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   - **Rolling back to 0.50.0** works, since it ignores the new columns and tables. The three panel
     tools and `attach_file` go away, and an open panel is not revealed until you update again.
 
-- 2026-11-25 · [v0.50.0](https://github.com/gateweavehq/track/releases/tag/v0.50.0)
-
-  - **The protocol goes from 30 to 31.** Open tabs reload and sync again.
-  - **Two workspace migrations** (`0039` and `0040`) run on their own when each workspace wakes.
-    They add the repository to signals and fill it in for attempts claimed before.
-  - **Rolling back to 0.49.0** works, since it ignores the new column. Attempts claimed meanwhile
-    have no repository after you update again, so the filter leaves them out.
-
 [Full Gateweave Track changelog](/track/changelog/)
 
 ## Gateweave Agents
 
+- 2026-12-10 · [v0.38.0](https://github.com/gateweavehq/agents/releases/tag/v0.38.0)
 - 2026-12-05 · [v0.37.0](https://github.com/gateweavehq/agents/releases/tag/v0.37.0)
 - 2026-11-27 · [v0.36.0](https://github.com/gateweavehq/agents/releases/tag/v0.36.0)
 
@@ -121,14 +157,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     0 and up to 300. Set `15` to keep the old behaviour.
   - **Track run reporting** needs a Track that takes run reports, 0.47.0 or later. A report links
     to the run's page only when `BETTER_AUTH_URL` is set.
-
-- 2026-11-20 · [v0.34.0](https://github.com/gateweavehq/agents/releases/tag/v0.34.0)
-
-  - **Update.** The migration is in each workspace's registry and runs by itself when the
-    workspace is next used; there is no step for you.
-  - **`TARGET_RULE`** decides what happens to a flagged call: `log`, the default in this release,
-    records it, and `enforce` refuses it. To refuse now, set `enforce`; see "Tool destinations" in
-    `docs/self-hosting.md`.
 
 [Full Gateweave Agents changelog](/agents/changelog/)
 
