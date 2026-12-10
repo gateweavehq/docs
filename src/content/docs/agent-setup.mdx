@@ -58,8 +58,7 @@ describe. Browse the files at
 ## Run the CLI as an agent (NO_DNA)
 
 The `gateweave` CLI follows [NO_DNA](https://no-dna.org), the convention for programs that are
-called by agents. In the CLI release that includes
-[gateweavehq/cli#33](https://github.com/gateweavehq/cli/pull/33), set `NO_DNA=1` and:
+called by agents. From CLI 0.3.0, set `NO_DNA=1` and:
 
 - JSON is the default output, on stdout, errors included; `--no-json` brings the text back.
 - It never prompts. A step that needs a yes stops with exit code 7 and the code
