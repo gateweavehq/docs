@@ -120,6 +120,23 @@ function checkHomeMarkdown(file: string) {
 	}
 }
 
+function checkAgentSetupMarkdown(file: string) {
+	const markdown = readFileSync(file, "utf8");
+	if (markdown.includes("Copy prompt for an AI agent")) {
+		problems.push("/agent-setup.md: leaked Copy prompt for an AI agent control");
+	}
+	for (const content of [
+		"# Agent setup",
+		"## Read the right context",
+		"## Choose the product or command",
+		"| Create a Track deployment",
+		"`gateweave deploy track`",
+		"NO_DNA=1 npx --yes gateweave@",
+	]) {
+		if (!markdown.includes(content)) problems.push(`/agent-setup.md: missing content ${content}`);
+	}
+}
+
 for (const copy of markdownCopies()) {
 	const twin = canonicalTwin(copy);
 	const copyPath = join(dist, copy);
@@ -151,6 +168,8 @@ for (const page of htmlPages()) {
 		problems.push(`${page ? `/${page}/` : "/"}: Markdown twin is missing or empty: ${markdown}`);
 	} else if (page === "") {
 		checkHomeMarkdown(file);
+	} else if (page === "agent-setup") {
+		checkAgentSetupMarkdown(file);
 	}
 	const copyButtons = elements(page, "button").filter(
 		(button) => button["data-doc-markdown"] === markdown,
@@ -167,6 +186,19 @@ if (elements("", "a").filter((link) => link.href === "/index.md").length !== 1) 
 }
 if (elements("", "button").filter((button) => button["data-agent-prompt"]).length !== 1) {
 	problems.push("/: expected exactly one Copy prompt for an AI agent control");
+}
+
+const agentSetupPrompts = elements("agent-setup", "button").filter(
+	(button) => button["data-agent-prompt"],
+);
+if (agentSetupPrompts.length !== 1) {
+	problems.push("/agent-setup/: expected exactly one Copy prompt for an AI agent control");
+} else if (
+	!agentSetupPrompts[0]?.["data-agent-prompt"]?.startsWith(
+		"Use Gateweave's official documentation at https://docs.gateweave.com/llms.txt.",
+	)
+) {
+	problems.push("/agent-setup/: Copy prompt for an AI agent control lost its documentation prompt");
 }
 
 const describedBy = headLinks("").filter((link) => link.rel === "describedby");
