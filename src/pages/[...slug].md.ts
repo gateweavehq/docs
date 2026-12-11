@@ -9,6 +9,7 @@ import rehypeRemark from "rehype-remark";
 import remarkGfm from "remark-gfm";
 import remarkStringify from "remark-stringify";
 import { unified } from "unified";
+import { SKIP, visit } from "unist-util-visit";
 import { markdownSlug } from "../markdown-page.ts";
 
 type DocsEntry = CollectionEntry<"docs">;
@@ -35,10 +36,17 @@ async function siteMarkdown(doc: DocsEntry, request: Request): Promise<string> {
 		partial: true,
 		request,
 	});
-	const file = await htmlToMarkdown.process(html);
+	const tree = htmlToMarkdown.parse(html);
+	visit(tree, "element", (node, index, parent) => {
+		if (!("dataMarkdownExclude" in node.properties) || index === undefined || !parent) return;
+		parent.children.splice(index, 1);
+		// The next sibling shifted into the removed element's index.
+		return [SKIP, index];
+	});
+	const markdown = htmlToMarkdown.stringify(await htmlToMarkdown.run(tree));
 	const segments = [`# ${doc.data.title}`];
 	if (doc.data.description) segments.push(`> ${doc.data.description}`);
-	segments.push(String(file).trim());
+	segments.push(markdown.trim());
 	return segments.join("\n\n");
 }
 

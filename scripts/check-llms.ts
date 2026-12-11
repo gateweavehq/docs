@@ -1,8 +1,12 @@
 /** Fails a built site when its LLM index or Markdown discovery links are wrong. */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
+import { fromMarkdown } from "mdast-util-from-markdown";
+import { toString as textOf } from "mdast-util-to-string";
 import { parse } from "parse5";
+import { visit } from "unist-util-visit";
 import { checkLlms } from "./llms.ts";
+import { products } from "./products.ts";
 
 interface Node {
 	nodeName: string;
@@ -77,6 +81,45 @@ function canonicalTwin(copy: string): string {
 	return page.endsWith("/index") ? `${page.slice(0, -"/index".length)}.md` : `${page}.md`;
 }
 
+function checkHomeMarkdown(file: string) {
+	const markdown = readFileSync(file, "utf8");
+	const links = new Set<string>();
+	visit(fromMarkdown(markdown), (node, _index, parent) => {
+		if (node.type === "link") {
+			links.add(node.url);
+			if (node.url === "/index.md" && textOf(node) === "View as Markdown") {
+				problems.push("/index.md: leaked View as Markdown control");
+			}
+		}
+		if (node.type === "text" && parent?.type !== "strong") {
+			for (const label of ["Copy as Markdown", "Copy prompt for an AI agent"]) {
+				if (node.value.includes(label)) problems.push(`/index.md: leaked ${label} control`);
+			}
+		}
+	});
+	for (const link of [
+		...products.map(({ key }) => `/${key}/`),
+		"https://github.com/gateweavehq",
+		"/agent-setup/",
+		"/llms.txt",
+		"/llms-full.txt",
+		"/llms-small.txt",
+	]) {
+		if (!links.has(link)) problems.push(`/index.md: missing content link to ${link}`);
+	}
+	for (const content of [
+		"## Products",
+		"## How the products fit together",
+		"## Where these pages come from",
+		"## For AI agents",
+		"**View as Markdown** and **Copy as Markdown**",
+		"page-specific **Copy prompt** action.",
+		"Track, Mail and Guard have MCP servers",
+	]) {
+		if (!markdown.includes(content)) problems.push(`/index.md: missing content ${content}`);
+	}
+}
+
 for (const copy of markdownCopies()) {
 	const twin = canonicalTwin(copy);
 	const copyPath = join(dist, copy);
@@ -106,6 +149,8 @@ for (const page of htmlPages()) {
 	const file = join(dist, markdown.slice(1));
 	if (!existsSync(file) || !statSync(file).isFile() || statSync(file).size === 0) {
 		problems.push(`${page ? `/${page}/` : "/"}: Markdown twin is missing or empty: ${markdown}`);
+	} else if (page === "") {
+		checkHomeMarkdown(file);
 	}
 	const copyButtons = elements(page, "button").filter(
 		(button) => button["data-doc-markdown"] === markdown,
@@ -115,6 +160,13 @@ for (const page of htmlPages()) {
 			`${page ? `/${page}/` : "/"}: expected exactly one Copy as Markdown control for ${markdown}`,
 		);
 	}
+}
+
+if (elements("", "a").filter((link) => link.href === "/index.md").length !== 1) {
+	problems.push("/: expected exactly one View as Markdown link to /index.md");
+}
+if (elements("", "button").filter((button) => button["data-agent-prompt"]).length !== 1) {
+	problems.push("/: expected exactly one Copy prompt for an AI agent control");
 }
 
 const describedBy = headLinks("").filter((link) => link.rel === "describedby");
