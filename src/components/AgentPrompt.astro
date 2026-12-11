@@ -1,8 +1,18 @@
 ---
+interface Props {
+	excludeFromMarkdown?: boolean;
+}
+
+const { excludeFromMarkdown } = Astro.props;
 const prompt = `Use Gateweave's official documentation at https://docs.gateweave.com/llms.txt. First find the relevant product and page, then read its Markdown version before answering or changing code. Check the page's source version and the product repository's AGENTS.md. For implementation work, follow that repository's instructions, verify the result, and link the documentation and pull request in your summary. Do not put secrets in prompts or source files.`;
 ---
 
-<button type="button" class="agent-prompt" data-agent-prompt={prompt}>Copy prompt for an AI agent</button>
+<button
+	type="button"
+	class="agent-prompt"
+	data-agent-prompt={prompt}
+	data-markdown-exclude={excludeFromMarkdown ? "" : undefined}>Copy prompt for an AI agent</button
+>
 
 <script>
 	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-agent-prompt]")) {
