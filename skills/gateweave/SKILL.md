@@ -32,9 +32,9 @@ quickstart, MCP page and key pages.
 ## Read the docs the cheap way
 
 1. Fetch https://docs.gateweave.com/llms.txt. It is the index and lists recommended entry points.
-2. Open only the Markdown pages the task needs, as absolute URLs of the form
-   `https://docs.gateweave.com/markdown/<product>/<page>.md`. For example
-   https://docs.gateweave.com/markdown/track/quickstart.md.
+2. Open only the Markdown pages the task needs. Each page's Markdown twin is its page path with
+   `.md` appended and any trailing slash removed, for example
+   https://docs.gateweave.com/track/quickstart.md and https://docs.gateweave.com/track.md.
 3. Use `https://docs.gateweave.com/llms-small.txt` for a compact tour, and
    `https://docs.gateweave.com/llms-full.txt` only when the answer needs changelogs or
    architecture notes.
