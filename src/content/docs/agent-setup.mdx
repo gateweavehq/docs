@@ -18,6 +18,36 @@ describes and links to its source repository.
 2. Open the **View as Markdown** link on a page, or use **Copy as Markdown** to put that page in an agent's context. [`llms-small.txt`](/llms-small.txt) is a compact tour; [`llms-full.txt`](/llms-full.txt) includes changelogs and architecture notes.
 3. Before changing a product, read its repository's `AGENTS.md` and check that the documentation version matches the code you are editing. Source repositories: [Track](https://github.com/gateweavehq/track), [Agents](https://github.com/gateweavehq/agents), [ID](https://github.com/gateweavehq/id), [Mail](https://github.com/gateweavehq/mail), and [Guard](https://github.com/gateweavehq/guard).
 
+## Choose the product or command
+
+Use the narrowest tool for the task:
+
+| Task                                                        | Use             | Start with                                             |
+| ----------------------------------------------------------- | --------------- | ------------------------------------------------------ |
+| Plan issues and projects, or let an agent update work items | [Track](/track/) | [Track quickstart](/track/quickstart/)                |
+| Run coding agents against repositories or query a repo wiki | [Agents](/agents/) | [First pull request](/agents/first-pull-request/)   |
+| Add OpenID Connect sign-in to an app                        | [ID](/id/)       | [Connect an app](/id/connect-an-app/)                 |
+| Read or send mail under workspace permissions               | [Mail](/mail/)   | [Mail overview](/mail/)                               |
+| Review Cloudflare and repository security findings          | [Guard](/guard/) | [Guard overview](/guard/)                             |
+| Back up Cloudflare data and test restores                   | [Backup](/backup/) | [Backup overview](/backup/)                         |
+| Deploy, update or check Track or ID infrastructure          | `gateweave` CLI  | the command table below                               |
+
+CLI 0.3.0's commands are per product; there is no product-agnostic `deploy`, `doctor` or `update`:
+
+| Needed change                              | Command                       | What it does                                                                 |
+| ------------------------------------------ | ----------------------------- | ---------------------------------------------------------------------------- |
+| Create a Track deployment                  | `gateweave deploy track`      | Creates Track's Cloudflare resources, deploys it and checks it from outside. |
+| Create an ID deployment                    | `gateweave deploy id`         | Creates ID's Cloudflare resources, deploys it and checks it from outside.    |
+| Diagnose a Track deployment                | `gateweave doctor track`      | Reports findings and fixes without changing the Cloudflare deployment.       |
+| Diagnose an ID deployment                  | `gateweave doctor id`         | Reports findings and fixes without changing the Cloudflare deployment.       |
+| Upgrade a Track deployment                 | `gateweave update track`      | Moves it to a newer release while keeping its resource names.                |
+| Upgrade an ID deployment                   | `gateweave update id`         | Moves it to a newer release while keeping its resource names.                |
+| Make Track sign people in through ID       | `gateweave connect id track`  | Configures the ID provider, registers Track and configures Track's sign-in.  |
+
+The generated [command reference](https://github.com/gateweavehq/cli/blob/main/docs/reference.md) has
+every flag, default, environment variable and exit code. Commands that change Cloudflare first show
+the account and plan; `NO_DNA` is never approval for `--yes`.
+
 ## Connect tools when the task needs them
 
 Product MCP servers let an agent work with real data under the signed-in person's permissions. Use
@@ -68,8 +98,8 @@ called by agents. From CLI 0.3.0, set `NO_DNA=1` and:
 - `gateweave help --json` prints the command catalogue: commands, options and exit codes.
 
 ```sh
-NO_DNA=1 npx --yes gateweave doctor track
-NO_DNA=1 npx --yes gateweave help --json
+NO_DNA=1 npx --yes gateweave@0.3.0 doctor track
+NO_DNA=1 npx --yes gateweave@0.3.0 help --json
 ```
 
 With an earlier CLI release, pass `--json` yourself and add `--yes` only after the person has
