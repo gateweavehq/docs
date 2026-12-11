@@ -31,6 +31,13 @@ describe("agent skill", () => {
 		expect(files.get("references/backup.md")).toContain("`main` branch");
 	});
 
+	it("names the CLI's actual confirmation failure code", () => {
+		for (const file of ["SKILL.md", "references/cli.md"]) {
+			expect(files.get(file)).toContain("`not-confirmed`");
+			expect(files.get(file)).not.toContain("needs-confirmation");
+		}
+	});
+
 	it("packs deterministically and round-trips through the CLI's reading rules", () => {
 		const a = pack(files);
 		expect(pack(files).equals(a)).toBe(true);

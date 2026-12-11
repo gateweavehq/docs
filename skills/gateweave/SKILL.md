@@ -48,7 +48,7 @@ Always set `NO_DNA=1` ([no-dna.org](https://no-dna.org)) on the command, for exa
 
 - Expect JSON on stdout and read it instead of scraping text. Errors are JSON too, with a `code`.
 - The CLI never prompts you. A step that needs a yes stops with exit code 7 and code
-  `needs-confirmation`, and carries the plan.
+  `not-confirmed`, and carries the plan.
 - Never pass `--yes` until you have shown the plan (account, release, what will be created) to the
   human and they approved it. `NO_DNA` is never a yes.
 - `NO_DNA=1 npx --yes gateweave help --json` prints the command catalogue: commands, options,
