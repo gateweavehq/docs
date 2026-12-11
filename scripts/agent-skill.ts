@@ -13,6 +13,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
+import { markdownPath } from "../src/markdown-page.ts";
 import { products } from "./products.ts";
 
 export const SITE = "https://docs.gateweave.com";
@@ -41,7 +42,7 @@ function titleOf(root: string, path: string): string {
 	return heading?.[1]?.trim() ?? path;
 }
 
-const url = (path: string) => `${SITE}/markdown/${path}`;
+const url = (path: string) => `${SITE}${markdownPath(path.slice(0, -".md".length))}`;
 
 /** Page paths under `public/markdown/<key>/` in the order a reader wants them. */
 function pagesOf(root: string, key: string): string[] {
@@ -324,10 +325,12 @@ export function checkAgentSkill(dist: string): string[] {
 				/\]\(([^)\s]+)\)|(?<![(\w])(https:\/\/docs\.gateweave\.com\/[^\s)`<>,;]+)/g,
 			)) {
 				const link = (target[1] ?? target[2] ?? "").replace(/[.:]+$/, "");
-				if (link.startsWith(`${SITE}/markdown/`) && link.endsWith(".md")) {
+				if (link.startsWith(`${SITE}/markdown/`)) {
+					problems.push(`${path}: linked Markdown copy is not the canonical twin: ${link}`);
+				} else if (link.startsWith(`${SITE}/`) && link.endsWith(".md")) {
 					const file = join(dist, new URL(link).pathname);
 					if (!existsSync(file) || statSync(file).size === 0) {
-						problems.push(`${path}: linked Markdown copy does not exist: ${link}`);
+						problems.push(`${path}: linked Markdown twin does not exist: ${link}`);
 					}
 				} else if (!/^[a-z]+:/i.test(link) && !link.startsWith("#")) {
 					if (!files.has(link))

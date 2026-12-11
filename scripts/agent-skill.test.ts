@@ -1,12 +1,14 @@
-import { cpSync, mkdtempSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { markdownPath } from "../src/markdown-page.ts";
 import {
 	buildIndex,
 	CLI_VERSION,
 	checkAgentSkill,
 	pack,
+	SITE,
 	skillFiles,
 	untar,
 	WELL_KNOWN,
@@ -15,6 +17,20 @@ import {
 import { llmsNotes, products } from "./products.ts";
 
 const root = join(import.meta.dirname, "..");
+
+function writeCanonicalTwins(source: string, dist: string, prefix = ""): void {
+	for (const entry of readdirSync(source, { withFileTypes: true })) {
+		const path = prefix ? `${prefix}/${entry.name}` : entry.name;
+		const full = join(source, entry.name);
+		if (entry.isDirectory()) {
+			writeCanonicalTwins(full, dist, path);
+		} else if (entry.name.endsWith(".md")) {
+			const target = join(dist, markdownPath(path.slice(0, -".md".length)).slice(1));
+			mkdirSync(dirname(target), { recursive: true });
+			writeFileSync(target, readFileSync(full));
+		}
+	}
+}
 
 describe("agent skill", () => {
 	const files = skillFiles(root);
@@ -56,6 +72,19 @@ describe("agent skill", () => {
 		}
 	});
 
+	it("links canonical Markdown twins rather than legacy copies", () => {
+		for (const [path, text] of files) {
+			expect(text, path).not.toContain(`${SITE}/markdown/`);
+		}
+		expect(files.get("SKILL.md")).toContain(`${SITE}/track/quickstart.md`);
+		expect(files.get("SKILL.md")).toContain(`${SITE}/track.md`);
+		expect(files.get("SKILL.md")).toContain("the home page's twin is `/index.md`");
+		expect(files.get("references/track.md")).toContain(`](${SITE}/track/quickstart.md)`);
+		expect(files.get("references/track.md")).toContain(`](${SITE}/track.md)`);
+		expect(files.get("references/cli.md")).toContain(`${SITE}/track/quickstart.md`);
+		expect(files.get("references/cli.md")).toContain(`${SITE}/id/quickstart.md`);
+	});
+
 	it("packs deterministically and round-trips through the CLI's reading rules", () => {
 		const a = pack(files);
 		expect(pack(files).equals(a)).toBe(true);
@@ -78,7 +107,7 @@ describe("agent skill", () => {
 
 	it("passes the check when written, and fails on a bad digest or a missing file", () => {
 		const dist = mkdtempSync(join(tmpdir(), "skill-"));
-		cpSync(join(root, "public/markdown"), join(dist, "markdown"), { recursive: true });
+		writeCanonicalTwins(join(root, "public/markdown"), dist);
 		writeAgentSkill(root, dist);
 		expect(checkAgentSkill(dist)).toEqual([]);
 		const index = join(dist, WELL_KNOWN, "index.json");
