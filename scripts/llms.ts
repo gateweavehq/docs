@@ -48,7 +48,7 @@ export function checkLlms(dist: string): string[] {
 			problems.push(`llms.txt: malformed link target "${target}"`);
 			continue;
 		}
-		if (!url.pathname.startsWith("/markdown/") || !url.pathname.endsWith(".md")) continue;
+		if (!url.pathname.endsWith(".md")) continue;
 		let relative: string;
 		try {
 			relative = decodeURIComponent(url.pathname).slice(1);
@@ -67,7 +67,7 @@ export function checkLlms(dist: string): string[] {
 		}
 	}
 	for (const { key } of products) {
-		const quickstart = `/markdown/${key}/quickstart.md`;
+		const quickstart = `/${key}/quickstart.md`;
 		if (existsSync(join(dist, quickstart.slice(1))) && !links.includes(`${SITE}${quickstart}`)) {
 			problems.push(`llms.txt: missing Quickstart entry point: ${quickstart}`);
 		}

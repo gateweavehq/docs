@@ -4,11 +4,12 @@
  * to the file it was copied from.
  */
 import Default from "@astrojs/starlight/components/PageTitle.astro";
+import { markdownPath } from "../markdown-page.ts";
 
 const { source } = Astro.locals.starlightRoute.entry.data;
-const markdownUrl = source?.markdownUrl;
+const markdownUrl = markdownPath(Astro.locals.starlightRoute.id);
 const prompt = source
-	? `Read the current ${source.product} documentation page at https://docs.gateweave.com${source.markdownUrl} before making changes. The page describes ${source.version}. Follow the source repository's AGENTS.md, verify current behavior, and run its checks before proposing a change.`
+	? `Read the current ${source.product} documentation page at https://docs.gateweave.com${markdownUrl} before making changes. The page describes ${source.version}. Follow the source repository's AGENTS.md, verify current behavior, and run its checks before proposing a change.`
 	: undefined;
 const assistantPrompt = `Read https://docs.gateweave.com${markdownUrl} and answer questions about it.`;
 const chatgptUrl = `https://chatgpt.com/?q=${encodeURIComponent(assistantPrompt)}`;

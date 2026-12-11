@@ -132,48 +132,58 @@ export const products: Product[] = [
 
 export interface EntryPoint {
 	path: string;
+	/** The synced plain-Markdown copy the canonical page-twin route serves. */
+	copyPath: string;
 	title: string;
 	use: string;
 }
 
 export const entryPoints: EntryPoint[] = [
 	{
-		path: "/markdown/track/index.md",
+		path: "/track.md",
+		copyPath: "/markdown/track/index.md",
 		title: "Gateweave Track overview",
 		use: "what Track is and what it does, before you touch it",
 	},
 	{
-		path: "/markdown/track/quickstart.md",
+		path: "/track/quickstart.md",
+		copyPath: "/markdown/track/quickstart.md",
 		title: "Quickstart: Track on your own Cloudflare account",
 		use: "deploy Track to your own Cloudflare account from a fresh clone, with no custom domain",
 	},
 	{
-		path: "/markdown/agents/quickstart.md",
+		path: "/agents/quickstart.md",
+		copyPath: "/markdown/agents/quickstart.md",
 		title: "Quickstart: Agents on your own Cloudflare account",
 		use: "run Agents on your own Cloudflare account and get your first answer through Workers AI",
 	},
 	{
-		path: "/markdown/agents/first-pull-request.md",
+		path: "/agents/first-pull-request.md",
+		copyPath: "/markdown/agents/first-pull-request.md",
 		title: "From zero to a first pull request (Agents)",
 		use: "the route from an empty Cloudflare account to an agent that opens a pull request",
 	},
 	{
-		path: "/markdown/id/quickstart.md",
+		path: "/id/quickstart.md",
+		copyPath: "/markdown/id/quickstart.md",
 		title: "Quickstart: ID on your own Cloudflare account",
 		use: "deploy ID, claim the first owner account, and register an OpenID Connect app",
 	},
 	{
-		path: "/markdown/backup/restore.md",
+		path: "/backup/restore.md",
+		copyPath: "/markdown/backup/restore.md",
 		title: "Restoring a backup",
 		use: "restore Cloudflare data from an encrypted backup",
 	},
 	{
-		path: "/markdown/guard/quickstart.md",
+		path: "/guard/quickstart.md",
+		copyPath: "/markdown/guard/quickstart.md",
 		title: "Quickstart: Guard on your own Cloudflare account",
 		use: "deploy Guard, sign in, and prepare to connect a Cloudflare account",
 	},
 	{
-		path: "/markdown/mail/quickstart.md",
+		path: "/mail/quickstart.md",
+		copyPath: "/markdown/mail/quickstart.md",
 		title: "Quickstart: Mail on your own Cloudflare account",
 		use: "set up Mail on your own Cloudflare account with an address on a domain verified by a TXT record",
 	},
@@ -194,6 +204,6 @@ export const llmsNotes: string = [
 	"- `/llms-small.txt` is a compact tour of the products' usage pages without changelogs or architecture notes, for small context windows.",
 	"- `/llms-full.txt` has every page, including changelogs and architecture notes. Use it when the answer needs them.",
 	"- The sets listed below include one per product plus Community rules. Each product set contains only that product's pages. Use it for tasks about a single product.",
-	"- Every product page also has a Markdown copy at `/markdown/<product>/<page>.md`.",
+	"- Every page also has a Markdown twin at its page path with `.md` appended (`/track/quickstart.md`; the home page is `/index.md`).",
 	"- An installable agent skill that routes to these pages: `npx skills add docs.gateweave.com` (index at `/.well-known/agent-skills/index.json`).",
 ].join("\n");
