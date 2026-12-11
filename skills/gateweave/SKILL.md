@@ -44,17 +44,18 @@ quickstart, MCP page and key pages.
 ## Running the `gateweave` CLI as an agent
 
 Always set `NO_DNA=1` ([no-dna.org](https://no-dna.org)) on the command, for example
-`NO_DNA=1 npx --yes gateweave doctor track`.
+`NO_DNA=1 npx --yes gateweave@0.3.0 doctor track`.
 
 - Expect JSON on stdout and read it instead of scraping text. Errors are JSON too, with a `code`.
 - The CLI never prompts you. A step that needs a yes stops with exit code 7 and code
   `needs-confirmation`, and carries the plan.
 - Never pass `--yes` until you have shown the plan (account, release, what will be created) to the
   human and they approved it. `NO_DNA` is never a yes.
-- `NO_DNA=1 npx --yes gateweave help --json` prints the command catalogue: commands, options,
+- `NO_DNA=1 npx --yes gateweave@0.3.0 help --json` prints the command catalogue: commands, options,
   exit codes. Prefer it to guessing flags.
-- NO_DNA support needs CLI 0.3.0 or newer (`npx --yes gateweave --version`). With an older
-  release, use `--json` on every command and pass `--yes` only after the human approved the plan.
+- NO_DNA support needs CLI 0.3.0 or newer. These examples pin exactly 0.3.0; if you deliberately
+  run another version, check its contract first. With an older release, use `--json` on every
+  command and pass `--yes` only after the human approved the plan.
 
 ## Safety
 
