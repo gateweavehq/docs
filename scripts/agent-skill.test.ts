@@ -78,6 +78,7 @@ describe("agent skill", () => {
 		}
 		expect(files.get("SKILL.md")).toContain(`${SITE}/track/quickstart.md`);
 		expect(files.get("SKILL.md")).toContain(`${SITE}/track.md`);
+		expect(files.get("SKILL.md")).toContain("the home page's twin is `/index.md`");
 		expect(files.get("references/track.md")).toContain(`](${SITE}/track/quickstart.md)`);
 		expect(files.get("references/track.md")).toContain(`](${SITE}/track.md)`);
 		expect(files.get("references/cli.md")).toContain(`${SITE}/track/quickstart.md`);

@@ -33,7 +33,7 @@ quickstart, MCP page and key pages.
 
 1. Fetch https://docs.gateweave.com/llms.txt. It is the index and lists recommended entry points.
 2. Open only the Markdown pages the task needs. Each page's Markdown twin is its page path with
-   `.md` appended and any trailing slash removed, for example
+   `.md` appended and any trailing slash removed; the home page's twin is `/index.md`. For example
    https://docs.gateweave.com/track/quickstart.md and https://docs.gateweave.com/track.md.
 3. Use `https://docs.gateweave.com/llms-small.txt` for a compact tour, and
    `https://docs.gateweave.com/llms-full.txt` only when the answer needs changelogs or
