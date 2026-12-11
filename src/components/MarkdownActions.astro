@@ -3,9 +3,10 @@ interface Props {
 	markdownUrl: string;
 	prompt?: string;
 	assistantPrompt?: string;
+	excludeFromMarkdown?: boolean;
 }
 
-const { markdownUrl, prompt, assistantPrompt } = Astro.props;
+const { markdownUrl, prompt, assistantPrompt, excludeFromMarkdown } = Astro.props;
 const chatgptUrl = assistantPrompt
 	? `https://chatgpt.com/?q=${encodeURIComponent(assistantPrompt)}`
 	: undefined;
@@ -14,7 +15,11 @@ const claudeUrl = assistantPrompt
 	: undefined;
 ---
 
-<div class="doc-actions" aria-label="Documentation actions">
+<div
+	class="doc-actions"
+	aria-label="Documentation actions"
+	data-markdown-exclude={excludeFromMarkdown ? "" : undefined}
+>
 	<a href={markdownUrl}>View as Markdown</a>
 	<button type="button" data-doc-markdown={markdownUrl}>Copy as Markdown</button>
 	{prompt && <button type="button" data-doc-prompt={prompt}>Copy prompt</button>}
