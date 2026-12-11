@@ -78,10 +78,23 @@ describe("llms.txt entry points", () => {
 		expect(new Set(paths).size).toBe(paths.length);
 	});
 
-	it.each(entryPoints)("links to an existing Markdown copy at $path", ({ path }) => {
-		expect(path).toMatch(/^\/markdown\/.*\.md$/);
-		expect(existsSync(new URL(`../public${path}`, import.meta.url))).toBe(true);
+	it.each(entryPoints)("links to a canonical Markdown twin at $path", ({ path }) => {
+		expect(path).toMatch(/^\/[a-z0-9/.-]+\.md$/);
+		expect(path).not.toMatch(/^\/markdown\//);
 	});
+
+	it.each(entryPoints)(
+		"serves an existing synced Markdown copy at $copyPath",
+		({ path, copyPath }) => {
+			expect(copyPath).toMatch(/^\/markdown\/.*\.md$/);
+			expect(existsSync(new URL(`../public${copyPath}`, import.meta.url))).toBe(true);
+			const page = copyPath.slice("/markdown/".length, -".md".length);
+			const canonical = page.endsWith("/index")
+				? `/${page.slice(0, -"/index".length)}.md`
+				: `/${page}.md`;
+			expect(path).toBe(canonical);
+		},
+	);
 
 	it("renders the heading and a line with an absolute link and use for each entry", () => {
 		const origin = "https://x.test";
