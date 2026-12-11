@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import {
 	buildIndex,
+	CLI_VERSION,
 	checkAgentSkill,
 	pack,
 	skillFiles,
@@ -29,6 +30,30 @@ describe("agent skill", () => {
 			/Written against (release v\d|the `main` branch)/,
 		);
 		expect(files.get("references/backup.md")).toContain("`main` branch");
+	});
+
+	it("pins every agent-facing CLI invocation to the documented release", () => {
+		const pinned = `gateweave@${CLI_VERSION}`;
+		const examples = [
+			[
+				"SKILL.md",
+				[`NO_DNA=1 npx --yes ${pinned} doctor track`, `NO_DNA=1 npx --yes ${pinned} help --json`],
+			],
+			[
+				"references/cli.md",
+				[`Run it with \`npx --yes ${pinned}\``, `NO_DNA=1 npx --yes ${pinned} help --json`],
+			],
+		] as const;
+		for (const [file, required] of examples) {
+			const text = files.get(file);
+			if (text === undefined) throw new Error(`${file} is missing`);
+			for (const example of required) expect(text).toContain(example);
+			const specs = [...text.matchAll(/npx (?:--yes )?(gateweave(?:@[0-9A-Za-z.-]+)?)/g)].map(
+				(match) => match[1],
+			);
+			expect(specs.length).toBeGreaterThan(0);
+			expect(specs).toEqual(Array(specs.length).fill(pinned));
+		}
 	});
 
 	it("packs deterministically and round-trips through the CLI's reading rules", () => {

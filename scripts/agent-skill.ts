@@ -21,8 +21,9 @@ export const SKILL_NAME = "gateweave";
 export const WELL_KNOWN = ".well-known/agent-skills";
 export const ARCHIVE = `${SKILL_NAME}.tar.gz`;
 
-/** The CLI release the CLI reference was written against (gateweavehq/cli). */
-export const CLI_VERSION = "v0.3.0";
+/** The CLI release the CLI reference was written against (gateweavehq/cli), as an npm version. */
+export const CLI_VERSION = "0.3.0";
+const CLI_PACKAGE = `gateweave@${CLI_VERSION}`;
 
 export type SkillFiles = Map<string, string>;
 
@@ -119,14 +120,14 @@ function cliReference(): string {
 	return [
 		"# Gateweave CLI",
 		"",
-		`Written against gateweavehq/cli release ${CLI_VERSION}. The CLI is not part of the synced product docs; its README is the reference.`,
+		`Written against gateweavehq/cli release v${CLI_VERSION}. The CLI is not part of the synced product docs; its README is the reference.`,
 		"",
-		"One command line for Gateweave: deploy a product into your own Cloudflare account, update it, connect products and check a deployment. Run it with `npx --yes gateweave` (Node 22 or newer; Wrangler signed in or `CLOUDFLARE_API_TOKEN` set).",
+		`One command line for Gateweave: deploy a product into your own Cloudflare account, update it, connect products and check a deployment. Run it with \`npx --yes ${CLI_PACKAGE}\` (Node 22 or newer; Wrangler signed in or \`CLOUDFLARE_API_TOKEN\` set).`,
 		"",
 		"- README and command reference: https://github.com/gateweavehq/cli#readme",
 		"- Commands: `deploy track|id`, `doctor track|id`, `update track|id`, `connect id track`.",
-		'- Run it as an agent: prefix `NO_DNA=1`, read the JSON, and never pass `--yes` before the human has seen the plan. A missing yes stops with exit 7 and `needs-confirmation`. See https://no-dna.org and the CLI\'s "For AI agents (NO_DNA)" section. NO_DNA support needs CLI 0.3.0 or newer; with an older release, use `--json` and an explicit `--yes` after approval.',
-		"- Command catalogue: `NO_DNA=1 npx --yes gateweave help --json` (same release).",
+		`- Run it as an agent: prefix \`NO_DNA=1\`, read the JSON, and never pass \`--yes\` before the human has seen the plan. A missing yes stops with exit 7 and \`needs-confirmation\`. See https://no-dna.org and the CLI's "For AI agents (NO_DNA)" section. NO_DNA support needs CLI ${CLI_VERSION} or newer. These examples pin exactly ${CLI_VERSION}; if you deliberately run another version, check its contract first. With an older release, use \`--json\` and an explicit \`--yes\` after approval.`,
+		`- Command catalogue: \`NO_DNA=1 npx --yes ${CLI_PACKAGE} help --json\` (same release).`,
 		"- Recorded deployments live in the CLI's config folder (`deployments.json`); it holds no secrets.",
 		`- Product quickstarts for the same deployments: ${products
 			.filter((p) => ["track", "id"].includes(p.key))
