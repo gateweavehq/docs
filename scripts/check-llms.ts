@@ -28,18 +28,37 @@ function htmlPages(directory = dist, prefix = ""): string[] {
 	return pages;
 }
 
-function headLinks(page: string): Record<string, string>[] {
+function parsePage(page: string): Node | undefined {
 	const file = join(dist, page, "index.html");
 	if (!existsSync(file)) {
 		problems.push(`/${page}: built page is missing`);
-		return [];
+		return undefined;
 	}
-	const document = parse(readFileSync(file, "utf8")) as unknown as Node;
-	const root = document.childNodes?.find((node) => node.nodeName === "html");
+	return parse(readFileSync(file, "utf8")) as unknown as Node;
+}
+
+function attrs(node: Node): Record<string, string> {
+	return Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value]));
+}
+
+function headLinks(page: string): Record<string, string>[] {
+	const document = parsePage(page);
+	const root = document?.childNodes?.find((node) => node.nodeName === "html");
 	const head = root?.childNodes?.find((node) => node.nodeName === "head");
 	return (head?.childNodes ?? [])
 		.filter((node) => node.nodeName === "link")
-		.map((node) => Object.fromEntries((node.attrs ?? []).map(({ name, value }) => [name, value])));
+		.map((node) => attrs(node));
+}
+
+function elements(page: string, nodeName: string): Record<string, string>[] {
+	const found: Record<string, string>[] = [];
+	const walk = (node: Node) => {
+		if (node.nodeName === nodeName) found.push(attrs(node));
+		for (const child of node.childNodes ?? []) walk(child);
+	};
+	const document = parsePage(page);
+	if (document) walk(document);
+	return found;
 }
 
 function markdownCopies(directory = join(dist, "markdown"), prefix = "markdown"): string[] {
@@ -88,6 +107,14 @@ for (const page of htmlPages()) {
 	if (!existsSync(file) || !statSync(file).isFile() || statSync(file).size === 0) {
 		problems.push(`${page ? `/${page}/` : "/"}: Markdown twin is missing or empty: ${markdown}`);
 	}
+	const copyButtons = elements(page, "button").filter(
+		(button) => button["data-doc-markdown"] === markdown,
+	);
+	if (copyButtons.length !== 1) {
+		problems.push(
+			`${page ? `/${page}/` : "/"}: expected exactly one Copy as Markdown control for ${markdown}`,
+		);
+	}
 }
 
 const describedBy = headLinks("").filter((link) => link.rel === "describedby");
@@ -101,4 +128,4 @@ if (problems.length > 0) {
 	);
 	process.exit(1);
 }
-console.log("llms.txt: headings, Markdown twins, and head discovery links are valid.");
+console.log("llms.txt: headings, Markdown twins, discovery links, and copy controls are valid.");

@@ -18,6 +18,7 @@ hero:
 
 import { Card, CardGrid } from "@astrojs/starlight/components";
 import AgentPrompt from "../../components/AgentPrompt.astro";
+import MarkdownActions from "../../components/MarkdownActions.astro";
 import products from "../../generated/sources.json";
 
 export function product(key) {
@@ -168,10 +169,11 @@ the file it came from, so a fix goes to the product's repository as a pull reque
 ## For AI agents
 
 <AgentPrompt />
+<MarkdownActions markdownUrl="/index.md" />
 
 See [Agent setup](/agent-setup/) for a short workflow to choose the right docs and connect product
-tools. Every product page has **View as Markdown**, **Copy as Markdown** and a page-specific
-**Copy prompt** action.
+tools. Every page has **View as Markdown** and **Copy as Markdown**; product pages also have a
+page-specific **Copy prompt** action.
 
 The same pages as plain text, for a model's context:
 
