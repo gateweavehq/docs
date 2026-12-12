@@ -226,6 +226,12 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Guard
 
+- 2026-12-12 · [v0.8.1](https://github.com/gateweavehq/guard/releases/tag/v0.8.1)
+
+  - No migration, variable or secret. Deploy as usual, with `pnpm install` first so the new
+    dependency versions are installed.
+  - Nothing in the diff adds or renames a binding, a variable or a secret.
+
 - 2026-12-09 · [v0.8.0](https://github.com/gateweavehq/guard/releases/tag/v0.8.0)
 
   - **Three migrations apply automatically at deploy.** `0014` adds three tables for the credential
@@ -265,14 +271,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
   No migration, variable or secret. Deploy as usual. The hourly run logs `reports:` with how many
   connections it reported for and how many events it sent.
-
-- 2026-11-20 · [v0.6.0](https://github.com/gateweavehq/guard/releases/tag/v0.6.0)
-
-  - `pnpm run deploy` applies the D1 migration (`0011_track_connect`).
-  - **Connect Track needs Track 0.45.0 or later,** and Guard served over HTTPS. Against an older
-    Track, keep pasting source keys.
-  - **If you are rotating `SECRETS_KEY`,** wait for a `settled=true` line from this version before
-    removing the previous key: a line from an older version does not count.
 
 [Full Gateweave Guard changelog](/guard/changelog/)
 

@@ -42,7 +42,7 @@ your own Cloudflare account instead, see [docs/self-hosting.md](/guard/self-host
 | `pnpm build`     | Production build                                         |
 | `pnpm verify`    | Everything CI runs: check, typecheck, test and build     |
 
-To contribute, see [CONTRIBUTING.md](https://github.com/gateweavehq/guard/blob/v0.8.0/CONTRIBUTING.md). Report security problems privately, as
-[SECURITY.md](https://github.com/gateweavehq/guard/blob/v0.8.0/SECURITY.md) describes.
+To contribute, see [CONTRIBUTING.md](https://github.com/gateweavehq/guard/blob/v0.8.1/CONTRIBUTING.md). Report security problems privately, as
+[SECURITY.md](https://github.com/gateweavehq/guard/blob/v0.8.1/SECURITY.md) describes.
 
 Licensed under the GNU Affero General Public License v3.0 only.
