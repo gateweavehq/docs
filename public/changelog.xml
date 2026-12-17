@@ -2,10 +2,16 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<id>https://docs.gateweave.com/changelog.xml</id>
 	<title>Gateweave: what's new</title>
-	<updated>2026-12-12T00:00:00Z</updated>
+	<updated>2026-12-17T00:00:00Z</updated>
 	<author><name>Gateweave</name></author>
 	<link rel="self" type="application/atom+xml" href="https://docs.gateweave.com/changelog.xml"/>
 	<link rel="alternate" type="text/html" href="https://docs.gateweave.com/changelog/"/>
+	<entry>
+		<id>https://github.com/gateweavehq/track/releases/tag/v0.54.0</id>
+		<title>Gateweave Track 0.54.0</title>
+		<updated>2026-12-17T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.54.0"/>
+	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/guard/releases/tag/v0.8.1</id>
 		<title>Gateweave Guard 0.8.1</title>
@@ -113,13 +119,6 @@
 		<updated>2026-11-27T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.6.2"/>
 		<summary type="text">No migration, variable or secret. Deploy as usual, with pnpm install first so the new dependency versions are installed. The dependency updates in #45 change no setting you made. Nothing in the diff adds or renames a binding, a variable or a secret. #49 makes Gateweave's own CI read the Cloudflare account id from a secret instead of a variable. It changes only that workflow, so a self-hosted copy needs nothing for it.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/track/releases/tag/v0.51.0</id>
-		<title>Gateweave Track 0.51.0</title>
-		<updated>2026-11-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.51.0"/>
-		<summary type="text">The protocol stays at 31. Open tabs keep their copy. Two workspace migrations (0041 and 0042) run on their own when each workspace wakes. They add the reopen count to signals and the tables that keep panels. There is no D1 migration. Nothing to set. Upload addresses are signed with your existing BETTER_AUTH_SECRET and the files go to the existing FILES bucket. Without a FILES bucket, attach_file answers that this Track keeps no files. Rolling back to 0.50.0 works, since it ignores the new columns and tables. The three panel tools and attach_file go away, and an open panel is not revealed until you update again.</summary>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.35.1</id>

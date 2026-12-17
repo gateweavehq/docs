@@ -174,6 +174,7 @@ updating. A site key missing there means the request forms were not open.
 | `CONNECT_ORIGINS`              | Origins shown as known when an agent or source is connected. See below.             |
 | `DURABLE_OBJECT_JURISDICTION`  | Keeps workspaces in a jurisdiction, such as `eu`. See above.                        |
 | `EXTERNAL_MCP`                 | `1` serves the read-only external MCP façade. Staging only; see below.              |
+| `TRACK_APPROVAL_RECEIPT_KEYS`  | Optional JSON specifying the HTTPS issuer and public approval receipt keys.         |
 | `TRACK_FLOWS_PILOT`            | Staging-only JSON array of exact workspace, issue and release mappings.             |
 | `TRACK_FLOWS_TIMELINE_SOURCES` | Optional staging-only JSON array of Agents and Growth source bindings per release.  |
 | `TRACK_FLOWS_GROWTH_CLIENT_ID` | Public Growth OAuth client ID for the staged Flows pilot.                           |
@@ -342,6 +343,16 @@ under Settings, Agents, "Machine readers". Its client-credentials token must nam
 address as its audience and carry `track:read`; it sees only read tools, a write is refused with
 `403`, and removing the id ends access at once, even while a token is still valid. Without
 `ID_ISSUER`, machine tokens are off.
+
+### Approval receipt verification keys
+
+`TRACK_APPROVAL_RECEIPT_KEYS` is optional JSON with an exact HTTPS `issuer`
+origin and a `keys` array of public JWKs. Use `kty: "OKP"`,
+`crv: "Ed25519"`, `alg: "Ed25519"`, a unique `kid` and the public `x` value.
+Track serves that key set at `/api/approval-receipts/jwks` on the configured
+origin. Set the origin without a trailing slash. Keep each private signing
+key in its own secret, outside this JSON. This key set is for approval
+receipts and is configured independently of OAuth.
 
 ### Webhooks
 

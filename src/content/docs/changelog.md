@@ -8,6 +8,7 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Track
 
+- 2026-12-17 · [v0.54.0](https://github.com/gateweavehq/track/releases/tag/v0.54.0)
 - 2026-12-09 · [v0.53.0](https://github.com/gateweavehq/track/releases/tag/v0.53.0)
 
   - **The protocol goes from 33 to 38.** Open tabs ask to be reloaded, then sync again. The local
@@ -106,17 +107,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 - 2026-11-27 · [v0.51.1](https://github.com/gateweavehq/track/releases/tag/v0.51.1)
 
   No migration, variable or secret. Deploy as usual.
-
-- 2026-11-26 · [v0.51.0](https://github.com/gateweavehq/track/releases/tag/v0.51.0)
-
-  - **The protocol stays at 31.** Open tabs keep their copy.
-  - **Two workspace migrations** (`0041` and `0042`) run on their own when each workspace wakes.
-    They add the reopen count to signals and the tables that keep panels. There is no D1 migration.
-  - **Nothing to set.** Upload addresses are signed with your existing `BETTER_AUTH_SECRET` and the
-    files go to the existing `FILES` bucket. Without a `FILES` bucket, `attach_file` answers that
-    this Track keeps no files.
-  - **Rolling back to 0.50.0** works, since it ignores the new columns and tables. The three panel
-    tools and `attach_file` go away, and an open panel is not revealed until you update again.
 
 [Full Gateweave Track changelog](/track/changelog/)
 

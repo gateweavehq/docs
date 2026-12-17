@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/agent-workflows.md
 source:
   product: "Gateweave Track"
   title: "Track agent reference"
-  version: "v0.53.0"
-  updatedAt: "2026-12-04T04:56:12Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.53.0/docs/agent-workflows.md"
+  version: "v0.54.0"
+  updatedAt: "2026-12-12T20:37:02Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.54.0/docs/agent-workflows.md"
   markdownUrl: "/markdown/track/agent-workflows.md"
 ---
 ## Repository map
@@ -64,6 +64,9 @@ source:
    an owner or admin's session from Track's own origin, checked against D1 membership, and the
    object checks the member's current role again before reading a team's keys. The answer is
    `no-store`, and the keys stay out of every log and audit record.
+   The approval receipt JWKS gateway (`GET /api/approval-receipts/jwks`) publishes
+   configured public keys only on the exact HTTPS issuer origin. It reads no
+   cookies, database or workspace state.
    The work-run gateway (`apps/web/src/server/work-runs.ts`, `POST /api/work-runs/…`) admits an
    owner or admin's session from Track's own origin to register, read or reconcile an
    assignment's work, and a current agent member's key to find, claim and report it. A claim
