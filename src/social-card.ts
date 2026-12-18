@@ -23,6 +23,18 @@ export function cardTitle(title: string, product?: string): string {
 }
 
 /**
+ * The page's `<title>`, named the way its card is. Starlight writes "<title> | <site title>", so
+ * without this every product's quickstart shares one browser and search title. `headTitle` is
+ * Starlight's; it is returned unchanged when the card keeps the page's own title.
+ */
+export function documentTitle(headTitle: string, title: string, product?: string): string {
+	const named = cardTitle(title, product);
+	return named !== title && headTitle.startsWith(title)
+		? named + headTitle.slice(title.length)
+		: headTitle;
+}
+
+/**
  * The one-line description a product's quickstart card falls back to when the page has none of
  * its own. Undefined for anything else, so the site-wide default still applies there.
  */

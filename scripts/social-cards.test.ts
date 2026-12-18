@@ -8,6 +8,7 @@ import {
 	cardDescription,
 	cardPath,
 	cardTitle,
+	documentTitle,
 	quickstartCardDescription,
 } from "../src/social-card.ts";
 import { checkSocialCards, metaTags, pngSize } from "./social-cards.ts";
@@ -285,6 +286,18 @@ describe("helpers", () => {
 	it("names the card by page id, with the home page as index", async () => {
 		expect(cardPath("track/self-hosting")).toBe("/og/track/self-hosting.png");
 		expect(cardPath("")).toBe("/og/index.png");
+	});
+
+	it("gives each product's quickstart its own document title, and leaves other titles alone", () => {
+		const suffix = " | Gateweave Docs";
+		const id = documentTitle(`Quickstart${suffix}`, "Quickstart", "Gateweave ID");
+		const track = documentTitle(`Quickstart${suffix}`, "Quickstart", "Gateweave Track");
+		expect(id).toBe(`Gateweave ID quickstart${suffix}`);
+		expect(track).toBe(`Gateweave Track quickstart${suffix}`);
+		expect(documentTitle(`Quickstart${suffix}`, "Quickstart")).toBe(`Quickstart${suffix}`);
+		expect(documentTitle(`Self-hosting${suffix}`, "Self-hosting", "Gateweave ID")).toBe(
+			`Self-hosting${suffix}`,
+		);
 	});
 
 	it("names a product's quickstart card distinctly, and leaves other titles alone", async () => {
