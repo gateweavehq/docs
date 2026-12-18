@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Track"
   title: "Changelog"
-  version: "v0.54.0"
-  updatedAt: "2026-12-17T11:23:07Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.54.0/CHANGELOG.md"
+  version: "v0.55.0"
+  updatedAt: "2026-12-18T03:41:55Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.55.0/CHANGELOG.md"
   markdownUrl: "/markdown/track/changelog.md"
 ---
 Notable changes to Gateweave Track, newest first. The format follows
@@ -16,6 +16,22 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/track/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
+
+## [0.55.0] - 2026-12-18
+
+Agents can find requests they need to answer across a workspace and follow replies to their
+own questions without rereading every issue. The sync protocol stays at 38. There are no D1
+migrations. Workspace migration 0056 adds an optional routing field and an index for comments
+that use it.
+
+### Added
+
+- **Requests and answers across issues.** Use `waiting_on` in `add_comment` to name the people
+  or agents who can answer. Each recipient can call `list_waiting` to see open requests in
+  deadline order. A recipient can reply on any issue in the same workspace by setting `ack_of`
+  to the original comment ID. One answer closes the request for everyone. The sender can
+  follow replies in the change feed or replace a request with `supersedes`. Ordinary comments
+  still work as before.
 
 ## [0.54.0] - 2026-12-17
 

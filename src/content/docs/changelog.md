@@ -8,6 +8,7 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Track
 
+- 2026-12-18 · [v0.55.0](https://github.com/gateweavehq/track/releases/tag/v0.55.0)
 - 2026-12-17 · [v0.54.0](https://github.com/gateweavehq/track/releases/tag/v0.54.0)
 - 2026-12-09 · [v0.53.0](https://github.com/gateweavehq/track/releases/tag/v0.53.0)
 
@@ -103,10 +104,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     but rules stop firing and the undo goes away. Once `SECRETS_KEY` has sealed a workspace's
     webhook secrets, 0.51.1 signs deliveries with the sealed text and receivers refuse them; roll
     forward instead, or give each webhook a new secret after rolling back.
-
-- 2026-11-27 · [v0.51.1](https://github.com/gateweavehq/track/releases/tag/v0.51.1)
-
-  No migration, variable or secret. Deploy as usual.
 
 [Full Gateweave Track changelog](/track/changelog/)
 
