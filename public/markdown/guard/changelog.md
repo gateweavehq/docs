@@ -8,6 +8,68 @@ read its entry before updating a self-hosted copy.
 Each version's [GitHub release](https://github.com/gateweavehq/guard/releases) carries the same
 notes. Publishing a release deploys it.
 
+## [Unreleased]
+
+## [0.10.0] - 2026-12-19
+
+Guard now runs two checks of its own next to Cloudflare's Security Insights: account API tokens that
+never expire or are no longer used, and zones whose DNSSEC is off, stuck pending or in error. Both
+need an optional read permission and stay silent without it. There is one additive migration, which
+a deploy applies.
+
+### Added
+
+- **Account API tokens.** Each scan of a Cloudflare connection lists the account's API tokens and
+  raises `api_token_no_expiry` (moderate) for an active token with no expiry, and `api_token_unused`
+  (low) for one last used more than 90 days ago, or never used and made more than 30 days ago. Only a
+  token's id, status and dates are kept: never its name, policies, IP conditions, creator or any part
+  of its value. It needs Account > Account API Tokens > Read, which is optional; without it, or when
+  any page of the list fails, the token findings are held, neither raised nor closed.
+  ([#105](https://github.com/gateweavehq/guard/pull/105))
+- **DNSSEC of the account's zones.** For each zone, Guard reads the DNSSEC state and raises
+  `dnssec_off` (low), `dnssec_pending` (low, after 7 days pending), `dnssec_ds_left` (moderate,
+  DNSSEC off but the DS record still at the registrar for more than 7 days) or `dnssec_error`
+  (moderate). Only the state and its date are kept. It needs Zone > DNS > Read on all zones, which is
+  optional; the connections page says when it is missing. A zone that cannot be read, an incomplete
+  or contradictory zone list, or a pending state with no date keeps the existing findings as they are. Requests run
+  with bounded concurrency inside a time budget, so a slow account cannot hold up the scan.
+  ([#106](https://github.com/gateweavehq/guard/pull/106))
+
+### Fixed
+
+- **Dates in the page's language.** Relative times and dates follow the UI language instead of the
+  browser's, so an English page no longer shows German dates, and the server and browser render in
+  the same language. ([#103](https://github.com/gateweavehq/guard/pull/103))
+- **The permission "Scan now" names.** When Cloudflare refuses the account-level scan, Guard now
+  names Account > Security Center Insights > Edit, as Cloudflare documents, instead of Zone Settings
+  Write. ([#103](https://github.com/gateweavehq/guard/pull/103))
+
+### If you run your own
+
+- **One migration applies at deploy.** `0018` adds a nullable `connection.dnssec_outcome` column.
+  It is additive and needs no backfill.
+- To turn on the new checks for a self-hosted copy, add the two optional read permissions to the
+  Cloudflare token; `docs/self-hosting.md` lists them.
+
+## [0.9.0] - 2026-12-18
+
+"Scan now" asks Cloudflare to run its own scan first, so a fix can show up within minutes instead of
+at Cloudflare's next scheduled refresh, and Guard raises a finding when a zone's visitors meet
+server errors. There is no migration in this release.
+
+### Added
+
+- **"Scan now" starts Cloudflare's own scan.** For a Cloudflare account, "Scan now" on the page and
+  the MCP `start_scan` tool start one on-demand Security Center scan, wait up to a minute for it,
+  then read the insights as before. A scan already running is waited on instead of starting
+  another (one started less than 30 minutes ago; an older one counts as stuck), and nothing starts once the account's 5 scans a day are used. When Cloudflare refuses
+  for lack of permission, Guard says so and links to how to allow it; it never asks for or widens a
+  permission by itself. A refused or rate-limited start is never retried. Daily scans and the scan
+  after connecting still start nothing. ([#98](https://github.com/gateweavehq/guard/pull/98))
+- **Server errors raise a finding.** Guard raises a finding when at least 100 visitor requests to a
+  zone, and at least 1% of the previous day's total, ended in a server error.
+  ([#95](https://github.com/gateweavehq/guard/pull/95))
+
 ## [0.8.1] - 2026-12-12
 
 Guard's runtime dependencies moved to newer patch and minor versions, with the Better Auth packages

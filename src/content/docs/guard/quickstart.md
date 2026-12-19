@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Guard"
   title: "Quickstart"
-  version: "v0.8.1"
-  updatedAt: "2026-11-28T02:01:57Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.8.1/docs/quickstart.md"
+  version: "v0.10.0"
+  updatedAt: "2026-12-19T00:52:17Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.10.0/docs/quickstart.md"
   markdownUrl: "/markdown/guard/quickstart.md"
 ---
 Following this page on 26 November 2026 took about 3 minutes, from a fresh clone to a signed-in
@@ -353,7 +353,10 @@ This is the shortest path: no custom domain, no sign-in provider and no email. T
     and without the third Guard cannot count what the WAF and bots did to each zone (the Traffic
     page). Guard only reads. Three more read permissions are optional, all on all zones, for the
     Protection page: Zone › WAF › Read, Zone › Bot Management › Read and Zone › Zone Settings ›
-    Read. Without one, Protection says which is missing and the rest works.
+    Read. Without one, Protection says which is missing and the rest works. One more is optional
+    for the account, Account › Account API Tokens › Read, for findings about its API tokens that
+    never expire or are no longer used, and one on all zones, Zone › DNS › Read, for zones whose
+    DNSSEC is off or half set up.
 
     <details>
     <summary>Expected output</summary>

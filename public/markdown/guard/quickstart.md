@@ -344,7 +344,10 @@ This is the shortest path: no custom domain, no sign-in provider and no email. T
     and without the third Guard cannot count what the WAF and bots did to each zone (the Traffic
     page). Guard only reads. Three more read permissions are optional, all on all zones, for the
     Protection page: Zone › WAF › Read, Zone › Bot Management › Read and Zone › Zone Settings ›
-    Read. Without one, Protection says which is missing and the rest works.
+    Read. Without one, Protection says which is missing and the rest works. One more is optional
+    for the account, Account › Account API Tokens › Read, for findings about its API tokens that
+    never expire or are no longer used, and one on all zones, Zone › DNS › Read, for zones whose
+    DNSSEC is off or half set up.
 
     <details>
     <summary>Expected output</summary>

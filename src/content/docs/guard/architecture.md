@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Guard"
   title: "Architecture"
-  version: "v0.8.1"
-  updatedAt: "2026-12-09T10:54:54Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.8.1/docs/architecture.md"
+  version: "v0.10.0"
+  updatedAt: "2026-12-19T00:52:17Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.10.0/docs/architecture.md"
   markdownUrl: "/markdown/guard/architecture.md"
 ---
 How Gateweave Guard is built today, and the shape it is planned to take. This file changes with
@@ -130,7 +130,8 @@ Findings screens, and the schemas both agree on are in `apps/web/src/lib/connect
   `next_scan_at` has passed, oldest first, at most 10 a run, one after another, and then sets
   the next scan a day ahead (an hour ahead after a failure that passes with time). "Scan now" runs
   the scan inside the request, for admins, at most once in five minutes per connection (the
-  `RateLimiter`). A connection is never scanned twice at once: a conditional `UPDATE` sets
+  `RateLimiter`), and for a Cloudflare account waits up to a minute for Cloudflare's own scan first
+  (see "Scan now and Cloudflare's own scan"). A connection is never scanned twice at once: a conditional `UPDATE` sets
   `scan_started_at` before the token is read, and only the scan that set it goes on; a scan that
   dies lets go by itself after ten minutes. There is no Queue because a self-hoster then gets no
   extra resource to create and pay for, and a scan is a few seconds and a handful of subrequests
@@ -144,6 +145,56 @@ Findings screens, and the schemas both agree on are in `apps/web/src/lib/connect
 - **An admin can replace a token** (`replace-token`): the new one is checked the same way, for the
   same repository, then sealed and scanned. It is how a connection that needs attention is mended
   without losing what has been dismissed.
+
+### Scan now and Cloudflare's own scan
+
+Cloudflare refreshes an account's Security Insights on its own schedule (every 7 days on Free), so
+reading them right after a fix would still show the problem. For a Cloudflare account, "Scan now"
+(the page's button and the MCP tool `start_scan`) therefore asks Cloudflare to scan first, waits for
+it, and only then reads (`cloudflareScanFirst` in `server/connections/cloudflare-scan.ts`, on
+`packages/scan/src/insight-scans.ts`). The daily scans and the scan after connecting never do:
+they read the insights as Cloudflare last left them, and spend nothing.
+
+- **The account-level scan, every issue type:** `POST /accounts/{id}/security-center/insights/scans`
+  with `{}`. It changes no setting, rule or record; it uses one of the account's **5 on-demand
+  scans in a rolling 24 hours**, which Cloudflare counts for account and zone scans together and
+  enforces itself.
+- **First it lists the account's scans** (`GET` on the same path, which also gives the quota). A
+  scan still running, one Guard started a few minutes ago or one started in the dashboard, is waited
+  on instead of starting another. When the list says none are left, or the list itself is rate
+  limited, nothing is started.
+- **It has one minute, all of it**: the list, the start and the wait, each response's body
+  included, end together under one deadline (an abort signal), so a request that stalls cannot hold
+  the connection's claim. It looks every 5 seconds with the same `GET`. A scan that has not finished
+  by then is said to be running: the page asks to press "Scan now" again in a few minutes, which
+  waits on that scan rather than starting another. A failed look ends the wait. It is `running`
+  only while the last list read shows that very scan in progress. A list that answers without it
+  (Cloudflare's list may lag), a look that failed before one showed it, or a minute that ran out
+  mid-request makes it `unconfirmed`, never `running`, and after a start of Guard's own no count
+  is shown with it.
+- **The quota shown is a fresh one or none.** After a start, or a start that failed, only a list
+  read after it is shown. After a `429`, only a read that agrees none are left. Otherwise the quota
+  is null and the page says nothing of it, rather than a count from before.
+- **Every refusal is an outcome, never a retry.** `403` on the start is `needs_permission`, `429`
+  is `quota_spent` (followed by one `GET` to say when the next may start, never another `POST`),
+  anything else is `failed`. Guard's own read goes on in every case, and the page and `start_scan`
+  say which it was (`cloudflareScan`: `completed`, `running`, `needs_permission`, `quota_spent`,
+  `failed` or `unconfirmed`), with the scans left or the time the next may start when known.
+- **A read token may not start it.** Observed on Gateweave Cloud's production account on
+  2026-12-18: the account-level `POST` with the read-only token Guard asks for was refused with
+  `403`, which the API specification does not document for that path. Cloudflare's documentation
+  ([Roles and permissions](https://developers.cloudflare.com/security/security-insights/roles-and-permissions/))
+  gives the start to **Account › Security Center Insights › Edit** (the zone-level start, `POST
+  /zones/{id}/security-center/insights/scans`, to Zone › Security Center Insights › Edit). Neither
+  was tried: Guard asks for neither and never widens a token by itself. With a read token, "Scan
+  now" says "Scan now unavailable: needs Account › Security Center Insights › Edit", spends nothing
+  and reads the insights as they were.
+- **How to allow it,** for an owner who wants fresh scans: edit the token in Cloudflare's dashboard
+  and change Account › Security Center Insights from Read to Edit, then replace the token here. That
+  permission also lets the token archive findings and turn Cloudflare's automatic scans on or off.
+  Guard does neither: it still only starts scans and reads.
+  Which permission the account-level start takes is to be checked live with a real read-only token
+  and written here.
 
 ### Traffic
 
@@ -162,8 +213,8 @@ Cloudflare), `apps/web/src/server/connections/traffic.ts` (what a scan reads, ju
   the most acted-on requests, it reads the rules that acted, from sampled events
   (`firewallEventsAdaptive`): at most two pages of `min(10000, maxPageSize)`, each event weighted
   by its `sampleInterval`, the top 10 by count, marked `partial` when the cap cut the day short.
-  A zone's `last_day` is the last complete day read, so a scan with nothing new to read asks
-  Cloudflare for no counts.
+  A zone's `last_day` is the last complete day of WAF counts read. A scan skips those counts
+  when it already has them.
 - **What is stored, and what never is.** D1 holds counts and nothing that names a visitor:
   `traffic_count` (connection, zone, UTC day, dimension `action`, `country`, `host` or `rule`, key,
   count, and for a rule its description, source and whether it is partial) and `traffic_zone` (the
@@ -191,7 +242,7 @@ Cloudflare), `apps/web/src/server/connections/traffic.ts` (what a scan reads, ju
   zone (`traffic_zone.last_failure`), and the Connections and Traffic pages say what to fix. The
   traffic is written in a batch of its own before the findings are changed, so a failing write cannot
   keep the insights from being recorded. A failure that passes with time brings the next scan within
-  the hour; the days already read are not read again.
+  the hour.
 - **The spike rule.** `waf_spike`, source `cloudflare`, one finding per zone, severity `low`
   (the WAF is working; it is worth a look, not an alarm). Yesterday's mitigated requests are more
   than 5 times the median of the 7 days before, with at least 3 of those days known and at least
@@ -202,13 +253,86 @@ Cloudflare), `apps/web/src/server/connections/traffic.ts` (what a scan reads, ju
   anything else, such as `log` or `skip`, counts as the request getting through). The fingerprint is
   `traffic:<account>:waf_spike:<zone id>`, so it is one finding while it lasts and resolves on the
   first scan where yesterday is no longer a spike. Like an unreadable lockfile, a zone Guard could not
-  read keeps its finding open, and a connection whose traffic could not be read keeps all of its
-  traffic findings open (`held` in `scan.ts`).
+  read keeps its spike finding open (`held` in `scan.ts`).
+- **Server errors.** Each scan checks yesterday's visitor requests per zone. Guard raises
+  `edge_5xx` when at least 100 requests and at least 1% of the total ended in a 5xx response.
+  Severity is `moderate` below 5% and `high` from 5% up. Both the total and the counts by
+  `edgeResponseStatus` use `requestSource: "eyeball"` because Cloudflare can record Workers Cache
+  API and Early Hints cache misses as 504s that no visitor saw. The counts appear only in the
+  finding title. A failed read holds only the affected zones' server error findings, independently
+  of the WAF read.
 - **The Traffic page** (`/$workspace/traffic`, `GET /api/traffic/<workspace>`) is for any member and
   answers a non-member as a missing workspace. Per zone it draws the stored days as inline SVG bars
   with a text summary beside it, and lists yesterday's top rules (marked "sampled", or "partial"), the
   top countries and hosts of the last seven days, and this week against last week. A zone with nothing
   stored says why: not scanned yet, no permission, or nothing acted on.
+
+### The account's API tokens
+
+Two findings Security Insights does not make (checked against the class list Guard knows,
+`server/connections/titles.ts`; Cloudflare's API specification names no class list), read on every scan
+of a Cloudflare connection with `GET /accounts/{id}/tokens` (`packages/scan/src/account-tokens.ts`,
+`server/connections/account-tokens.ts`):
+
+- **`api_token_no_expiry`** (moderate): an active account token with no `expires_on`.
+- **`api_token_unused`** (low): an active account token last used more than 90 days ago, or never
+  used and made more than 30 days ago, so a new token is not reported on its first day. A token
+  whose creation time Cloudflare does not give is not called unused.
+
+They need **Account › Account API Tokens › Read**, which is optional. Without it, or when the list
+fails or a page of it does, this part of the scan judges nothing: its findings are neither made nor
+closed (held, as Traffic's are), and the rest of the scan goes on. How the last read went is kept in
+`connection.tokens_outcome`, and the connections page says when the permission is missing and the
+check is off. Only account-owned tokens are listed; a user's own tokens need a user token, which
+Guard does not ask for.
+
+The list is read to the end its `result_info.total_count` names, page by page, and a page shorter
+than asked for is not taken for the last one. A list without that count, whose pages do not add up
+to it or whose count changes between pages, a status Guard does not know, or a malformed date fails
+the read, and is held like any other failure: a date read as missing would say a token never
+expires or was never used.
+
+**What is kept of a token is its id, status and dates.** Its name (a person's words, which can say
+what it is for), `policies`, `condition` (IP lists), `creator_email_at_creation` and
+`token_prefix`/`token_suffix` (part of its value) are left out of the schema, so they are stripped
+at the boundary and never reach the Worker; tests fail if one is stored. A finding names the token
+by its id, so neither the page nor an email carries anything a person wrote there.
+
+### DNSSEC of the account's zones
+
+Four findings of Guard's own, read on every scan of a Cloudflare connection with
+`GET /zones/{id}/dnssec` for each zone Traffic listed (`packages/scan/src/dnssec.ts`,
+`server/connections/dnssec.ts`). Security Insights has no class for a zone's DNSSEC state. The
+states are Cloudflare's ([DNSSEC states](https://developers.cloudflare.com/dns/dnssec/dnssec-states/)):
+
+- **`dnssec_off`** (low): `disabled`, with or without a `modified_on`; no date means the zone never
+  had DNSSEC, or had it deleted.
+- **`dnssec_pending`** (low): `pending`, DNSSEC turned on with no DS record at the registrar yet,
+  only once it has stood more than 7 days by a known `modified_on`. A pending zone whose date
+  Cloudflare does not give cannot be aged, so it is held: no finding opens for it, and one already
+  open is not closed. `pending-disabled` without a date is held the same way.
+- **`dnssec_ds_left`** (moderate): `pending-disabled` for more than 7 days, DNSSEC turned off with
+  the DS record still at the registrar, which can make the zone fail to resolve for validating
+  resolvers.
+- **`dnssec_error`** (moderate): `error`, at once.
+
+Each is fingerprinted `dnssec:<account>:<zone id>`, so a zone keeps one finding as its state moves.
+It needs **Zone › DNS › Read** on all zones, which is optional. A zone that cannot be read judges
+nothing: its finding is neither made nor closed, and the others are read. When Traffic cannot list
+the zones, all of them are held. A status Guard does not know, or a malformed date, fails that
+zone's read the same way. Zones are read six at a time, within 20 seconds of a scan
+(`DNSSEC_CONCURRENCY`, `DNSSEC_BUDGET_MS`); at the deadline, requests still running are called off,
+and every zone not read by then is held for the next scan, so a slow Cloudflare never keeps a scan
+past its lease. The zone list itself is read to the end its `result_info.total_count` names, and
+fails, holding everything, when the count is missing, its `total_pages` disagrees with it, a page
+comes up short or past `total_pages` before the count is reached, a page is sent twice or is not
+the one asked for, or a zone's status is not one Cloudflare names (`active `
+with a space included): a zone left out would have its findings closed and its stored traffic
+deleted. How the last read went is kept in `connection.dnssec_outcome`: `ok`,
+`partial` when some zones could be read and others not (a token scoped to some zones), or the failure
+when none could, a refusal shown before a failure that passes with time. The connections page says
+the check is off only in that last case. Only the state and its
+date are kept: the zone's keys and digests are public, but nothing here needs them.
 
 ### Protection
 
@@ -874,10 +998,9 @@ the API and auth, with D1 for accounts and workspaces.
 - **More ways to be told.** Email and the badge are built (see "Notifications"). Slack, webhooks,
   choices per severity or connection, and a push to a phone are not, and neither is an alert the
   moment a "Scan now" finishes: it goes with the next hourly run.
-- **More rules from configuration and traffic.** Only the spike is built
-  (see "Traffic" and "Protection"). A finding for managed rules being off waits for a measurement of
-  which insight class says so; until then the Protection page shows it. Guard does not yet read
-  account-level rulesets, DDoS overrides or Super Bot Fight Mode's settings.
+- **More rules from configuration and traffic.** A finding for managed rules being off waits for a
+  measurement of which insight class says so. Until then the Protection page shows it. Guard does
+  not yet read account-level rulesets, DDoS overrides or Super Bot Fight Mode's settings.
 - **Token links with the permissions ticked** wait for Cloudflare to document the template keys of
   the WAF, Bot Management and Security Center Insights permissions.
 - **More for actions.** "File in Track" and "Ask Agents for a fix" through a Track label are built

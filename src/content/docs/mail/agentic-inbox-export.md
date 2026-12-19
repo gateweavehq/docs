@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/agentic-inbox-expor
 source:
   product: "Gateweave Mail"
   title: "Agentic Inbox source export"
-  version: "v0.5.1"
-  updatedAt: "2026-12-05T00:39:59Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.5.1/docs/agentic-inbox-export.md"
+  version: "v0.6.0"
+  updatedAt: "2026-12-13T07:52:54Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.6.0/docs/agentic-inbox-export.md"
   markdownUrl: "/markdown/mail/agentic-inbox-export.md"
 ---
 Use the standalone Node 24 exporter to make an encrypted source archive from an existing authorized Cloudflare Agentic Inbox session. The source stays live during the export. You can verify the archive offline before preparing the destination and switching mail delivery.
@@ -67,6 +67,22 @@ Archive import fills mailbox history. Team access is managed separately in Mail.
 ## Move live delivery
 
 Work one domain at a time. Keep a copy of the exact current routing rules and their original destinations so you can restore them by rule ID. Keep the legacy inbox available through the rollback window.
+
+For repeatable routing verification, save two private JSON snapshots with `domain`, `zoneId`,
+`readAt` (UTC ISO timestamp), the complete `rules` array, and the separate `catchAll` rule.
+Keep the raw Cloudflare rule objects in those fields, including disabled and unmatched rules.
+The rule list may include the catch-all if its object agrees with the separate read. Before the
+switch, save a reviewed plan with the same `domain` and `zoneId`, the target `worker` name, and
+`ruleIds` containing only the approved exact recipient rules. Keep the plan and the prior
+snapshot outside version control.
+
+```sh
+node scripts/agentic-inbox/cli.mjs verify-routing --before before.json --after after.json --plan cutover-plan.json
+```
+
+The verifier prints counts and fails if anything outside the approved Worker actions changed.
+It reads local files only. Run the separate delivery and legacy reconciliation checks below
+before retiring the old inbox.
 
 1. In Mail, open **Settings**, then **Members**. Check that the intended people are listed in **Members**. A row in **Pending invitations** shows the role the recipient will get after acceptance. Open **Directory** and check access on each assigned mailbox. Ask one team member to sign in and open their mailbox before moving traffic.
 2. Add a separate test address on the proved domain and route it to a test mailbox in Mail. Send one message from an address you control. Verify that it arrives in the right workspace and that any test attachment opens. If the team sends from that domain, verify delivery to an address you control through the normal sending setup.

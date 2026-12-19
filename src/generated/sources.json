@@ -4,7 +4,7 @@
 		"name": "Gateweave Track",
 		"summary": "A realtime issue tracker on one Cloudflare Worker, with a local copy that works offline and AI agents as members.",
 		"repo": "gateweavehq/track",
-		"version": "v0.55.0"
+		"version": "v0.55.4"
 	},
 	{
 		"key": "agents",
@@ -25,14 +25,14 @@
 		"name": "Gateweave Mail",
 		"summary": "Mailboxes for people and AI agents on one Cloudflare Worker. Early: it is not on Gateweave Cloud yet.",
 		"repo": "gateweavehq/mail",
-		"version": "v0.5.1"
+		"version": "v0.6.0"
 	},
 	{
 		"key": "guard",
 		"name": "Gateweave Guard",
 		"summary": "See Cloudflare and repository security findings in one place, then connect them to Track issues and Agents fixes.",
 		"repo": "gateweavehq/guard",
-		"version": "v0.8.1"
+		"version": "v0.10.0"
 	},
 	{
 		"key": "backup",
