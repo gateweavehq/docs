@@ -6,7 +6,7 @@
   <a href="https://gateweave.com/agents"><strong>See what it does</strong></a> ·
   <a href="#self-hosting"><strong>Deploy your own</strong></a> ·
   <a href="/agents/first-pull-request/"><strong>From zero to a first pull request</strong></a> ·
-  <a href="https://github.com/gateweavehq/agents/tree/v0.39.1/setups">Ready-made setups</a>
+  <a href="https://github.com/gateweavehq/agents/tree/v0.40.0/setups">Ready-made setups</a>
 </p>
 
 <p align="center">
@@ -64,8 +64,8 @@ tools that run on Cloudflare, next to [Gateweave Track](https://github.com/gatew
   which repositories carry each one and which are behind.
 - **Apply it.** Setups pin those assets for a set of coding agents, preview the files they write, apply
   them to a repository by pull request and show where a repository has drifted from them since.
-  Ready-made setups, kept as plain folders in [setups/](https://github.com/gateweavehq/agents/tree/v0.39.1/setups), are added to a workspace in one click,
-  and the [CLI](https://github.com/gateweavehq/agents/blob/v0.39.1/packages/cli) applies a setup to a working tree and checks it in CI.
+  Ready-made setups, kept as plain folders in [setups/](https://github.com/gateweavehq/agents/tree/v0.40.0/setups), are added to a workspace in one click,
+  and the [CLI](https://github.com/gateweavehq/agents/blob/v0.40.0/packages/cli) applies a setup to a working tree and checks it in CI.
 - **Read about the code.** A model writes a wiki of each repository, private ones included, with the
   workspace's own key: numbered pages that cite the lines they explain, steered by `.devin/wiki.json`
   as DeepWiki is. AI agents read it and ask it questions over MCP with DeepWiki's tools, signing in with
@@ -102,18 +102,18 @@ Cloudflare Workers, Durable Objects and D1 · TypeScript 7 · Vitest · Biome
 
 ## Getting started
 
-Requirements: Node.js 24 (22+ works) and pnpm 12.
+Requirements: Node.js 24 (22+ works) and Bun 1.5.
 
 ```sh
-pnpm install
-pnpm doctor      # checks your toolchain and setup, and explains how to fix anything missing
-pnpm dev:setup   # creates .dev.vars with a random secret, migrates the local database
-pnpm dev         # http://localhost:4720
+bun install
+bun run doctor      # checks your toolchain and setup, and explains how to fix anything missing
+bun run dev:setup   # creates .dev.vars with a random secret, migrates the local database
+bun run dev         # http://localhost:4720
 ```
 
-With Docker installed, `pnpm dev:sandbox` runs the same app with real local sandboxes for Claude
+With Docker installed, `bun run dev:sandbox` runs the same app with real local sandboxes for Claude
 Code, Codex and OpenCode. Run it in WSL 2 with Docker integration on Windows. Its first start
-builds `sandbox/Dockerfile` on your machine. Plain `pnpm dev` needs no Docker.
+builds `sandbox/Dockerfile` on your machine. Plain `bun run dev` needs no Docker.
 
 Sign up with any email and password, then create a workspace. The first account runs the server,
 and can close sign-up to people it has not let in (account page > This server). To enable "Sign in with GitHub",
@@ -127,9 +127,9 @@ needs no step to try that: without a `SECRETS_KEY` it encrypts under a key made 
 `BETTER_AUTH_SECRET`. Then one secret both signs sessions and opens everything workspaces
 stored, and changing it makes all of that unreadable. For anything beyond a first try, generate a
 `SECRETS_KEY` with `openssl rand -base64 32`, keep a copy and give it to the server with
-`pnpm wrangler secret put SECRETS_KEY`;
+`bun run wrangler secret put SECRETS_KEY`;
 [docs/self-hosting.md](/agents/self-hosting/#the-key-that-encrypts-workspaces-secrets) has the
-rest, and how to keep secret storage off. `pnpm dev:setup` generates one for local development.
+rest, and how to keep secret storage off. `bun run dev:setup` generates one for local development.
 
 Chat sends each agent's requests straight to its model provider. To send them through a
 [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) instead, for its logs,
@@ -141,7 +141,7 @@ To offer [Workers AI](https://developers.cloudflare.com/workers-ai/) models to w
 with no key of their own, set the secret `WORKERS_AI_TOKEN` (a Cloudflare API token with the
 Workers AI permission) and `CLOUDFLARE_ACCOUNT_ID`, or leave the account out and it is taken from
 `AI_GATEWAY_URL`. Your Cloudflare account pays for those runs, so leave both out unless you mean
-that. Set the token with `pnpm wrangler secret put WORKERS_AI_TOKEN`. `WORKERS_AI_WORKSPACES`
+that. Set the token with `bun run wrangler secret put WORKERS_AI_TOKEN`. `WORKERS_AI_WORKSPACES`
 offers it only to the workspaces you list, and `WORKERS_AI_DAILY_DOLLARS` limits what each may
 spend on it in a day; see [docs/self-hosting.md](/agents/self-hosting/).
 
@@ -174,7 +174,7 @@ to their requests on the way out, so the key never enters the sandbox either.
 
 The button copies Agents to your GitHub or GitLab account, creates the database, and deploys it
 to your Cloudflare account; every push to your copy deploys again. From the command line, use
-`pnpm run deploy`; [docs/quickstart.md](/agents/quickstart/) takes you from a fresh clone to an
+`bun run deploy`; [docs/quickstart.md](/agents/quickstart/) takes you from a fresh clone to an
 agent that answers a first message through Workers AI. See
 [docs/self-hosting.md](/agents/self-hosting/) for the first deploy, every
 setting, your own domain, email, sandboxes and their limits, and updating, and
@@ -189,10 +189,10 @@ Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.c
 
 ## Contributing
 
-Read [CONTRIBUTING.md](https://github.com/gateweavehq/agents/blob/v0.39.1/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.39.1/AGENTS.md). Run `pnpm verify` before you
+Read [CONTRIBUTING.md](https://github.com/gateweavehq/agents/blob/v0.40.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.40.0/AGENTS.md). Run `bun run verify` before you
 open a pull request.
 
 ## License
 
-[AGPL-3.0](https://github.com/gateweavehq/agents/blob/v0.39.1/LICENSE). Contributions are made under the [CLA](https://github.com/gateweavehq/agents/blob/v0.39.1/CLA.md), which covers every Gateweave
+[AGPL-3.0](https://github.com/gateweavehq/agents/blob/v0.40.0/LICENSE). Contributions are made under the [CLA](https://github.com/gateweavehq/agents/blob/v0.40.0/CLA.md), which covers every Gateweave
 project.

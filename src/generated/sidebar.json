@@ -175,6 +175,10 @@
 						]
 					},
 					{
+						"label": "Bun",
+						"slug": "agents/bun"
+					},
+					{
 						"label": "Pull request review",
 						"slug": "agents/pull-request-review"
 					}

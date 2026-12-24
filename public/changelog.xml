@@ -37,6 +37,12 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.55.5"/>
 	</entry>
 	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.40.0</id>
+		<title>Gateweave Agents 0.40.0</title>
+		<updated>2026-12-24T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.40.0"/>
+	</entry>
+	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.39.1</id>
 		<title>Gateweave Agents 0.39.1</title>
 		<updated>2026-12-24T00:00:00Z</updated>
@@ -151,13 +157,6 @@
 		<updated>2026-12-04T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.17.0"/>
 		<summary type="text">One migration applies automatically at deploy. It ends outstanding password reset links: links asked for before reset identifiers were hashed cannot be carried over, so anyone in the middle of a reset asks for a fresh link after you update. Nothing else is needed. Machine clients stay off unless you opt in. The upgrade needs no new required setting; to use them, set OIDC_MACHINE_CLIENTS to &quot;1&quot; as a variable. The hosted cloud and staging configurations now supply their environment marker (GATEWEAVE_ENVIRONMENT), which the production Turnstile guard reads; a self-hosted copy needs nothing for it. No secret or binding is new, renamed or required. Deploy as usual, with pnpm install first so the new dependency versions are installed.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.36.0</id>
-		<title>Gateweave Agents 0.36.0</title>
-		<updated>2026-11-27T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.36.0"/>
-		<summary type="text">Update. There is no migration, in D1 or in the workspace registry. The registry records each sandbox-minutes alert it sends in its Durable Object's key-value storage, so that each goes out once a month. SANDBOX_MONTHLY_MINUTES is optional. Unset or empty, a workspace has no monthly cap. A number of zero or more sets the minutes; any other value, such as a negative number or a word, allows none. &quot;Sandboxes&quot; in docs/self-hosting.md describes it, and the Settings table in the same file lists it.</summary>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.16.3</id>

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Agents"
   title: "MCP reference"
-  version: "v0.39.1"
+  version: "v0.40.0"
   updatedAt: "2026-12-24T07:48:50Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.39.1/docs/mcp.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.40.0/docs/mcp.md"
   markdownUrl: "/markdown/agents/mcp.md"
 ---
 `/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI agents can

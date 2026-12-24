@@ -18,19 +18,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Agents
 
+- 2026-12-24 · [v0.40.0](https://github.com/gateweavehq/agents/releases/tag/v0.40.0)
 - 2026-12-24 · [v0.39.1](https://github.com/gateweavehq/agents/releases/tag/v0.39.1)
 - 2026-12-24 · [v0.39.0](https://github.com/gateweavehq/agents/releases/tag/v0.39.0)
 - 2026-12-10 · [v0.38.0](https://github.com/gateweavehq/agents/releases/tag/v0.38.0)
 - 2026-12-05 · [v0.37.0](https://github.com/gateweavehq/agents/releases/tag/v0.37.0)
-- 2026-11-27 · [v0.36.0](https://github.com/gateweavehq/agents/releases/tag/v0.36.0)
-
-  - **Update.** There is no migration, in D1 or in the workspace registry. The registry records
-    each sandbox-minutes alert it sends in its Durable Object's key-value storage, so that each
-    goes out once a month.
-  - **`SANDBOX_MONTHLY_MINUTES`** is optional. Unset or empty, a workspace has no monthly cap. A
-    number of zero or more sets the minutes; any other value, such as a negative number or a word,
-    allows none. "Sandboxes" in `docs/self-hosting.md` describes it, and the Settings table in the
-    same file lists it.
 
 [Full Gateweave Agents changelog](/agents/changelog/)
 

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/github-app.md"
 source:
   product: "Gateweave Agents"
   title: "Connecting GitHub"
-  version: "v0.39.1"
-  updatedAt: "2026-12-04T03:07:38Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.39.1/docs/github-app.md"
+  version: "v0.40.0"
+  updatedAt: "2026-12-24T17:54:45Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.40.0/docs/github-app.md"
   markdownUrl: "/markdown/agents/github-app.md"
 ---
 Gateweave Agents reads the agent configuration in each repository, and applies setups by pull
@@ -122,8 +122,8 @@ environment) as needed. Wrangler reads the value from standard input, so the key
 your shell history:
 
 ```sh
-pnpm wrangler secret put GITHUB_APP_PRIVATE_KEY < gateweave-agents.private-key.pem
-pnpm wrangler secret put GITHUB_APP_WEBHOOK_SECRET
+bun run wrangler secret put GITHUB_APP_PRIVATE_KEY < gateweave-agents.private-key.pem
+bun run wrangler secret put GITHUB_APP_WEBHOOK_SECRET
 ```
 
 Then delete the downloaded `.pem`. You can generate a new key on GitHub at any time and revoke
