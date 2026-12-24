@@ -3,7 +3,7 @@
  * `docs/`, at the product's latest release, or `main` while it has none. Pages go to
  * `src/content/docs/<product>/`, other files under `docs/` to `public/<product>/`, and what was
  * read, with the sidebar, to `src/generated/`. It also writes the "What's new" page and its Atom
- * feed from the changelogs (`scripts/whats-new.ts`). Run it with `pnpm sync`; set `GITHUB_TOKEN` to
+ * feed from the changelogs (`scripts/whats-new.ts`). Run it with `bun run sync`; set `GITHUB_TOKEN` to
  * raise GitHub's limit on unauthenticated requests.
  */
 import { mkdir, rm, writeFile } from "node:fs/promises";

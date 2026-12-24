@@ -7,7 +7,7 @@ working setup. Everyone taking part is expected to follow our
 ## Fix a page in the product's repository
 
 Most of this site is not written here. Each product's pages are its own `README.md`,
-`CHANGELOG.md` and `docs/`, copied from its repository by `pnpm sync` every day. A hand edit to a
+`CHANGELOG.md` and `docs/`, copied from its repository by `bun run sync` every day. A hand edit to a
 copied page would be overwritten, so to fix a typo or a wrong sentence:
 
 1. Open the page on [docs.gateweave.com](https://docs.gateweave.com) and use its edit link, which
@@ -28,7 +28,7 @@ release yet is read from `main`).
 - The pages that belong to this site: the home page, "Agent setup", "Community rules" and the 404
   page.
 
-Never edit these by hand, since `pnpm sync` rewrites them: the product folders in
+Never edit these by hand, since `bun run sync` rewrites them: the product folders in
 `src/content/docs/`, `public/<product>/`, `public/markdown/` and `src/generated/`.
 
 Open an issue first for anything large. [AGENTS.md](AGENTS.md) describes the sync and the layout
@@ -36,16 +36,16 @@ in more detail.
 
 ## Setup
 
-Node.js 24 and pnpm 12.
+Node.js 24 and Bun 1.5. Node stays on PATH: Wrangler and the build scripts run on it.
 
 ```sh
-pnpm install
-pnpm dev         # http://localhost:4730
+bun install
+bun run dev         # http://localhost:4730
 ```
 
-The site builds from what is already committed, so you do not need `pnpm sync` to work on it.
-Run `pnpm sync` only to refresh the copied pages (it reads GitHub; `GITHUB_TOKEN` raises the rate
-limit). `pnpm preview` serves the build the way the Worker does.
+The site builds from what is already committed, so you do not need `bun run sync` to work on it.
+Run `bun run sync` only to refresh the copied pages (it reads GitHub; `GITHUB_TOKEN` raises the rate
+limit). `bun run preview` serves the build the way the Worker does.
 
 ## Contributor License Agreement
 
@@ -59,10 +59,10 @@ A bot asks you to sign on your first pull request. To sign, reply with the sente
 ## Before you open a pull request
 
 ```sh
-pnpm verify      # Biome check and Astro type check, tests, and a production build: what CI runs
+bun run verify      # Biome check and Astro type check, tests, and a production build: what CI runs
 ```
 
-`pnpm format` fixes most Biome findings. Fill in the pull request template. A change to
+`bun run format` fixes most Biome findings. Fill in the pull request template. A change to
 `scripts/` needs a test in `scripts/transform.test.ts`.
 
 ## Commit messages
@@ -73,7 +73,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org): `feat:`, `fi
 ## Working with AI coding agents
 
 You are welcome to use one. [AGENTS.md](AGENTS.md) gives agents the commands and the rules for
-what may be edited. You remain responsible for the change: review it, run `pnpm verify`, and
+what may be edited. You remain responsible for the change: review it, run `bun run verify`, and
 make sure you can explain it in review.
 
 ## Reporting bugs

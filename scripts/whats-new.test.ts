@@ -215,7 +215,7 @@ describe("the committed What's new page and feed", () => {
 	const { page, feed } = buildWhatsNew(sourcesNow);
 
 	it("are what the sync's code path writes from the committed changelog pages", () => {
-		// `pnpm sync` hands `buildWhatsNew` each changelog page's body, the part after the front
+		// `bun run sync` hands `buildWhatsNew` each changelog page's body, the part after the front
 		// matter, which is also what `readLocalSources` reads back from the files it wrote.
 		expect(readFileSync(join(root, PAGE_PATH), "utf8")).toBe(page);
 		expect(readFileSync(join(root, FEED_PATH), "utf8")).toBe(feed);

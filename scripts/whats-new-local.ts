@@ -1,6 +1,6 @@
 /**
  * Rebuilds the "What's new" page and its feed from the changelog pages already in
- * `src/content/docs`, with no network. Run it with `pnpm whats-new`; `pnpm sync` does the same
+ * `src/content/docs`, with no network. Run it with `bun run whats-new`; `bun run sync` does the same
  * from what it has just read.
  */
 import { mkdir, writeFile } from "node:fs/promises";

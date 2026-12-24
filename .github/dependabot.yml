@@ -19,8 +19,9 @@ updates:
       - dependency-name: "*"
         update-types: ["version-update:semver-major"]
 
-  # One weekly pull request for npm updates, so pinned versions do not drift far.
-  - package-ecosystem: npm
+  # One weekly pull request for the pinned packages and their Bun text lockfile, so pinned
+  # versions do not drift far.
+  - package-ecosystem: bun
     directory: /
     schedule:
       interval: weekly
