@@ -31,3 +31,10 @@ test("each runner's files use that runner", () => {
 		else if (/\.test\.ts$/.test(name)) assert.ok(imports(name, "vitest"), name);
 	}
 });
+
+test("no script reads a file URL's pathname as a path", () => {
+	// On Windows the pathname of file:///C:/x is /C:/x, which joins into C:\C:\x.
+	// fileURLToPath gives a path on every system.
+	const stray = files.filter((name) => /import\.meta\.url\)\.pathname/.test(source(name)));
+	assert.deepEqual(stray, []);
+});
