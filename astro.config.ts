@@ -28,6 +28,8 @@ export default defineConfig({
 			favicon: "/favicon.svg",
 			head: [
 				{ tag: "link", attrs: { rel: "describedby", href: `${site}/llms.txt` } },
+				// Wide code blocks, tables and diagrams: reachable by keyboard, each with its own name.
+				{ tag: "script", attrs: { src: "/scroll-regions.js", defer: true } },
 				{
 					tag: "link",
 					attrs: {
@@ -42,6 +44,7 @@ export default defineConfig({
 			customCss: ["@fontsource-variable/inter", "./src/styles/theme.css"],
 			components: {
 				Footer: "./src/components/Footer.astro",
+				MarkdownContent: "./src/components/MarkdownContent.astro",
 				PageTitle: "./src/components/PageTitle.astro",
 			},
 			// Adds each page's social card to its head (cards are built by `src/pages/og/`).

@@ -65,6 +65,9 @@ export function versioned(key) {
 			<li>
 				<a href="/agents/self-hosting/">Self-host</a>
 			</li>
+			<li>
+				<a href="/agents/mcp/">MCP</a>
+			</li>
 		</ul>
 	</Card>
 	<Card title={product("id").name}>
@@ -148,6 +151,7 @@ flowchart TD
 	Track -- "Issues to work on" --> Agents
 	Agents -- "Opens pull requests, including fixes" --> Repositories
 	AI["AI agents"] -- "MCP" --> Track
+	AI -- "MCP" --> Agents
 	AI -- "MCP" --> Mail
 	AI -- "MCP" --> Guard
 	Backup -- "Backs up D1, Durable Object and R2 data" --> Cloudflare
@@ -157,7 +161,7 @@ flowchart TD
 - Guard reads your Cloudflare account and your repositories' lockfiles. It can file a finding as a
   Track issue, and a dependency finding can ask Agents for a fix through Track.
 - Agents works from Track issues and opens pull requests in your repositories.
-- AI agents connect to Track, Mail and Guard over MCP.
+- AI agents connect to Track, Agents, Mail and Guard over MCP.
 - Backup copies your Cloudflare account's D1, Durable Object and R2 data.
 
 ## Where these pages come from
@@ -181,6 +185,6 @@ The same pages as plain text, for a model's context:
 - [`/llms-full.txt`](/llms-full.txt) has every page, and [`/llms-small.txt`](/llms-small.txt) the same without changelogs and architecture notes.
 - Each product's pages on their own are linked from `/llms.txt`.
 
-An agent can also work in the products, not only read about them: Track, Mail and Guard have MCP
-servers, and Agents' repository wikis answer an agent's questions over MCP. Their overviews say how
-to connect one.
+An agent can also work in the products, not only read about them.
+Track, Agents, Mail and Guard have MCP servers; Agents' also answers questions from its repository
+wikis and can start runs. Their overviews say how to connect one.
