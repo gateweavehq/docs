@@ -44,6 +44,7 @@ export default defineConfig({
 			customCss: ["@fontsource-variable/inter", "./src/styles/theme.css"],
 			components: {
 				Footer: "./src/components/Footer.astro",
+				MarkdownContent: "./src/components/MarkdownContent.astro",
 				PageTitle: "./src/components/PageTitle.astro",
 			},
 			// Adds each page's social card to its head (cards are built by `src/pages/og/`).

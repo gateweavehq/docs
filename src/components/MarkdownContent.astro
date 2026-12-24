@@ -1,0 +1,12 @@
+---
+/**
+ * Starlight's page content, with every table in a scroll wrapper of its own (src/table-scroll.ts).
+ * The wrapper, not the table, becomes the focusable region when the table is too wide.
+ */
+import Default from "@astrojs/starlight/components/MarkdownContent.astro";
+import { wrapTables } from "../table-scroll.ts";
+
+const html = wrapTables(await Astro.slots.render("default"));
+---
+
+<Default><Fragment set:html={html} /></Default>

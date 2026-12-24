@@ -1,11 +1,14 @@
 // Makes every block that scrolls sideways reachable by keyboard, and gives each one a name of its
 // own. Expressive Code already makes a wide code block focusable (role "region", tabindex 0) but
 // leaves it unnamed, so two of them on one page are two regions with the same empty name. Wide
-// tables and Mermaid diagrams were not focusable at all, so a keyboard could not scroll them.
+// tables and Mermaid diagrams were not focusable at all, so a keyboard could not scroll them. A
+// table scrolls inside the div that src/table-scroll.ts puts around it, and that div is the
+// region.
 (() => {
 	const KINDS = [
 		{ selector: ".expressive-code pre", label: "Code block", managed: false },
-		{ selector: ".sl-markdown-content table", label: "Table", managed: true },
+		// The wrapper, not the table: a table given role="region" stops being a table.
+		{ selector: ".sl-markdown-content .table-scroll", label: "Table", managed: true },
 		{ selector: "pre.mermaid", label: "Diagram", managed: true },
 	];
 
