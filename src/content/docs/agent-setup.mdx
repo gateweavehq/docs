@@ -16,7 +16,7 @@ describes and links to its source repository.
 
 1. Open [`llms.txt`](/llms.txt) to find the product and page.
 2. Open the **View as Markdown** link on a page, or use **Copy as Markdown** to put that page in an agent's context. [`llms-small.txt`](/llms-small.txt) is a compact tour; [`llms-full.txt`](/llms-full.txt) includes changelogs and architecture notes.
-3. Before changing a product, read its repository's `AGENTS.md` and check that the documentation version matches the code you are editing. Source repositories: [Track](https://github.com/gateweavehq/track), [Agents](https://github.com/gateweavehq/agents), [ID](https://github.com/gateweavehq/id), [Mail](https://github.com/gateweavehq/mail), and [Guard](https://github.com/gateweavehq/guard).
+3. Before changing a product, read its repository's `AGENTS.md` and check that the documentation version matches the code you are editing. Source repositories: [Track](https://github.com/gateweavehq/track), [Agents](https://github.com/gateweavehq/agents), [ID](https://github.com/gateweavehq/id), [Mail](https://github.com/gateweavehq/mail), [Guard](https://github.com/gateweavehq/guard), and [Backup](https://github.com/gateweavehq/backup).
 
 ## Choose the product or command
 
@@ -56,8 +56,10 @@ the product's own setup instructions and authenticate through its normal sign-in
 - [Track](/track/) for issues, projects and planning.
 - [Mail](/mail/) for mailboxes and sending permissions.
 - [Guard](/guard/) for security findings.
-- [Backup](/backup/) for encrypted backups and restore tests.
 - [Agents](/agents/) for repository knowledge and agent runs.
+
+Backup has no MCP server: its Worker answers no requests, so there is nothing for an agent to
+connect to. Its [overview](/backup/) says how its catalog is read and how a restore is run.
 
 In Mail, a connected agent can see **zero mailboxes** until an owner or admin opens a mailbox's
 **Choose who** control and grants that agent access. Reading and sending are separate choices.
