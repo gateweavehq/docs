@@ -23,7 +23,9 @@ export const WELL_KNOWN = ".well-known/agent-skills";
 export const ARCHIVE = `${SKILL_NAME}.tar.gz`;
 
 /** The CLI release the CLI reference was written against (gateweavehq/cli), as an npm version. */
-export const CLI_VERSION = "0.3.0";
+export const CLI_VERSION = "0.3.1";
+/** The first CLI release with NO_DNA; a fact about the CLI, not the version the examples pin. */
+const NO_DNA_SINCE = "0.3.0";
 const CLI_PACKAGE = `gateweave@${CLI_VERSION}`;
 
 export type SkillFiles = Map<string, string>;
@@ -127,7 +129,7 @@ function cliReference(): string {
 		"",
 		"- README and command reference: https://github.com/gateweavehq/cli#readme",
 		"- Commands: `deploy track|id`, `doctor track|id`, `update track|id`, `connect id track`.",
-		`- Run it as an agent: prefix \`NO_DNA=1\`, read the JSON, and never pass \`--yes\` before the human has seen the plan. A missing yes stops with exit 7 and \`needs-confirmation\`. See https://no-dna.org and the CLI's "For AI agents (NO_DNA)" section. NO_DNA support needs CLI ${CLI_VERSION} or newer. These examples pin exactly ${CLI_VERSION}; if you deliberately run another version, check its contract first. With an older release, use \`--json\` and an explicit \`--yes\` after approval.`,
+		`- Run it as an agent: prefix \`NO_DNA=1\`, read the JSON, and never pass \`--yes\` before the human has seen the plan. A missing yes stops with exit 7 and \`needs-confirmation\`. See https://no-dna.org and the CLI's "For AI agents (NO_DNA)" section. NO_DNA support needs CLI ${NO_DNA_SINCE} or newer. These examples pin exactly ${CLI_VERSION}; if you deliberately run another version, check its contract first. With an older release, use \`--json\` and an explicit \`--yes\` after approval.`,
 		`- Command catalogue: \`NO_DNA=1 npx --yes ${CLI_PACKAGE} help --json\` (same release).`,
 		"- Recorded deployments live in the CLI's config folder (`deployments.json`); it holds no secrets.",
 		`- Product quickstarts for the same deployments: ${products
