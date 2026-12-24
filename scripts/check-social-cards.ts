@@ -1,4 +1,4 @@
-/** Fails the build when a page lacks its social card or the tags that point at it. Run by `pnpm build`. */
+/** Fails the build when a page lacks its social card or the tags that point at it. Run by `bun run build`. */
 import { join } from "node:path";
 import { checkSocialCards } from "./social-cards.ts";
 import { SITE } from "./whats-new.ts";

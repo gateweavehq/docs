@@ -1,7 +1,7 @@
 /**
  * Checks the built site's social cards: every page must carry the Open Graph and Twitter tags in
  * its `<head>` (read with parse5), and the card its `og:image` names must exist in `dist` as a
- * 1200x630 PNG that Sharp fully decodes. `pnpm build` runs it (`scripts/check-social-cards.ts`)
+ * 1200x630 PNG that Sharp fully decodes. `bun run build` runs it (`scripts/check-social-cards.ts`)
  * and `social-cards.test.ts` covers it.
  */
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";

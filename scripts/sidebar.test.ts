@@ -271,6 +271,6 @@ it("matches the sidebar committed in src/generated", () => {
 
 	expect(
 		committed,
-		"src/generated/sidebar.json is stale; regenerate it with `pnpm sync` and commit the result",
+		"src/generated/sidebar.json is stale; regenerate it with `bun run sync` and commit the result",
 	).toEqual(rebuilt);
 });

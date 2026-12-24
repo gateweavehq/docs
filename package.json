@@ -2,9 +2,21 @@
 	"name": "gateweave-docs",
 	"private": true,
 	"type": "module",
-	"packageManager": "pnpm@12.28.0",
+	"packageManager": "bun@1.5.0",
 	"engines": {
 		"node": ">=24"
+	},
+	"trustedDependencies": [
+		"esbuild",
+		"sharp",
+		"workerd"
+	],
+	"overrides": {
+		"ws@>=8.0.0 <8.23.0": "8.23.0",
+		"css-select": {
+			"domutils": "4.1.2"
+		},
+		"dompurify@<3.5.0": "3.5.0"
 	},
 	"scripts": {
 		"prepare": "node scripts/secret-scan/install-hook.mjs",
@@ -12,13 +24,14 @@
 		"sync": "node scripts/sync.ts",
 		"whats-new": "node scripts/whats-new-local.ts",
 		"build": "astro build && node scripts/build-agent-skill.ts && node scripts/check-social-cards.ts",
-		"preview": "pnpm build && wrangler dev --port 4730",
-		"deploy": "pnpm build && wrangler deploy",
+		"preview": "bun run build && wrangler dev --port 4730",
+		"deploy": "bun run build && wrangler deploy",
 		"check": "biome check && astro check",
 		"format": "biome check --write",
-		"test": "vitest run && node --test scripts/check-dependency-audit.node-test.mjs scripts/dependabot-policy.node-test.mjs",
+		"test": "bun ./node_modules/vitest/vitest.mjs run && node scripts/run-standalone.mjs bun",
+		"test:node": "vitest run && node scripts/run-standalone.mjs node",
 		"test:built": "node scripts/check-llms.ts && node scripts/check-agent-skill.ts && node scripts/check-tables.ts",
-		"verify": "pnpm check && pnpm test && pnpm build && pnpm test:built",
+		"verify": "bun run check && bun run test:node && bun run test && bun run build && bun run test:built",
 		"audit:dependencies": "node scripts/check-dependency-audit.mjs"
 	},
 	"dependencies": {

@@ -3,8 +3,8 @@
  * the sync read: the latest five releases per product, newest first, with the date, a link to the
  * GitHub release and the entry's upgrade note when it has one.
  *
- * `pnpm sync` calls `buildWhatsNew` with the changelogs it just converted and writes both files;
- * `pnpm whats-new` calls it with the changelog pages already in `src/content/docs`, so the page and
+ * `bun run sync` calls `buildWhatsNew` with the changelogs it just converted and writes both files;
+ * `bun run whats-new` calls it with the changelog pages already in `src/content/docs`, so the page and
  * the feed can be rebuilt without the network. Nothing here reads the clock, so the same
  * changelogs always give the same files.
  */

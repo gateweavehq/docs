@@ -5,7 +5,7 @@
  *   public place to talk about Gateweave: the organization has no board of its own, and Track is
  *   the flagship product (Agents has one too).
  * - Cloud: the "Gateweave Cloud" button on the home page.
- * - Changelog: the "What's new" page in the sidebar (`pnpm sync` writes it).
+ * - Changelog: the "What's new" page in the sidebar (`bun run sync` writes it).
  */
 export const footerLinks = [
 	{ label: "GitHub", href: "https://github.com/gateweavehq", external: true },
