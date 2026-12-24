@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave ID"
   title: "Self-hosting"
-  version: "v0.18.0"
-  updatedAt: "2026-12-24T00:21:37Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.18.0/docs/self-hosting.md"
+  version: "v0.18.1"
+  updatedAt: "2026-12-24T07:06:14Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.18.1/docs/self-hosting.md"
   markdownUrl: "/markdown/id/self-hosting.md"
 ---
 Gateweave ID runs on your own Cloudflare account as one Worker, with a D1 database for accounts, a Durable
@@ -172,7 +172,7 @@ ID works without email, with less. Compared with a server that sends it:
   HASH=$(printf %s "$IDENTIFIER" | openssl dgst -sha256 -binary | openssl base64 -A | tr '+/' '-_' | tr -d '=')
   ROW_ID=$(openssl rand -hex 16)
   pnpm wrangler d1 execute DB --remote --command \
-    "INSERT INTO verification (id, identifier, value, expires_at) SELECT '$ROW_ID', 'reset-password:$HASH', owner_id, (unixepoch() + 3600) * 1000 FROM deployment"
+    "INSERT INTO verification (id, identifier, value, expires_at) SELECT '$ROW_ID', 'reset-password-sha256:$HASH', owner_id, (unixepoch() + 3600) * 1000 FROM deployment"
   echo "https://your-server/reset-password#$TOKEN"
   ```
 

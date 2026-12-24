@@ -8,11 +8,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Track
 
+- 2026-12-24 · [v0.57.1](https://github.com/gateweavehq/track/releases/tag/v0.57.1)
 - 2026-12-24 · [v0.57.0](https://github.com/gateweavehq/track/releases/tag/v0.57.0)
 - 2026-12-24 · [v0.56.0](https://github.com/gateweavehq/track/releases/tag/v0.56.0)
 - 2026-12-24 · [v0.55.5](https://github.com/gateweavehq/track/releases/tag/v0.55.5)
 - 2026-12-19 · [v0.55.4](https://github.com/gateweavehq/track/releases/tag/v0.55.4)
-- 2026-12-19 · [v0.55.3](https://github.com/gateweavehq/track/releases/tag/v0.55.3)
 
 [Full Gateweave Track changelog](/track/changelog/)
 
@@ -41,6 +41,14 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 [Full Gateweave Agents changelog](/agents/changelog/)
 
 ## Gateweave ID
+
+- 2026-12-24 · [v0.18.1](https://github.com/gateweavehq/id/releases/tag/v0.18.1)
+
+  - **Migration 0024** deletes the reset links stored the old way: links that were open when you upgrade
+    stop working, so the person asks for a new one. `pnpm run deploy` applies it before the new code goes
+    live.
+  - The statement in [docs/self-hosting.md](/id/self-hosting/)
+    for letting a locked-out owner back in writes the new form; use the current one, not a copy you kept.
 
 - 2026-12-24 · [v0.18.0](https://github.com/gateweavehq/id/releases/tag/v0.18.0)
 
@@ -76,19 +84,15 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     daily run. A deployment without the `LOGOUTS` queue keeps its old behavior: a refused handoff
     is logged.
 
-- 2026-11-18 · [v0.16.2](https://github.com/gateweavehq/id/releases/tag/v0.16.2)
-
-  - **Update.** No database migration, new secret or environment variable is required.
-
 [Full Gateweave ID changelog](/id/changelog/)
 
 ## Gateweave Mail
 
+- 2026-12-24 · [v0.8.1](https://github.com/gateweavehq/mail/releases/tag/v0.8.1)
 - 2026-12-24 · [v0.8.0](https://github.com/gateweavehq/mail/releases/tag/v0.8.0)
 - 2026-12-24 · [v0.7.0](https://github.com/gateweavehq/mail/releases/tag/v0.7.0)
 - 2026-12-18 · [v0.6.0](https://github.com/gateweavehq/mail/releases/tag/v0.6.0)
 - 2026-12-09 · [v0.5.1](https://github.com/gateweavehq/mail/releases/tag/v0.5.1)
-- 2026-12-05 · [v0.5.0](https://github.com/gateweavehq/mail/releases/tag/v0.5.0)
 
 [Full Gateweave Mail changelog](/mail/changelog/)
 

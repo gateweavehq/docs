@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/architecture.md"
 source:
   product: "Gateweave ID"
   title: "Architecture"
-  version: "v0.18.0"
-  updatedAt: "2026-12-12T18:36:44Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.18.0/docs/architecture.md"
+  version: "v0.18.1"
+  updatedAt: "2026-12-24T07:06:14Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.18.1/docs/architecture.md"
   markdownUrl: "/markdown/id/architecture.md"
 ---
 Gateweave ID is an OpenID Connect provider that runs entirely on Cloudflare, with no server to run.
@@ -200,10 +200,13 @@ else's account, so it holds to more than an invitation does:
   write anyway, as they run the database, so what this adds is that the person can see it.
 
 Better Auth stores only a SHA-256 of a reset token's identifier and hashes what it is given the same way when
-looking it up, as invitations do. The non-secret `reset-password:` prefix stays, so asking again can take the
-earlier link away. The upgrade ends every reset link stored before this, which is safe because whoever holds one
-asks for another. Whoever can read the database no longer gets a usable token, though the owner could write one
-on a server like this because they run the database.
+looking it up, as invitations do. The row is kept as `reset-password-sha256:` and the hash, a non-secret prefix,
+so asking again can take the earlier link away. It is not `reset-password:` and the hash: when the hashed lookup
+misses, Better Auth also looks a token up under its plain identifier, `reset-password:<token>`, so sending the hash
+read from such a row as the token would reach it. Nothing a caller sends is looked up under the prefix used now.
+Upgrades ended every reset link stored a former way, which is safe because whoever holds one asks for another.
+Whoever can read the database no longer gets a usable token, though the owner could write one on a server like
+this because they run the database.
 
 ## Signing in with GitHub
 

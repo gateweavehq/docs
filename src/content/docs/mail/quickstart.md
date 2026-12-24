@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Mail"
   title: "Quickstart"
-  version: "v0.8.0"
+  version: "v0.8.1"
   updatedAt: "2026-12-11T20:54:29Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.8.0/docs/quickstart.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.8.1/docs/quickstart.md"
   markdownUrl: "/markdown/mail/quickstart.md"
 ---
 A fresh clone gets you Gateweave Mail on your own Cloudflare account, at a workers.dev address,
