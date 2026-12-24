@@ -61,25 +61,25 @@ Cloudflare Workers, Durable Objects and D1 · TypeScript 7 · Vitest · Biome
 
 ## Running it locally
 
-Requirements: Node.js 24 (22+ works) and pnpm 12.
+Requirements: Node.js 24 (22+ works) and Bun 1.5.0.
 
 ```sh
-pnpm install
-pnpm doctor      # checks your toolchain and setup, and explains how to fix anything missing
-pnpm dev:setup   # creates .dev.vars with a random secret, migrates the local database
-pnpm dev         # http://localhost:4730
+bun install
+bun run doctor      # checks your toolchain and setup, and explains how to fix anything missing
+bun run dev:setup   # creates .dev.vars with a random secret, migrates the local database
+bun run dev         # http://localhost:4730
 ```
 
-Sign up at `/signup`. Signing up takes a code sent by email, so `pnpm dev:setup` turns email on.
+Sign up at `/signup`. Signing up takes a code sent by email, so `bun run dev:setup` turns email on.
 Nothing is sent locally: each email is saved as a file under `apps/web/.wrangler/tmp/email`, and the
-terminal that runs `pnpm dev` prints its path. The code is in the `.txt` file.
+terminal that runs `bun run dev` prints its path. The code is in the `.txt` file.
 
 To enable "Continue with GitHub", [create an OAuth App](https://github.com/settings/applications/new)
 with the callback URL `http://localhost:4730/api/auth/callback/github`, then uncomment and fill in
 `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.dev.vars`.
 
-`pnpm verify` runs everything CI does: lint, types, tests and a build. See
-[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.18.1/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.18.1/AGENTS.md) for how the code is organized and
+`bun run verify` runs everything CI does: lint, types, tests and a build. See
+[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.19.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.19.0/AGENTS.md) for how the code is organized and
 what must never break.
 
 ## Running your own
@@ -99,6 +99,6 @@ Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.c
 
 ## License
 
-[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.18.1/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.18.1/CLA.md) once, which covers every Gateweave project.
-Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.18.1/THIRD_PARTY_NOTICES.md). Report security
-problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.18.1/SECURITY.md) describes.
+[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.19.0/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.19.0/CLA.md) once, which covers every Gateweave project.
+Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.19.0/THIRD_PARTY_NOTICES.md). Report security
+problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.19.0/SECURITY.md) describes.

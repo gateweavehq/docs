@@ -18,7 +18,7 @@
 		"name": "Gateweave ID",
 		"summary": "An OpenID Connect provider with passkeys and access rules: one sign-in for Gateweave's products and your own apps.",
 		"repo": "gateweavehq/id",
-		"version": "v0.18.1"
+		"version": "v0.19.0"
 	},
 	{
 		"key": "mail",

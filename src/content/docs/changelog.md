@@ -28,6 +28,14 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave ID
 
+- 2026-12-24 · [v0.19.0](https://github.com/gateweavehq/id/releases/tag/v0.19.0)
+
+  - Install [Bun](https://bun.com/docs/installation) 1.5 if you deploy from the command line, then run
+    `bun install` and `bun run deploy`. The first `bun install` replaces what pnpm put in
+    `node_modules`.
+  - There is no migration, and no new variable, secret or binding, so you can go back to 0.18.1 without
+    losing anything.
+
 - 2026-12-24 · [v0.18.1](https://github.com/gateweavehq/id/releases/tag/v0.18.1)
 
   - **Migration 0024** deletes the reset links stored the old way: links that were open when you upgrade
@@ -61,14 +69,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     production Turnstile guard reads; a self-hosted copy needs nothing for it. No secret or binding
     is new, renamed or required.
   - Deploy as usual, with `pnpm install` first so the new dependency versions are installed.
-
-- 2026-11-19 · [v0.16.3](https://github.com/gateweavehq/id/releases/tag/v0.16.3)
-
-  - **Update.** Migrations `0020` and `0021` add the outbox table. A deploy applies them before the
-    new code, and the previous version runs fine on them.
-  - **A second cron.** The Worker now also runs every five minutes (`*/5 * * * *`), next to the
-    daily run. A deployment without the `LOGOUTS` queue keeps its old behavior: a refused handoff
-    is logged.
 
 [Full Gateweave ID changelog](/id/changelog/)
 
