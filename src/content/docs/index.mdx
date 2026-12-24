@@ -158,7 +158,7 @@ flowchart TD
 	AI -- "MCP" --> Agents
 	AI -- "MCP" --> Mail
 	AI -- "MCP" --> Guard
-	Backup -- "Backs up D1, Durable Object and R2 data" --> Cloudflare
+	Backup -- "Backs up D1, Durable Object, R2 and KV data" --> Cloudflare
 ```
 
 - ID signs people in to Track, Agents, Mail, Guard and your own apps over OpenID Connect.
@@ -166,7 +166,7 @@ flowchart TD
   Track issue, and a dependency finding can ask Agents for a fix through Track.
 - Agents works from Track issues and opens pull requests in your repositories.
 - AI agents connect to Track, Agents, Mail and Guard over MCP.
-- Backup copies your Cloudflare account's D1, Durable Object and R2 data.
+- Backup copies your Cloudflare account's D1, Durable Object, R2 and KV data.
 
 ## Where these pages come from
 
