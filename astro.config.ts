@@ -28,6 +28,8 @@ export default defineConfig({
 			favicon: "/favicon.svg",
 			head: [
 				{ tag: "link", attrs: { rel: "describedby", href: `${site}/llms.txt` } },
+				// Wide code blocks, tables and diagrams: reachable by keyboard, each with its own name.
+				{ tag: "script", attrs: { src: "/scroll-regions.js", defer: true } },
 				{
 					tag: "link",
 					attrs: {
