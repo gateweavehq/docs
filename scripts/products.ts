@@ -97,7 +97,7 @@ export const products: Product[] = [
 		repo: "mail",
 		name: "Gateweave Mail",
 		summary:
-			"Mailboxes for people and AI agents on one Cloudflare Worker. Early: it is not on Gateweave Cloud yet.",
+			"Mailboxes for people and AI agents on one Cloudflare Worker. Early: Gateweave Cloud takes new accounts by invitation, with a waitlist at gateweave.com/waitlist.",
 		groups: {
 			concepts: ["architecture"],
 			guides: ["self-hosting"],
