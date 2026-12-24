@@ -18,6 +18,7 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Agents
 
+- 2026-12-24 · [v0.39.1](https://github.com/gateweavehq/agents/releases/tag/v0.39.1)
 - 2026-12-24 · [v0.39.0](https://github.com/gateweavehq/agents/releases/tag/v0.39.0)
 - 2026-12-10 · [v0.38.0](https://github.com/gateweavehq/agents/releases/tag/v0.38.0)
 - 2026-12-05 · [v0.37.0](https://github.com/gateweavehq/agents/releases/tag/v0.37.0)
@@ -30,13 +31,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     number of zero or more sets the minutes; any other value, such as a negative number or a word,
     allows none. "Sandboxes" in `docs/self-hosting.md` describes it, and the Settings table in the
     same file lists it.
-
-- 2026-11-26 · [v0.35.1](https://github.com/gateweavehq/agents/releases/tag/v0.35.1)
-
-  - **Update.** There is no migration. If the usage dataset is bound, each run's point gains
-    `double10` to `double13` after the existing fields, so queries that name the earlier fields
-    keep working. "Usage across workspaces" in `docs/self-hosting.md` has a query that sums the
-    counts by workspace and agent.
 
 [Full Gateweave Agents changelog](/agents/changelog/)
 

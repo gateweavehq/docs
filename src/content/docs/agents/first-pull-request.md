@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/first-pull-reques
 source:
   product: "Gateweave Agents"
   title: "From zero to a first pull request"
-  version: "v0.39.0"
-  updatedAt: "2026-11-16T00:01:07Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.39.0/docs/first-pull-request.md"
+  version: "v0.39.1"
+  updatedAt: "2026-12-24T07:48:50Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.39.1/docs/first-pull-request.md"
   markdownUrl: "/markdown/agents/first-pull-request.md"
 ---
 Every step between an empty Cloudflare account and an agent on your own server that opens a pull
@@ -57,8 +57,13 @@ within the Free plan's limits in daily use has not been tried.
 **Docker** comes in at step 4, and only there: a deploy that includes sandboxes builds their
 image from `sandbox/Dockerfile` on the machine that deploys.
 
-Model usage is never on your Cloudflare bill. It goes to the provider whose key the workspace
-adds.
+Who pays for model usage depends on the model. A **Workers AI** model, such as the one the
+[quickstart](/agents/quickstart/) uses, is billed to the Cloudflare account that `WORKERS_AI_TOKEN` and
+`CLOUDFLARE_ACCOUNT_ID` name, by the token, on that account's Cloudflare bill. With
+`WORKERS_AI_DAILY_DOLLARS` set, each workspace may spend that much on it in a day (UTC), checked as
+each turn starts, so a turn already let in can go past it; unset, as in the quickstart, there is no
+limit. **Any other model** goes to the provider whose key the workspace adds, and is never on your
+Cloudflare bill.
 
 ## 1. Deploy
 

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/track-triage.md"
 source:
   product: "Gateweave Agents"
   title: "Triaging Gateweave Track issues"
-  version: "v0.39.0"
-  updatedAt: "2026-12-03T11:09:37Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.39.0/docs/track-triage.md"
+  version: "v0.39.1"
+  updatedAt: "2026-12-24T07:26:07Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.39.1/docs/track-triage.md"
   markdownUrl: "/markdown/agents/track-triage.md"
 ---
 An agent run by Gateweave can triage each new issue in a
@@ -61,7 +61,7 @@ your browser, choose **Set it up by hand** in the dialog and follow the steps be
      for your own Track, its address.
    - **Agent key**: the key from step 1.
    - **Provider and model**: a fast model does the job, such as Claude Haiku. The workspace
-     needs a key for the provider (**Settings → Model providers**) before the agent can answer.
+     needs a key for the provider (**Settings → Models**) before the agent can answer.
      Workers AI needs none where the server offers it, which it pays for itself; the dialog
      starts from DeepSeek V4.1 Flash (`@cf/deepseek-ai/deepseek-v4.1-flash-1017`) there. Gemma 4
      (`@cf/google/gemma-4-26b-a4b-it`) costs about a fifth as much a run and is slower.

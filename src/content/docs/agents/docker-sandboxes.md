@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/docker-sandboxes.
 source:
   product: "Gateweave Agents"
   title: "Docker cloud sandboxes as a sandbox backend"
-  version: "v0.39.0"
-  updatedAt: "2026-11-20T23:08:01Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.39.0/docs/docker-sandboxes.md"
+  version: "v0.39.1"
+  updatedAt: "2026-12-24T07:48:50Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.39.1/docs/docker-sandboxes.md"
   markdownUrl: "/markdown/agents/docker-sandboxes.md"
 ---
 A decision record for AGT-55: whether Gateweave Agents should run its sandboxes on Docker's
@@ -92,8 +92,8 @@ would be a self-hoster's opt-in, with these conditions:
 - No published ports.
 - Credentials enter the sandbox only as short-lived tokens the server issues and revokes when
   the turn ends, and the docs say so where sandboxes are turned on.
-- A conversation that outlives a sandbox's 24 hours gets a new one, as after the 15-minute stop
-  today.
+- A conversation that outlives a sandbox's 24 hours gets a new one, as it does today after the
+  sandbox stops for want of use (5 minutes by default, `SANDBOX_IDLE_MINUTES`).
 
 Look again at the terms then: the decision for Gateweave Cloud stands only as long as §2.1 and
 §3.3 read as they do now.
@@ -104,6 +104,9 @@ Look again at the terms then: the decision for Gateweave Cloud stands only as lo
   Restrictions).
 - Docker's documentation, read 30 October and 1 November 2026 (AGT-55): the
   [Agentic Platform](https://docs.docker.com/agentic-platform/), the
-  [Sandboxes API](https://docs.docker.com/ai/sandboxes-api/), its
-  [concepts](https://docs.docker.com/ai/sandboxes-api/concepts/) (lifetime, limits, ports, egress)
-  and the [v1 reference](https://docs.docker.com/reference/api/sandboxes/latest/).
+  [Sandboxes API](https://docs.docker.com/sandboxes-api/), its pages on a sandbox's
+  [lifecycle](https://docs.docker.com/sandboxes-api/sdk/lifecycle/) and
+  [connectivity](https://docs.docker.com/sandboxes-api/sdk/connectivity/), and the
+  [v1 reference](https://docs.docker.com/reference/api/sandboxes/latest/). Docker has since moved the
+  Sandboxes API pages and removed the "concepts" page that was read then (lifetime, limits, ports,
+  egress); these links are where the pages are on 24 December 2026.

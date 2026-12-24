@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Agents"
   title: "MCP reference"
-  version: "v0.39.0"
-  updatedAt: "2026-12-24T00:57:46Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.39.0/docs/mcp.md"
+  version: "v0.39.1"
+  updatedAt: "2026-12-24T07:48:50Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.39.1/docs/mcp.md"
   markdownUrl: "/markdown/agents/mcp.md"
 ---
 `/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI agents can
@@ -25,6 +25,10 @@ servers.
 | ------------------ | -------------------------------------------------------------------------- |
 | Gateweave Cloud    | `https://agents.gateweave.com/mcp`                                         |
 | A self-hosted copy | `/mcp` on the address people use, such as `https://agents.example.com/mcp` |
+
+Gateweave Cloud takes new accounts by invitation for now, with a waitlist at
+[gateweave.com/waitlist](https://gateweave.com/waitlist). The address works for an account that
+already exists.
 
 On a self-hosted copy, `/mcp` exists only when `BETTER_AUTH_URL` is set to the address people use,
 without the `/mcp` path (such as `https://agents.example.com`), because a token must name one
