@@ -78,7 +78,7 @@ tools that run on Cloudflare, next to [Gateweave Track](https://github.com/gatew
   trigger, signed per [Standard Webhooks](https://www.standardwebhooks.com), with who sent it and
   what it is about but not what it says. It tells of mail you send too: held for approval,
   rejected, sent, and delivered, bounced or marked as spam at each recipient. It retries for about
-  a day while the receiver fails. An agent can make a few webhooks of its own, which hear only of
+  17 hours while the receiver fails, and an owner or admin can then send a failed delivery again. An agent can make a few webhooks of its own, which hear only of
   the mailboxes it may read, not of what it did itself, and last as long as the key or MCP sign-in
   that made them.
 - **Templates.** Owners and admins write message templates under Settings → Templates: a subject
@@ -132,12 +132,12 @@ workspace and copies its key, which is shown once. Then:
   environment variable, so it is never in the repository.
 - **Any other MCP client without OAuth:** point it at `https://mail.example.com/mcp` with the
   header `Authorization: Bearer <key>`, and give it the skill,
-  [`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.6.0/plugins/gateweave-mail/skills/mail/SKILL.md),
+  [`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.8.0/plugins/gateweave-mail/skills/mail/SKILL.md),
   which is plain Markdown.
-- **Code of your own:** [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.6.0/packages/mail) is a TypeScript client with a method
+- **Code of your own:** [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.8.0/packages/mail) is a TypeScript client with a method
   for each route, typed from the API's document, a check of a webhook's signature, and a command
   line, `gateweave-mail`, that waits for a sign-in code or sends a message from a script or a CI
-  job. It isn't on npm yet: [its README](https://github.com/gateweavehq/mail/blob/v0.6.0/packages/mail#readme) says how to install a release from
+  job. It isn't on npm yet: [its README](https://github.com/gateweavehq/mail/blob/v0.8.0/packages/mail#readme) says how to install a release from
   `pkg.gateweave.com`. Or call the REST API at `https://mail.example.com/api/v1` with the same
   pasted-key header; `/api/v1` stays key-only and `/api/v1/openapi.json` describes it.
 
@@ -223,17 +223,17 @@ Read [docs/architecture.md](/mail/architecture/) for how it is built, and
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/mail/blob/v0.6.0/CONTRIBUTING.md) and our
-[Code of Conduct](https://github.com/gateweavehq/mail/blob/v0.6.0/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
-[AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.6.0/AGENTS.md). Report security issues privately, as described in
-[SECURITY.md](https://github.com/gateweavehq/mail/blob/v0.6.0/SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/mail/blob/v0.8.0/CONTRIBUTING.md) and our
+[Code of Conduct](https://github.com/gateweavehq/mail/blob/v0.8.0/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
+[AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.8.0/AGENTS.md). Report security issues privately, as described in
+[SECURITY.md](https://github.com/gateweavehq/mail/blob/v0.8.0/SECURITY.md).
 
 ## License
 
 Copyright © 2026 Yiğit Tanrıverdi.
 
-Gateweave Mail is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/mail/blob/v0.6.0/LICENSE). You can
+Gateweave Mail is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/mail/blob/v0.8.0/LICENSE). You can
 self-host, use and modify Mail freely. If you run a modified version as a network service, you must
 make your changes available to its users under the same license.
 
-Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/mail/blob/v0.6.0/CLA.md).
+Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/mail/blob/v0.8.0/CLA.md).

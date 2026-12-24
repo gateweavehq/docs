@@ -6,14 +6,14 @@ source:
   product: "Gateweave Backup"
   title: "Gateweave Backup"
   version: "main"
-  updatedAt: "2026-12-11T19:03:11Z"
+  updatedAt: "2026-12-24T01:53:48Z"
   url: "https://github.com/gateweavehq/backup/blob/main/README.md"
   markdownUrl: "/markdown/backup/index.md"
 ---
-Gateweave Backup is a Cloudflare Worker that backs up D1 databases, Durable Objects' SQLite and R2
-buckets every night into an R2 bucket, sealed before it leaves, kept under a retention policy and
-restored on a schedule to prove it works. A restore needs only the key, the bucket's objects and
-one file for Node.js: no Gateweave service, and no Worker.
+Gateweave Backup is a Cloudflare Worker that backs up D1 databases, Durable Objects' SQLite, R2
+buckets and KV namespaces every night into an R2 bucket, sealed before it leaves, kept under a
+retention policy and restored on a schedule to prove it works. A restore needs only the key, the
+bucket's objects and one file for Node.js: no Gateweave service, and no Worker.
 
 It is part of [Gateweave](https://gateweave.com), the family of open-source business tools that
 run on Cloudflare, next to [Gateweave Track](https://github.com/gateweavehq/track),
@@ -34,6 +34,7 @@ theirs.
 | A D1 database            | Through a D1 binding, in one transaction                                                                              | An exact dump: tables, rows, indexes, triggers, views, full-text indexes |
 | An app's Durable Objects | Through a service binding to the app's `Backup` entrypoint, which the app writes: [the guide](/backup/app-entrypoint/) | A dump of each object's SQLite, under the object's name                  |
 | An R2 bucket             | Through an R2 binding, reading only the objects that are new or replaced                                              | Every object's bytes, with its HTTP and custom metadata                  |
+| A KV namespace           | Through a KV binding, reading every key each night                                                                    | Every key's bytes, with its expiration and metadata                      |
 
 Around that:
 
@@ -115,17 +116,25 @@ pnpm exec wrangler r2 bucket lock add my-backup keep-30-days "" --retention-days
 pnpm exec wrangler secret put BACKUP_KEY
 pnpm exec wrangler deploy
 
-# 4. Run it once, with a restore test, and see how it went.
-pnpm exec wrangler workflows trigger my-backup '{"sources":["shop"],"test":true}'
+# 4. Where alerts go. Without this, a failed backup is kept only in the catalog,
+#    and every run and daily check warns. A webhook takes two secrets:
+pnpm exec wrangler secret put ALERT_WEBHOOK_URL
+pnpm exec wrangler secret put ALERT_WEBHOOK_SECRET
+
+# 5. Run it once, with a restore test and a test alert, and see how it went.
+pnpm exec wrangler workflows trigger my-backup '{"sources":["shop"],"test":true,"alert":true}'
 pnpm exec wrangler d1 execute my-backup --remote \
   --command "SELECT source, status, snapshot, row_count, error FROM run ORDER BY started_at DESC LIMIT 5"
 ```
+
+For alerts by email instead, or as well, [docs/deploy.md](/backup/deploy/#alerts) has the binding,
+`ALERT_FROM` and the `ALERT_TO` secret. The run in step 5 sends a test alert, so you see it arrive.
 
 Then restore it once, with nothing but the key and a read-only R2 token
 ([docs/restore.md](/backup/restore/)):
 
 ```sh
-# 5. Build the CLI: one file, to keep beside the key.
+# 6. Build the CLI: one file, to keep beside the key.
 cd ../..
 pnpm build
 
@@ -137,7 +146,7 @@ node packages/cli/dist/gateweave-backup.mjs check s3://my-backup/shop latest
 node packages/cli/dist/gateweave-backup.mjs restore s3://my-backup/shop latest --to ./restore
 cd apps/worker
 
-# 6. Into a new database, never the live one.
+# 7. Into a new database, never the live one.
 pnpm exec wrangler d1 create shop-restored
 pnpm exec wrangler d1 execute shop-restored --remote --file ../../restore/database.sql
 ```
@@ -155,7 +164,6 @@ names. Track, Agents and Mail each have one.
 
 ## What it does not do yet
 
-- **KV.** No KV source exists.
 - **A copy outside Cloudflare, unless you set one up.** The code is there and tested: with
   `COPY_TO` naming an S3-compatible bucket at another provider, each run sends that bucket the
   sealed objects it lacks and prunes it by the same retention
@@ -167,10 +175,12 @@ names. Track, Agents and Mail each have one.
 - **A Deploy to Cloudflare button, or a release.** It is deployed with Wrangler from a checkout
   of `main`.
 - **Restores into a live app.** A Durable Object's dump comes back as a file; loading it into an
-  object is the app's to offer. A database goes into a new D1 database.
+  object is the app's to offer. A database goes into a new D1 database, and a KV namespace's keys
+  come back as files, with no write-back into KV.
 - **Very large sources in one run.** A bucket's first backup takes a Workflow step per 100 objects
-  or 256 MB, a restore test of a dump of some 240 MB ran out of memory, and an app's objects are
-  listed in one step. [docs/deploy.md](/backup/deploy/#what-it-cant-do-yet) has the numbers.
+  or 256 MB, a restore test streams the dump but still runs within a Durable Object's limits, and
+  an app's objects are listed in one step.
+  [docs/deploy.md](/backup/deploy/#what-it-cant-do-yet) has the numbers.
 
 ## Project structure
 

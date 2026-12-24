@@ -10,6 +10,69 @@ notes. Publishing a release deploys it.
 
 ## [Unreleased]
 
+## [0.11.0] - 2026-12-24
+
+Alerts and weekly summaries go only to members whose address is verified. The connections page now
+says when a scan did not check a repository's dependencies, instead of saying the scan went well.
+One migration, which a deploy applies: `0019_lockfiles_outcome`.
+
+### Security
+
+- **Alerts and summaries need a verified address.** Alerts about new serious findings and the Monday
+  summary went to every member whose settings asked for them, verified or not. Where sign-up is open,
+  someone could join with another person's address, and Guard would mail that person the workspace's
+  findings. These emails now require `email_verified`, as credential-impact notices already did.
+  **Members who never verified their address stop getting them** until they do.
+  ([#120](https://github.com/gateweavehq/guard/pull/120))
+
+### Fixed
+
+- **A scan that did not check a repository's dependencies says so.** The page said "The last scan went
+  well." when a GitHub repository had no lockfile, or only lockfiles Guard does not read (`yarn.lock`,
+  `bun.lock`, `bun.lockb`, `deno.lock`), or one too large to read, or a file list GitHub cut short. It
+  now says "The last scan ran, but did not check everything:" and names which.
+  ([#119](https://github.com/gateweavehq/guard/pull/119))
+- **`list_findings` names every kind of finding.** The MCP tool's description, and `docs/mcp.md`, now list
+  the API token, DNSSEC, traffic spike and credential-incident kinds, so an assistant can filter by
+  them. ([#121](https://github.com/gateweavehq/guard/pull/121))
+
+### If you run your own
+
+- **Migration `0019_lockfiles_outcome`** adds `connection.lockfiles_outcome`, a nullable text column.
+  `pnpm run deploy` applies it. Connections show the new wording after their next scan.
+- **Before updating:** members with an unverified address stop getting alerts and summaries. To see who
+  that affects, run
+  `SELECT email FROM user WHERE email_verified = 0` on the D1 database. No variable, secret or binding
+  changes.
+
+## [0.10.1] - 2026-12-24
+
+A small release: pages now tell the browser that they use no camera, microphone, location, payment or
+USB, and the script that updates a self-hosted copy handles two more cases. No migration.
+
+### Security
+
+- **Browser features denied on pages.** Every page is sent with
+  `Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()`. Guard uses none
+  of these, so a script that got into a page cannot ask for them.
+  ([#117](https://github.com/gateweavehq/guard/pull/117))
+
+### Fixed
+
+- **Updating a self-hosted copy after diverging tags.** `scripts/update-copy.mjs` merges against the
+  installed release itself, also when that release's tag is not an ancestor of the next one.
+  ([#109](https://github.com/gateweavehq/guard/pull/109))
+- **A manual copy update can be checked before it is committed.** After resolving conflicts,
+  `update-copy.mjs --check-staged <version>` checks offline that the staged update keeps the copy's
+  top-level Worker and D1 settings, refuses duplicate D1 bindings and finds left-over conflict
+  markers. `docs/self-hosting.md` describes the steps. ([#110](https://github.com/gateweavehq/guard/pull/110))
+
+### Changed
+
+- **Dependencies must be 14 days old.** A frozen install refuses any dependency version published
+  less than 14 days earlier, as in the other Gateweave repositories.
+  ([#115](https://github.com/gateweavehq/guard/pull/115), [#108](https://github.com/gateweavehq/guard/pull/108))
+
 ## [0.10.0] - 2026-12-19
 
 Guard now runs two checks of its own next to Cloudflare's Security Insights: account API tokens that

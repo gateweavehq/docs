@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Mail"
   title: "Architecture"
-  version: "v0.6.0"
-  updatedAt: "2026-12-05T00:03:44Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.6.0/docs/architecture.md"
+  version: "v0.8.0"
+  updatedAt: "2026-12-24T02:13:58Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.8.0/docs/architecture.md"
   markdownUrl: "/markdown/mail/architecture.md"
 ---
 How Gateweave Mail is built today, and the shape it is planned to take. This file changes with
@@ -517,8 +517,10 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
       object queues one delivery for each webhook that listens, once per event however often it
       is handed over, and sends them from its own alarm: ten at a time, ten seconds each, claiming
       them first so that a restart retries them. A receiver that answers anything but a 2xx, a
-      redirect too, is tried again after 5 seconds, 5 minutes, 30 minutes, 2, 5 and 10 hours.
-      Deliveries are kept seven days, for the page to show each webhook's latest. No Queue or
+      redirect too, is tried again after 5 seconds, 5 minutes, 30 minutes, 2, 5 and 10 hours:
+      17 hours 35 minutes in all. Deliveries are kept seven days, for the page to show each
+      webhook's latest, and an owner or admin can send a failed one again from there, from its
+      first try, under the same `webhook-id`. No Queue or
       other binding is needed.
     - **Signed per [Standard Webhooks](https://www.standardwebhooks.com)**, as Track's are:
       `webhook-id` (the delivery's id, the same on every retry), `webhook-timestamp`, and

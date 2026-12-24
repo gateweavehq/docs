@@ -206,6 +206,10 @@ pnpm exec wrangler d1 execute my-backup --remote \
 `sent_to` lists where it went; it is empty when nothing is set up. An alert that couldn't go keeps
 its `error`, and the daily check sends it again for three days.
 
+With neither email nor a webhook set up, alerts are kept but go nowhere. Each run then warns, in a
+step called `alerts: nowhere to send` (`wrangler workflows instances describe my-backup latest`)
+and in its log, and so does the daily check. It is a warning: the backups still run.
+
 ### Reporting into Track
 
 Backup can also report into Track's sources and signals: one signal per source and kind for a
@@ -295,7 +299,7 @@ but there. Your own configuration goes at the top level, and you can delete `env
 
 ## What it can't do yet
 
-- D1, an app's Durable Objects, R2 buckets and KV namespaces.
+- Sources other than D1 databases, an app's Durable Objects, R2 buckets and KV namespaces.
 - A bucket's backup takes a Workflow step per 1,000 objects listed and per 100 objects or 256 MB
   read, so the first backup of a bucket of hundreds of thousands of objects takes too many steps
   for one run. Later runs read only what is new.

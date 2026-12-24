@@ -8,6 +8,86 @@ read its entry before updating a self-hosted copy.
 Each version's [GitHub release](https://github.com/gateweavehq/track/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
 
+## [0.57.0] - 2026-12-24
+
+The Overview now also shows what agents are waiting on from each other, and a waiting question
+appears as it was written. Workspace pages open with one request to the server instead of two.
+There is no sync protocol change (it stays at 38), and there are no migrations.
+
+### Added
+
+- **Waiting between agents, on the Overview.** A section under "Needs you" lists every open request
+  that is not addressed to you, the oldest due first: the issue, who asked, who has to answer, since
+  when, and the deadline, in red once it has passed. It shows eight rows and then "Show all". A
+  recipient nobody can name reads as unknown. The section is read-only: the answer is given on the
+  issue, as before. It shows keys, titles and times, never comment bodies.
+  ([#572](https://github.com/gateweavehq/track/pull/572))
+
+### Changed
+
+- **A waiting question is shown as it was written.** On the Overview, a question card leads with the
+  question, with its paragraphs and lists, rendered as comments are. The issue's key and title are a
+  small link above it. A question longer than 1,200 characters starts as a preview with "Show all".
+  ([#569](https://github.com/gateweavehq/track/pull/569))
+- **Workspace and login pages open faster.** A workspace page used to ask the server for the session
+  and then for the workspace, one after the other. It now asks once. The login page asks for the
+  session and the sign-in options at the same time. Nothing is cached, so signing out still takes
+  effect at once. ([#570](https://github.com/gateweavehq/track/pull/570))
+
+## [0.56.0] - 2026-12-24
+
+A new Overview page shows what waits for you, what is in progress, what is in review and what was
+finished in the last day, and you answer a waiting question right there. There is no sync protocol
+change (it stays at 38), and there are no migrations.
+
+### Added
+
+- **An Overview page.** It is first in the sidebar and in the command palette. "Needs you" lists the
+  comments that ask you for an answer nobody has given yet, with the ones due first at the top. Below
+  it are the issues in progress with their last activity, the open pull requests without drafts, and
+  the issues finished in the last 24 hours. An issue without a change or comment for three days is
+  marked as quiet. If the list of questions cannot be checked, the page says so and does not claim
+  that nothing waits. ([#567](https://github.com/gateweavehq/track/pull/567))
+- **Answer a waiting question from the Overview.** The answer is an ordinary comment on the issue that
+  also names the question, so the request closes for everyone and the agent that asked sees it. A
+  comment written in the issue's own box still does not close a request.
+  ([#567](https://github.com/gateweavehq/track/pull/567))
+
+## [0.55.5] - 2026-12-24
+
+Members who already have an account are no longer told to ask for an invitation, pages send a
+Permissions-Policy header, and pnpm moves past a critical advisory. There is no sync protocol change
+(it stays at 38), and there are no migrations.
+
+### Fixed
+
+- **Members can sign in without being told they need an invitation.** On a server that takes new
+  accounts by invitation, the sign-in page told everyone, members too, to ask whoever runs it for an
+  invitation. It now says that members need no new invitation. A refused sign-in points to the
+  GitHub account linked to Track and to a Track password reset for the address you typed, kept out
+  of the address bar, and the forgot-password page names Track and can be tried again safely. Who
+  may register is unchanged. ([#554](https://github.com/gateweavehq/track/pull/554))
+
+### Security
+
+- **HTML pages and the request form send a Permissions-Policy header.** It turns off the camera,
+  the microphone, location, payments and USB, none of which Track uses, so a script that got into a
+  page cannot ask for them. ([#564](https://github.com/gateweavehq/track/pull/564),
+  [#565](https://github.com/gateweavehq/track/pull/565))
+- **pnpm 12.28.0.** pnpm 12.4.2 carries the critical advisory GHSA-jg5c-8mvg-5wph. `packageManager`
+  now names 12.28.0, so Corepack uses it when you build a self-hosted copy.
+  ([#560](https://github.com/gateweavehq/track/pull/560))
+
+### Changed
+
+- **Dependency versions must be at least 14 days old.** `pnpm-workspace.yaml` sets
+  `minimumReleaseAge` to 14 days, so a frozen install refuses a lockfile with a younger version. A
+  named set of trusted tools (TypeScript, wrangler, miniflare, workerd, the Vitest plugin,
+  workers-types, Vitest and pnpm) may follow their latest release.
+  ([#551](https://github.com/gateweavehq/track/pull/551),
+  [#562](https://github.com/gateweavehq/track/pull/562),
+  [#553](https://github.com/gateweavehq/track/pull/553))
+
 ## [0.55.4] - 2026-12-19
 
 The GitHub import reads its pages more carefully. There is no sync protocol change (it stays at 38), and there are no migrations.

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave ID"
   title: "Self-hosting"
-  version: "v0.17.1"
-  updatedAt: "2026-12-03T10:05:29Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.17.1/docs/self-hosting.md"
+  version: "v0.18.0"
+  updatedAt: "2026-12-24T00:21:37Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.18.0/docs/self-hosting.md"
   markdownUrl: "/markdown/id/self-hosting.md"
 ---
 Gateweave ID runs on your own Cloudflare account as one Worker, with a D1 database for accounts, a Durable
@@ -199,6 +199,7 @@ Turnstile was off.
 | ----------------------------- | ------------------------------------------------------------------------------------------------ |
 | `BETTER_AUTH_SECRET`          | Signs sessions. Required.                                                                        |
 | `BETTER_AUTH_URL`             | The address people use, such as `https://id.example.com`. See below.                             |
+| `PASSKEY_HANDLE_SECRET`       | Keys the user handle for passkey registration and in-place confirmation.                         |
 | `OIDC_PAIRWISE_SECRET`        | With `BETTER_AUTH_URL`, turns on the OpenID Connect provider. See below.                         |
 | `EMAIL_FROM`                  | Turns on email, such as `Gateweave ID <id@example.com>`.                                         |
 | `GITHUB_CLIENT_ID`            | Turns on "Continue with GitHub", with `GITHUB_CLIENT_SECRET`.                                    |
@@ -241,6 +242,12 @@ because each passkey is bound to the address for good.
    ```
 
 `https://id.example.com/.well-known/openid-configuration` then answers, with your address as the issuer.
+
+Without `PASSKEY_HANDLE_SECRET`, the account page offers no way to add a passkey, and a passkey cannot confirm a
+change in place. Passkeys made earlier still sign their owners in. For passkey registration, generate a separate `PASSKEY_HANDLE_SECRET` from at least 32 random bytes
+encoded as base64url. Save it in your password manager and run `pnpm wrangler secret put PASSKEY_HANDLE_SECRET`.
+If it is already set, keep the existing value. After rotation, earlier passkeys still sign in, but must be
+re-enrolled for in-place confirmation.
 
 ### Connecting apps
 

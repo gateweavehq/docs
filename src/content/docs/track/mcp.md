@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Track"
   title: "MCP reference"
-  version: "v0.55.4"
+  version: "v0.57.0"
   updatedAt: "2026-12-18T03:41:55Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.55.4/docs/mcp.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.57.0/docs/mcp.md"
   markdownUrl: "/markdown/track/mcp.md"
 ---
 Track is an [MCP](https://modelcontextprotocol.io) server. An agent connects to `/mcp`, works

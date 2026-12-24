@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/README.md"
 source:
   product: "Gateweave ID"
   title: "Gateweave ID"
-  version: "v0.17.1"
-  updatedAt: "2026-12-01T22:52:32Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.17.1/README.md"
+  version: "v0.18.0"
+  updatedAt: "2026-12-19T06:10:44Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.18.0/README.md"
   markdownUrl: "/markdown/id/index.md"
 ---
 <p align="center">
@@ -41,7 +41,7 @@ that run on Cloudflare, next to [Gateweave Track](https://github.com/gateweavehq
 > **Status: early.** It is not certified. The OpenID conformance suite's Basic OP and Config OP plans
 > pass, and [docs/conformance.md](/id/conformance/) says what differs and why, so check that it does
 > what you need before you rely on it. [docs/architecture.md](/id/architecture/) describes what it is
-> being built to be, including what is decided and what is still unproven.
+> being built to be, including what is decided and what is still unproven. Interfaces may still change between releases.
 
 ## What works today
 
@@ -89,7 +89,7 @@ with the callback URL `http://localhost:4730/api/auth/callback/github`, then unc
 `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.dev.vars`.
 
 `pnpm verify` runs everything CI does: lint, types, tests and a build. See
-[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.17.1/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.17.1/AGENTS.md) for how the code is organized and
+[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.18.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.18.0/AGENTS.md) for how the code is organized and
 what must never break.
 
 ## Running your own
@@ -109,6 +109,6 @@ Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.c
 
 ## License
 
-[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.17.1/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.17.1/CLA.md) once, which covers every Gateweave project.
-Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.17.1/THIRD_PARTY_NOTICES.md). Report security
-problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.17.1/SECURITY.md) describes.
+[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.18.0/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.18.0/CLA.md) once, which covers every Gateweave project.
+Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.18.0/THIRD_PARTY_NOTICES.md). Report security
+problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.18.0/SECURITY.md) describes.
