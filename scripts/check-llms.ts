@@ -114,7 +114,7 @@ function checkHomeMarkdown(file: string) {
 		"## For AI agents",
 		"**View as Markdown** and **Copy as Markdown**",
 		"page-specific **Copy prompt** action.",
-		"Track, Mail and Guard have MCP servers",
+		"Track, Agents, Mail and Guard have MCP servers",
 	]) {
 		if (!markdown.includes(content)) problems.push(`/index.md: missing content ${content}`);
 	}
