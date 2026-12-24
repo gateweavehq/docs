@@ -32,6 +32,7 @@
 		"test:node": "vitest run && node scripts/run-standalone.mjs node",
 		"test:built": "node scripts/check-llms.ts && node scripts/check-agent-skill.ts && node scripts/check-tables.ts",
 		"verify": "bun run check && bun run test:node && bun run test && bun run build && bun run test:built",
+		"repair:lock": "node scripts/repair-lock.mjs",
 		"audit:dependencies": "node scripts/check-dependency-audit.mjs"
 	},
 	"dependencies": {

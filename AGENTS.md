@@ -87,6 +87,11 @@ and changes many files; do not run it as part of an unrelated change.
   request. Only `trustedDependencies` (esbuild, sharp, workerd) may run install scripts.
   `bun run test` and `bun run test:node` run the same Vitest suites and the same
   `scripts/*.node-test.mjs` files, under Bun and under Node.
+- Dependabot's updates drop the fields of `bun.lock` that choose the right Linux binary, and
+  `scripts/install-policy.node-test.mjs` fails on them. Start a branch from the latest `main` and
+  run `bun run repair:lock <number>` with the pull request's number. It makes the lock again from
+  `main`'s and stops at a version or hash that neither the pull request nor `main` has. Open the
+  result as a pull request of its own.
 - `overrides` in `package.json` keep transitive dependencies on patched versions:
   `ws` 8.23.0 for GHSA-37g9-w4hg-h9qr; `domutils` 4.1.2 under `css-select`, because css-select 6
   asks for domutils 3 and the fix for GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr is only in 4.1;

@@ -15,6 +15,7 @@ for (const required of [
 	"./scripts/check-dependency-audit.node-test.mjs",
 	"./scripts/dependabot-policy.node-test.mjs",
 	"./scripts/install-policy.node-test.mjs",
+	"./scripts/repair-lock.node-test.mjs",
 	"./scripts/test-files.node-test.mjs",
 ]) {
 	if (!files.includes(required)) throw new Error(`${required} is missing`);
