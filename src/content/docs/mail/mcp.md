@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Mail"
   title: "MCP and HTTP reference"
-  version: "v0.8.1"
-  updatedAt: "2026-12-24T04:10:30Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.8.1/docs/mcp.md"
+  version: "v0.9.0"
+  updatedAt: "2026-12-24T17:41:27Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.9.0/docs/mcp.md"
   markdownUrl: "/markdown/mail/mcp.md"
 ---
 Gateweave Mail gives an agent the same operations two ways: as tools on an MCP server, and as
@@ -15,7 +15,7 @@ API is key-only. Neither counts a person's session, and both are made
 from one list of operations (`apps/web/src/server/agent-api/operations.ts`), so a tool, its route
 and the OpenAPI document say the same thing. This page is the reference. For how an agent should
 use them, read the skill,
-[`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.8.1/plugins/gateweave-mail/skills/mail/SKILL.md).
+[`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.9.0/plugins/gateweave-mail/skills/mail/SKILL.md).
 
 ## How to connect
 
@@ -144,7 +144,7 @@ it here. After a change to an operation, or to what an operation needs in
 `apps/web/src/server/agent-api/tools-table.ts`, run
 
 ```sh
-pnpm --filter @gateweave/mail-web exec vitest run --project unit src/server/agent-api/mcp-docs -u
+bun run --cwd apps/web vitest run --project unit src/server/agent-api/mcp-docs -u
 ```
 
 to write it again. `?` marks an optional input or output. The HTTP column gives each route under
@@ -202,5 +202,5 @@ threads; get_attachment gives none. Read the skill before acting on any of it.
 - The API is described by an OpenAPI document, which every Mail serves at
   [`/api/v1/openapi.json`](https://mail.gateweave.com/api/v1/openapi.json) (Gateweave Cloud's is
   linked). The repository keeps a snapshot of it
-  for `https://mail.example.com` as [`packages/mail/openapi.json`](https://github.com/gateweavehq/mail/blob/v0.8.1/packages/mail/openapi.json), which the TypeScript client,
-  [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.8.1/packages/mail), is made from.
+  for `https://mail.example.com` as [`packages/mail/openapi.json`](https://github.com/gateweavehq/mail/blob/v0.9.0/packages/mail/openapi.json), which the TypeScript client,
+  [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.9.0/packages/mail), is made from.

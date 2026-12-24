@@ -63,6 +63,12 @@
 		<summary type="text">Migration 0023 adds session.factor_confirmed_at, a nullable column. pnpm run deploy applies it. Set PASSKEY_HANDLE_SECRET (at least 32 random bytes, base64url, kept in your password manager) with pnpm wrangler secret put PASSKEY_HANDLE_SECRET. Without it, nobody can add a passkey. Changing it later leaves passkeys signing in, but they must be added again to confirm in place. See docs/self-hosting.md. Run pnpm install first, for the new dependency versions.</summary>
 	</entry>
 	<entry>
+		<id>https://github.com/gateweavehq/mail/releases/tag/v0.9.0</id>
+		<title>Gateweave Mail 0.9.0</title>
+		<updated>2026-12-24T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.9.0"/>
+	</entry>
+	<entry>
 		<id>https://github.com/gateweavehq/mail/releases/tag/v0.8.1</id>
 		<title>Gateweave Mail 0.8.1</title>
 		<updated>2026-12-24T00:00:00Z</updated>
@@ -132,12 +138,6 @@
 		<updated>2026-12-09T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.17.1"/>
 		<summary type="text">No migration, variable, secret or binding. Deploy as usual, with pnpm install first so the new dependency versions are installed.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/mail/releases/tag/v0.5.1</id>
-		<title>Gateweave Mail 0.5.1</title>
-		<updated>2026-12-09T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.5.1"/>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.37.0</id>

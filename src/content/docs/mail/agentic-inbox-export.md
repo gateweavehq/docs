@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/agentic-inbox-expor
 source:
   product: "Gateweave Mail"
   title: "Agentic Inbox source export"
-  version: "v0.8.1"
-  updatedAt: "2026-12-13T07:52:54Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.8.1/docs/agentic-inbox-export.md"
+  version: "v0.9.0"
+  updatedAt: "2026-12-24T21:08:02Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.9.0/docs/agentic-inbox-export.md"
   markdownUrl: "/markdown/mail/agentic-inbox-export.md"
 ---
 Use the standalone Node 24 exporter to make an encrypted source archive from an existing authorized Cloudflare Agentic Inbox session. The source stays live during the export. You can verify the archive offline before preparing the destination and switching mail delivery.
@@ -30,6 +30,21 @@ node scripts/agentic-inbox/cli.mjs verify --input ./source-archive.enc.json --pr
 Preflight reports how many mailboxes, folders, and eligible messages it found. Export skips the `draft` folder and folders named Drafts, checks every folder-filtered page and attachment, and creates a new encrypted file. Verify decrypts in memory and reports aggregate counts and declared-size discrepancies. Keep the archive and private key under your own access controls.
 
 Each source response has a 25 MiB limit and the archive has a 256 MiB limit. A larger source needs a separate export plan. Keep the original service active until you have verified the destination and its mail delivery.
+
+## Import from Settings
+
+An owner or admin can import the archive in the browser instead of with the commands below. In
+Mail, open **Settings**, then **Import mail**, and choose the archive and its private key in PKCS #8
+PEM form (convert an older `BEGIN RSA PRIVATE KEY` file with
+`openssl pkcs8 -topk8 -nocrypt -in old.pem -out new.pem`). The page decrypts the archive with Web
+Crypto and sends neither the archive nor the key anywhere. For each archived address it picks the
+mailbox the server accepts: the one holding that exact address, or else the only mailbox named
+like its local part. It shows each mailbox's messages, folders, files and size against the limits
+below before anything is written. Importing posts the same history bodies as `apply-import`,
+byte for byte, then reads each one back. Running it again after a fault skips the mailboxes that
+already hold exactly that history. A mailbox that holds a different history is replaced only when
+its box is ticked. The prerequisites are the same as for the commands: a proved domain and the
+destination mailboxes, made through the normal Mail UI.
 
 ## Plan and apply an archive import
 

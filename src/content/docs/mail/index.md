@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/README.md"
 source:
   product: "Gateweave Mail"
   title: "Gateweave Mail"
-  version: "v0.8.1"
-  updatedAt: "2026-12-24T07:25:11Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.8.1/README.md"
+  version: "v0.9.0"
+  updatedAt: "2026-12-24T17:41:27Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.9.0/README.md"
   markdownUrl: "/markdown/mail/index.md"
 ---
 <p align="center">
@@ -142,12 +142,12 @@ workspace and copies its key, which is shown once. Then:
   environment variable, so it is never in the repository.
 - **Any other MCP client without OAuth:** point it at `https://mail.example.com/mcp` with the
   header `Authorization: Bearer <key>`, and give it the skill,
-  [`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.8.1/plugins/gateweave-mail/skills/mail/SKILL.md),
+  [`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.9.0/plugins/gateweave-mail/skills/mail/SKILL.md),
   which is plain Markdown.
-- **Code of your own:** [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.8.1/packages/mail) is a TypeScript client with a method
+- **Code of your own:** [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.9.0/packages/mail) is a TypeScript client with a method
   for each route, typed from the API's document, a check of a webhook's signature, and a command
   line, `gateweave-mail`, that waits for a sign-in code or sends a message from a script or a CI
-  job. It isn't on npm yet: [its README](https://github.com/gateweavehq/mail/blob/v0.8.1/packages/mail#readme) says how to install a release from
+  job. It isn't on npm yet: [its README](https://github.com/gateweavehq/mail/blob/v0.9.0/packages/mail#readme) says how to install a release from
   `pkg.gateweave.com`. Or call the REST API at `https://mail.example.com/api/v1` with the same
   pasted-key header; `/api/v1` stays key-only and `/api/v1/openapi.json` describes it.
 
@@ -170,13 +170,13 @@ Cloudflare Workers, Durable Objects, D1 and R2 · TypeScript 7 · Vitest · Biom
 
 ## Getting started
 
-Requirements: Node.js 24 (22+ works) and pnpm 12.
+Requirements: Node.js 24 (22+ works) and Bun 1.5.
 
 ```sh
-pnpm install
-pnpm doctor      # checks your toolchain and setup, and explains how to fix anything missing
-pnpm dev:setup   # creates .dev.vars with a random secret, migrates the local database
-pnpm dev         # http://localhost:4750
+bun install
+bun run doctor      # checks your toolchain and setup, and explains how to fix anything missing
+bun run dev:setup   # creates .dev.vars with a random secret, migrates the local database
+bun run dev         # http://localhost:4750
 ```
 
 Sign up with any email and password, then create a workspace. To enable "Sign in with GitHub" or
@@ -184,17 +184,17 @@ a provider such as Gateweave ID, uncomment and fill in its keys in `.dev.vars`.
 
 ## Scripts
 
-| Command          | What it does                                             |
-| ---------------- | -------------------------------------------------------- |
-| `pnpm dev`       | Run the app locally with Workers, D1 and Durable Objects |
-| `pnpm doctor`    | Check the local toolchain and setup                      |
-| `pnpm check`     | Lint and format check (Biome)                            |
-| `pnpm format`    | Apply formatting and safe lint fixes                     |
-| `pnpm typecheck` | Type-check the app                                       |
-| `pnpm test`      | Run the test suites                                      |
-| `pnpm test:e2e`  | Build, then run the browser tests (Playwright)           |
-| `pnpm build`     | Production build                                         |
-| `pnpm verify`    | Everything CI runs: check, typecheck, test and build     |
+| Command             | What it does                                             |
+| ------------------- | -------------------------------------------------------- |
+| `bun run dev`       | Run the app locally with Workers, D1 and Durable Objects |
+| `bun run doctor`    | Check the local toolchain and setup                      |
+| `bun run check`     | Lint and format check (Biome)                            |
+| `bun run format`    | Apply formatting and safe lint fixes                     |
+| `bun run typecheck` | Type-check the app                                       |
+| `bun run test`      | Run the test suites                                      |
+| `bun run test:e2e`  | Build, then run the browser tests (Playwright)           |
+| `bun run build`     | Production build                                         |
+| `bun run verify`    | Everything CI runs: check, typecheck, test and build     |
 
 ## Self-hosting
 
@@ -206,8 +206,8 @@ your Cloudflare account; every push to your copy deploys again. The
 the command line:
 
 ```sh
-pnpm wrangler login
-pnpm run deploy    # builds, applies D1 migrations, deploys
+bun run wrangler login
+bun run deploy    # builds, applies D1 migrations, deploys
 ```
 
 You need a Cloudflare account with the Workers Paid plan: a password sign-in takes more CPU than
@@ -233,17 +233,17 @@ Read [docs/architecture.md](/mail/architecture/) for how it is built, and
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/mail/blob/v0.8.1/CONTRIBUTING.md) and our
-[Code of Conduct](https://github.com/gateweavehq/mail/blob/v0.8.1/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
-[AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.8.1/AGENTS.md). Report security issues privately, as described in
-[SECURITY.md](https://github.com/gateweavehq/mail/blob/v0.8.1/SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/mail/blob/v0.9.0/CONTRIBUTING.md) and our
+[Code of Conduct](https://github.com/gateweavehq/mail/blob/v0.9.0/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
+[AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.9.0/AGENTS.md). Report security issues privately, as described in
+[SECURITY.md](https://github.com/gateweavehq/mail/blob/v0.9.0/SECURITY.md).
 
 ## License
 
 Copyright © 2026 Yiğit Tanrıverdi.
 
-Gateweave Mail is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/mail/blob/v0.8.1/LICENSE). You can
+Gateweave Mail is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/mail/blob/v0.9.0/LICENSE). You can
 self-host, use and modify Mail freely. If you run a modified version as a network service, you must
 make your changes available to its users under the same license.
 
-Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/mail/blob/v0.8.1/CLA.md).
+Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/mail/blob/v0.9.0/CLA.md).

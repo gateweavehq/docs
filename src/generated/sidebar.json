@@ -304,6 +304,10 @@
 					{
 						"label": "Agentic Inbox source export",
 						"slug": "mail/agentic-inbox-export"
+					},
+					{
+						"label": "Working with Bun",
+						"slug": "mail/bun"
 					}
 				]
 			},
