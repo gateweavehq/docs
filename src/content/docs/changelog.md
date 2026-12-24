@@ -8,11 +8,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Track
 
+- 2026-12-24 · [v0.58.0](https://github.com/gateweavehq/track/releases/tag/v0.58.0)
 - 2026-12-24 · [v0.57.1](https://github.com/gateweavehq/track/releases/tag/v0.57.1)
 - 2026-12-24 · [v0.57.0](https://github.com/gateweavehq/track/releases/tag/v0.57.0)
 - 2026-12-24 · [v0.56.0](https://github.com/gateweavehq/track/releases/tag/v0.56.0)
 - 2026-12-24 · [v0.55.5](https://github.com/gateweavehq/track/releases/tag/v0.55.5)
-- 2026-12-19 · [v0.55.4](https://github.com/gateweavehq/track/releases/tag/v0.55.4)
 
 [Full Gateweave Track changelog](/track/changelog/)
 
@@ -92,6 +92,24 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Guard
 
+- 2026-12-24 · [v0.13.0](https://github.com/gateweavehq/guard/releases/tag/v0.13.0)
+
+  - Install [Bun](https://bun.com/docs/installation) 1.5 if you deploy from the command line, then run
+    `bun install` and `bun run deploy`. The first `bun install` replaces what pnpm put in
+    `node_modules`.
+  - There is no migration, and no new variable, secret or binding, so you can go back to 0.12.0 without
+    losing anything.
+  - If you take Dependabot's pull requests: it leaves entries out of `bun.lock`. `bun run repair:lock <PR>`
+    makes the lock again. ([#135](https://github.com/gateweavehq/guard/pull/135),
+    [#136](https://github.com/gateweavehq/guard/pull/136),
+    [#138](https://github.com/gateweavehq/guard/pull/138))
+
+- 2026-12-24 · [v0.12.0](https://github.com/gateweavehq/guard/releases/tag/v0.12.0)
+
+  - No migration, variable, secret or binding changes. Update as usual.
+  - **Repositories that already use Bun can get new findings** at their next scan, within a day or on
+    "Scan now", and the alerts that go with critical and high ones.
+
 - 2026-12-24 · [v0.11.0](https://github.com/gateweavehq/guard/releases/tag/v0.11.0)
 
   - **Migration `0019_lockfiles_outcome`** adds `connection.lockfiles_outcome`, a nullable text column.
@@ -108,13 +126,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     It is additive and needs no backfill.
   - To turn on the new checks for a self-hosted copy, add the two optional read permissions to the
     Cloudflare token; `docs/self-hosting.md` lists them.
-
-- 2026-12-18 · [v0.9.0](https://github.com/gateweavehq/guard/releases/tag/v0.9.0)
-- 2026-12-12 · [v0.8.1](https://github.com/gateweavehq/guard/releases/tag/v0.8.1)
-
-  - No migration, variable or secret. Deploy as usual, with `pnpm install` first so the new
-    dependency versions are installed.
-  - Nothing in the diff adds or renames a binding, a variable or a secret.
 
 [Full Gateweave Guard changelog](/guard/changelog/)
 

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Guard"
   title: "MCP"
-  version: "v0.11.0"
-  updatedAt: "2026-12-24T00:31:50Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.11.0/docs/mcp.md"
+  version: "v0.13.0"
+  updatedAt: "2026-12-24T16:59:16Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.13.0/docs/mcp.md"
   markdownUrl: "/markdown/guard/mcp.md"
 ---
 Guard has an MCP server, so an AI assistant can ask what is wrong in your Cloudflare account and
@@ -21,7 +21,7 @@ built, see "MCP" in [architecture.md](/guard/architecture/).
 - Gateweave Cloud: `https://guard.gateweave.com/mcp`
 - A self-hosted copy: `https://<your-guard>/mcp`. It needs `BETTER_AUTH_URL` set to your public
   address, because the sign-in an assistant does is bound to it: without that, `/mcp` answers 404.
-  Apply the migrations too (`pnpm run deploy` does), since they add the tables for the sign-in.
+  Apply the migrations too (`bun run deploy` does), since they add the tables for the sign-in.
   See [self-hosting.md](/guard/self-hosting/).
 
 ### Sign-in
@@ -82,7 +82,7 @@ The table is written from the server's own `tools/list`, not by hand. A test
 tool, run:
 
 ```sh
-UPDATE_MCP_DOCS=1 pnpm --filter @gateweave/guard-web exec vitest run --project unit src/server/mcp/docs.test.ts
+UPDATE_MCP_DOCS=1 bun run --cwd apps/web vitest run --project unit src/server/mcp/docs.test.ts
 ```
 
 <!-- mcp-tools:start -->

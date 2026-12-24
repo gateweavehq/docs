@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Track"
   title: "Architecture"
-  version: "v0.57.1"
+  version: "v0.58.0"
   updatedAt: "2026-12-03T07:12:30Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.57.1/docs/architecture.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.58.0/docs/architecture.md"
   markdownUrl: "/markdown/track/architecture.md"
 ---
 Gateweave Track is a realtime issue tracker that runs entirely on Cloudflare's developer platform.

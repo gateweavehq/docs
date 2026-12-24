@@ -10,6 +10,80 @@ notes. Publishing a release deploys it.
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-12-24
+
+**Before you update a copy that Workers Builds deploys:** this release builds with Bun. If the build
+command under the Worker's Settings › Build starts with `pnpm`, change it to `npm run build` and the
+deploy command to `npm run deploy` first. Both also work with the release you run now. Otherwise the
+build stops and your copy keeps its old version. See
+[Updating](/guard/self-hosting/#updating).
+
+Guard is now installed and run with Bun 1.5 instead of pnpm. A finding filed in Track keeps its issue
+when a repository changes its package manager.
+
+### Changed
+
+- **Built with Bun.** `bun install` and `bun run deploy` take the place of `pnpm install` and
+  `pnpm run deploy`, and `bun run wrangler` that of `pnpm wrangler`. Node.js stays: Wrangler, the
+  build and the tests run on it. A new version of a package still has to be 14 days old before an
+  install takes it. See [docs/bun.md](/guard/bun/).
+  ([#128](https://github.com/gateweavehq/guard/pull/128))
+- **Dependencies:** Wrangler 4.173.0 and Miniflare 5.20261208.0, which build, deploy and test Guard.
+  ([#134](https://github.com/gateweavehq/guard/pull/134))
+
+### Fixed
+
+- **A Track issue stays with its finding when the lockfile changes.** After a move from npm or pnpm
+  to Bun, a finding that someone had filed in Track came back as a new finding without its issue, and
+  filing it again made a second one. The new finding now takes over the issue, who filed it and
+  whether a fix was asked for, under the same conditions as a dismissal in 0.12.0. Findings that
+  reach Track as events still clear under the old lockfile and open under the new one.
+  ([#133](https://github.com/gateweavehq/guard/pull/133))
+- **An update no longer stops at `CHANGELOG.md`.** When a copy made with the Deploy button conflicts
+  in that file, the update script takes the release's version and goes on. Conflicts in other files
+  still stop it. ([#137](https://github.com/gateweavehq/guard/pull/137))
+
+### If you run your own
+
+- Install [Bun](https://bun.com/docs/installation) 1.5 if you deploy from the command line, then run
+  `bun install` and `bun run deploy`. The first `bun install` replaces what pnpm put in
+  `node_modules`.
+- There is no migration, and no new variable, secret or binding, so you can go back to 0.12.0 without
+  losing anything.
+- If you take Dependabot's pull requests: it leaves entries out of `bun.lock`. `bun run repair:lock <PR>`
+  makes the lock again. ([#135](https://github.com/gateweavehq/guard/pull/135),
+  [#136](https://github.com/gateweavehq/guard/pull/136),
+  [#138](https://github.com/gateweavehq/guard/pull/138))
+
+## [0.12.0] - 2026-12-24
+
+Repositories that use Bun are checked for vulnerable packages, and a finding you dismissed stays
+dismissed when a repository changes its package manager. No migration.
+
+### Added
+
+- **Guard reads `bun.lock`.** The packages in it are checked against OSV as those in
+  `package-lock.json`, `npm-shrinkwrap.json` and `pnpm-lock.yaml` are. Until now a repository on Bun
+  was not checked. Guard reads lockfile versions 0 to 3, up to the one Bun 1.5 writes.
+  **Not covered:** `bun.lockb`, the binary file from before Bun 1.2, and packages that come from git, a
+  tarball address or a local folder. The connections page says when a repository has a lockfile that
+  Guard did not read. ([#129](https://github.com/gateweavehq/guard/pull/129))
+
+### Fixed
+
+- **A dismissal stays when the lockfile changes.** A finding belongs to one lockfile, so after a move
+  from npm or pnpm to Bun the same problem came back as a new, open finding. The new finding now takes
+  over the dismissal with its reason, when the old lockfile is gone and the new one is in the same
+  folder. While both files are there, each is judged on its own. A finding that was filed in Track and
+  not dismissed is still a new finding after the move.
+  ([#130](https://github.com/gateweavehq/guard/pull/130))
+
+### If you run your own
+
+- No migration, variable, secret or binding changes. Update as usual.
+- **Repositories that already use Bun can get new findings** at their next scan, within a day or on
+  "Scan now", and the alerts that go with critical and high ones.
+
 ## [0.11.0] - 2026-12-24
 
 Alerts and weekly summaries go only to members whose address is verified. The connections page now

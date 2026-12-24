@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Restoring"
   version: "main"
-  updatedAt: "2026-11-29T17:37:09Z"
+  updatedAt: "2026-12-24T17:11:11Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/restore.md"
   markdownUrl: "/markdown/backup/restore.md"
 ---
@@ -26,8 +26,8 @@ sources are an app's D1 database (`shop`), its Durable Objects (`shop-carts`) an
 It is one file that runs on Node.js 22.13 or later. At the root of a checkout:
 
 ```sh
-pnpm install
-pnpm build
+bun install
+bun run build
 node packages/cli/dist/gateweave-backup.mjs --help
 ```
 

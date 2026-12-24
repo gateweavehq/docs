@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Guard"
   title: "Architecture"
-  version: "v0.11.0"
-  updatedAt: "2026-12-19T00:52:17Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.11.0/docs/architecture.md"
+  version: "v0.13.0"
+  updatedAt: "2026-12-24T17:53:47Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.13.0/docs/architecture.md"
   markdownUrl: "/markdown/guard/architecture.md"
 ---
 How Gateweave Guard is built today, and the shape it is planned to take. This file changes with
@@ -106,7 +106,10 @@ Findings screens, and the schemas both agree on are in `apps/web/src/lib/connect
   an open one that is no longer present is **resolved**. What a scan could not see does not count as
   gone: a lockfile Guard cannot read or that is too large keeps its findings as they are, and so does
   a repository GitHub listed only in part. **A dismissed finding stays dismissed whatever a scan
-  sees**, until an admin un-dismisses it, and so is kept up to date underneath. A scan that fails
+  sees**, until an admin un-dismisses it, and so is kept up to date underneath. When a lockfile is
+  gone and another in its folder has the same package and advisory, as after a change of package
+  manager, the new finding takes over the dismissal and the Track issue it was filed as
+  (`movedFrom`). A scan that fails
   changes no finding, and records its kind on the connection (`unauthorized`, `forbidden` and
   `not_found` mean it needs attention, and the page says what to fix; `rate_limited` and
   `unavailable` are tried again within the hour; `unreadable` means the stored token no longer

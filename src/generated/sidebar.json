@@ -353,6 +353,10 @@
 					{
 						"label": "Self-hosting",
 						"slug": "guard/self-hosting"
+					},
+					{
+						"label": "Working with Bun",
+						"slug": "guard/bun"
 					}
 				]
 			},
@@ -406,6 +410,10 @@
 					{
 						"label": "Backing up an app's Durable Objects",
 						"slug": "backup/app-entrypoint"
+					},
+					{
+						"label": "Working with Bun",
+						"slug": "backup/bun"
 					}
 				]
 			},
