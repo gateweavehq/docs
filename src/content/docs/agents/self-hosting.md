@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Agents"
   title: "Self-hosting"
-  version: "v0.40.0"
+  version: "v0.41.0"
   updatedAt: "2026-12-24T20:55:50Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.40.0/docs/self-hosting.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.0/docs/self-hosting.md"
   markdownUrl: "/markdown/agents/self-hosting.md"
 ---
 Agents runs on your own Cloudflare account as one Worker. It uses:

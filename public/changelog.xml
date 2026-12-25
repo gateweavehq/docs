@@ -13,6 +13,12 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.59.1"/>
 	</entry>
 	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.41.0</id>
+		<title>Gateweave Agents 0.41.0</title>
+		<updated>2026-12-25T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.41.0"/>
+	</entry>
+	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.0</id>
 		<title>Gateweave ID 0.20.0</title>
 		<updated>2026-12-25T00:00:00Z</updated>
@@ -159,11 +165,5 @@
 		<updated>2026-12-09T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.17.1"/>
 		<summary type="text">No migration, variable, secret or binding. Deploy as usual, with pnpm install first so the new dependency versions are installed.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.37.0</id>
-		<title>Gateweave Agents 0.37.0</title>
-		<updated>2026-12-05T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.37.0"/>
 	</entry>
 </feed>

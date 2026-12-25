@@ -26,11 +26,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Agents
 
+- 2026-12-25 · [v0.41.0](https://github.com/gateweavehq/agents/releases/tag/v0.41.0)
 - 2026-12-24 · [v0.40.0](https://github.com/gateweavehq/agents/releases/tag/v0.40.0)
 - 2026-12-24 · [v0.39.1](https://github.com/gateweavehq/agents/releases/tag/v0.39.1)
 - 2026-12-24 · [v0.39.0](https://github.com/gateweavehq/agents/releases/tag/v0.39.0)
 - 2026-12-10 · [v0.38.0](https://github.com/gateweavehq/agents/releases/tag/v0.38.0)
-- 2026-12-05 · [v0.37.0](https://github.com/gateweavehq/agents/releases/tag/v0.37.0)
 
 [Full Gateweave Agents changelog](/agents/changelog/)
 

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Agents"
   title: "Architecture"
-  version: "v0.40.0"
+  version: "v0.41.0"
   updatedAt: "2026-12-24T17:54:45Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.40.0/docs/architecture.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.0/docs/architecture.md"
   markdownUrl: "/markdown/agents/architecture.md"
 ---
 How Gateweave Agents is built today. [spec.md](/agents/spec/) describes where it is going; this file
