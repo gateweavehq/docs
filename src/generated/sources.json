@@ -11,7 +11,7 @@
 		"name": "Gateweave Agents",
 		"summary": "See which coding agents work in which repositories, share their setups, run your own agents and keep a wiki of each repository.",
 		"repo": "gateweavehq/agents",
-		"version": "v0.41.0"
+		"version": "v0.41.1"
 	},
 	{
 		"key": "id",
@@ -25,7 +25,7 @@
 		"name": "Gateweave Mail",
 		"summary": "Mailboxes for people and AI agents on one Cloudflare Worker. Early: Gateweave Cloud takes new accounts by invitation, with a waitlist at gateweave.com/waitlist.",
 		"repo": "gateweavehq/mail",
-		"version": "v0.11.0"
+		"version": "v0.12.0"
 	},
 	{
 		"key": "guard",

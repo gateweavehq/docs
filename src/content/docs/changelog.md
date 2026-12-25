@@ -26,11 +26,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Agents
 
+- 2026-12-25 · [v0.41.1](https://github.com/gateweavehq/agents/releases/tag/v0.41.1)
 - 2026-12-25 · [v0.41.0](https://github.com/gateweavehq/agents/releases/tag/v0.41.0)
 - 2026-12-24 · [v0.40.0](https://github.com/gateweavehq/agents/releases/tag/v0.40.0)
 - 2026-12-24 · [v0.39.1](https://github.com/gateweavehq/agents/releases/tag/v0.39.1)
 - 2026-12-24 · [v0.39.0](https://github.com/gateweavehq/agents/releases/tag/v0.39.0)
-- 2026-12-10 · [v0.38.0](https://github.com/gateweavehq/agents/releases/tag/v0.38.0)
 
 [Full Gateweave Agents changelog](/agents/changelog/)
 
@@ -75,11 +75,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Mail
 
+- 2026-12-25 · [v0.12.0](https://github.com/gateweavehq/mail/releases/tag/v0.12.0)
 - 2026-12-25 · [v0.11.0](https://github.com/gateweavehq/mail/releases/tag/v0.11.0)
 - 2026-12-24 · [v0.10.0](https://github.com/gateweavehq/mail/releases/tag/v0.10.0)
 - 2026-12-24 · [v0.9.0](https://github.com/gateweavehq/mail/releases/tag/v0.9.0)
 - 2026-12-24 · [v0.8.1](https://github.com/gateweavehq/mail/releases/tag/v0.8.1)
-- 2026-12-24 · [v0.8.0](https://github.com/gateweavehq/mail/releases/tag/v0.8.0)
 
 [Full Gateweave Mail changelog](/mail/changelog/)
 

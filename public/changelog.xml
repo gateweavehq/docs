@@ -13,6 +13,12 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.59.1"/>
 	</entry>
 	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.41.1</id>
+		<title>Gateweave Agents 0.41.1</title>
+		<updated>2026-12-25T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.41.1"/>
+	</entry>
+	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.41.0</id>
 		<title>Gateweave Agents 0.41.0</title>
 		<updated>2026-12-25T00:00:00Z</updated>
@@ -24,6 +30,12 @@
 		<updated>2026-12-25T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.20.0"/>
 		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.19.0 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/mail/releases/tag/v0.12.0</id>
+		<title>Gateweave Mail 0.12.0</title>
+		<updated>2026-12-25T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.12.0"/>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/mail/releases/tag/v0.11.0</id>
@@ -121,12 +133,6 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.8.1"/>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/mail/releases/tag/v0.8.0</id>
-		<title>Gateweave Mail 0.8.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.8.0"/>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/guard/releases/tag/v0.13.0</id>
 		<title>Gateweave Guard 0.13.0</title>
 		<updated>2026-12-24T00:00:00Z</updated>
@@ -152,12 +158,6 @@
 		<title>Gateweave Guard 0.10.1</title>
 		<updated>2026-12-24T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.10.1"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.38.0</id>
-		<title>Gateweave Agents 0.38.0</title>
-		<updated>2026-12-10T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.38.0"/>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.17.1</id>

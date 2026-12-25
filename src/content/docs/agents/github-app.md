@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/github-app.md"
 source:
   product: "Gateweave Agents"
   title: "Connecting GitHub"
-  version: "v0.41.0"
-  updatedAt: "2026-12-24T17:54:45Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.0/docs/github-app.md"
+  version: "v0.41.1"
+  updatedAt: "2026-12-25T08:23:56Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.1/docs/github-app.md"
   markdownUrl: "/markdown/agents/github-app.md"
 ---
 Gateweave Agents reads the agent configuration in each repository, and applies setups by pull
@@ -41,6 +41,8 @@ permissions and the **Pull request** event on its settings page; each account th
 then accepts the new permissions on GitHub before setups can be applied there. Reading goes on
 working in the meantime. For the required evidence status, also add **Commit statuses: write**,
 **Merge queues: read** and the **Merge group** event before requiring the status in a ruleset.
+Without Commit statuses, GitHub refuses the status token: the Worker logs that once a day per
+installation, with GitHub's answer, and writes no status.
 
 An app created before connecting checked organization admins lacks **Organization → Members:
 Read**. Add it on the app's settings page; each organization that installed the app then accepts

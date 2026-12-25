@@ -6,7 +6,7 @@
   <a href="https://gateweave.com/agents"><strong>See what it does</strong></a> ·
   <a href="#self-hosting"><strong>Deploy your own</strong></a> ·
   <a href="/agents/first-pull-request/"><strong>From zero to a first pull request</strong></a> ·
-  <a href="https://github.com/gateweavehq/agents/tree/v0.41.0/setups">Ready-made setups</a>
+  <a href="https://github.com/gateweavehq/agents/tree/v0.41.1/setups">Ready-made setups</a>
 </p>
 
 <p align="center">
@@ -64,8 +64,8 @@ tools that run on Cloudflare, next to [Gateweave Track](https://github.com/gatew
   which repositories carry each one and which are behind.
 - **Apply it.** Setups pin those assets for a set of coding agents, preview the files they write, apply
   them to a repository by pull request and show where a repository has drifted from them since.
-  Ready-made setups, kept as plain folders in [setups/](https://github.com/gateweavehq/agents/tree/v0.41.0/setups), are added to a workspace in one click,
-  and the [CLI](https://github.com/gateweavehq/agents/blob/v0.41.0/packages/cli) applies a setup to a working tree and checks it in CI.
+  Ready-made setups, kept as plain folders in [setups/](https://github.com/gateweavehq/agents/tree/v0.41.1/setups), are added to a workspace in one click,
+  and the [CLI](https://github.com/gateweavehq/agents/blob/v0.41.1/packages/cli) applies a setup to a working tree and checks it in CI.
 - **Read about the code.** A model writes a wiki of each repository, private ones included, with the
   workspace's own key: numbered pages that cite the lines they explain, steered by `.devin/wiki.json`
   as DeepWiki is. AI agents read it and ask it questions over MCP with DeepWiki's tools, signing in with
@@ -146,8 +146,9 @@ offers it only to the workspaces you list, and `WORKERS_AI_DAILY_DOLLARS` limits
 spend on it in a day; see [docs/self-hosting.md](/agents/self-hosting/).
 
 To let agents have a sandbox, a Linux machine per conversation where they run commands and edit
-files, add the `SANDBOX` binding and the `containers` entry that the `staging` environment in
-`wrangler.jsonc` has to the environment you deploy. Deploying then needs Docker, which builds
+files, remove the `// sandbox:` mark, with the space after it, from the eight lines of the top
+level of `wrangler.jsonc` that start with it: the `SANDBOX` binding and the `containers` entry.
+Deploying then needs Docker, which builds
 `sandbox/Dockerfile`, and your Cloudflare account pays for the
 [Containers](https://developers.cloudflare.com/containers/) time; each workspace has at most three
 sandboxes at once, and each stops after 5 minutes without use, unless `SANDBOX_IDLE_MINUTES` sets
@@ -189,10 +190,10 @@ Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.c
 
 ## Contributing
 
-Read [CONTRIBUTING.md](https://github.com/gateweavehq/agents/blob/v0.41.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.41.0/AGENTS.md). Run `bun run verify` before you
+Read [CONTRIBUTING.md](https://github.com/gateweavehq/agents/blob/v0.41.1/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.41.1/AGENTS.md). Run `bun run verify` before you
 open a pull request.
 
 ## License
 
-[AGPL-3.0](https://github.com/gateweavehq/agents/blob/v0.41.0/LICENSE). Contributions are made under the [CLA](https://github.com/gateweavehq/agents/blob/v0.41.0/CLA.md), which covers every Gateweave
+[AGPL-3.0](https://github.com/gateweavehq/agents/blob/v0.41.1/LICENSE). Contributions are made under the [CLA](https://github.com/gateweavehq/agents/blob/v0.41.1/CLA.md), which covers every Gateweave
 project.

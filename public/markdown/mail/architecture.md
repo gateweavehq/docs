@@ -708,6 +708,11 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
     Email Sending. It goes to at most 20 people, To and Cc together, with a
     subject that has no line break. A workspace sends at most 200 messages a day (`SEND_PER_DAY`),
     counted by the rate-limit object, besides Email Service's own limits.
+    - **Reply and Reply to all** (`read.ts`). A person's reply goes to the message's Reply-To, or
+      else its From. Reply to all adds everyone else in its To and Cc, each once and where they were,
+      without any address of the mailbox, also one that has ended, or any the workspace's mail won't
+      go to. It takes the first 20 people and says how many it left out. It is offered only when
+      there is somebody else. An agent has the one `reply`, which keeps the permitted Cc addresses.
     - **Its copy is in the mailbox before it goes.** The object takes the message as Mail wrote it,
       as an RFC 5322 copy for R2 named pending first as arriving mail is, with an `outgoing` row,
       in one transaction, and only then calls the binding. So the copy is in its thread at once,
@@ -745,6 +750,13 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
         preview shows the HTML that will go, its links opening in a tab of their own. Files are
         attached, dropped or pasted (a file only, as a copied document holds a picture of itself
         beside its text), and checked against the limits below as they are added.
+      - **A picture in the text is `![its name]`.** Only names of the message's own files are read so,
+        never an address and never in a quote. Its file goes inline, named by `cid:`, and
+        only while the text has its mark: it leaves the message with the last one, and undoing
+        brings both back. The browser draws each anew first, except one that
+        moves: that leaves out the camera's data, such as the place, and makes a side over 1600
+        pixels smaller. Pictures larger together than the page shows are refused. An attached file
+        goes as it is.
       - **What a person approves is what goes.** The HTML is kept to what the message's page shows
         of mail (`sendableHtml` in `html.ts`, the rules `cleanHtml` uses): no scripts, forms, SVG,
         media or frames, and nothing of what they hold. Text is made from the HTML when none is
@@ -1337,8 +1349,7 @@ the API, auth and `email()`, with D1 for accounts and the address directory, a D
 mailbox and R2 for raw mail.
 
 - **Aliases that point at a mailbox.**
-- **Images in the composer's HTML**, as agents send them already, forwarding, and replying to
-  all.
+- **Images in the composer's HTML**, as agents send them already, and replying to all.
 - **Transactional sending in Resend's shape**, through Cloudflare Email Service.
 
 ## What Cloudflare does with mail

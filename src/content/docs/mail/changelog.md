@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Mail"
   title: "Changelog"
-  version: "v0.11.0"
-  updatedAt: "2026-12-25T01:42:20Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.11.0/CHANGELOG.md"
+  version: "v0.12.0"
+  updatedAt: "2026-12-25T11:53:34Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.12.0/CHANGELOG.md"
   markdownUrl: "/markdown/mail/changelog.md"
 ---
 Notable changes to Gateweave Mail, newest first. The format follows
@@ -16,6 +16,23 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/mail/releases) carries the same
 notes. Publishing a release deploys it.
+
+## [0.12.0] - 2026-12-25
+
+Reply to all, and pictures in the text of a message.
+
+### Added
+
+- **Reply to all.** It answers everyone on a message, and the composer shows how many people get it before you send. Your own addresses are left out, and each person is in once.
+- **Pictures in the text.** Put pictures into the text of a message: use the Picture button or paste one. A pasted picture used to be attached. The place and other camera data are left out, except in moving pictures, and a picture deleted from the text no longer goes along.
+
+### Changed
+
+- **Reply goes to the writer alone.** Until now it kept the people in Cc. Use Reply to all for them.
+
+### Upgrade
+
+Run `bun run deploy` as for 0.11.0. There is no D1 migration, no mailbox schema change, and no new variable, secret or binding. Going back to 0.11.0 loses nothing.
 
 ## [0.11.0] - 2026-12-25
 

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/memory.md"
 source:
   product: "Gateweave Agents"
   title: "Memory"
-  version: "v0.41.0"
+  version: "v0.41.1"
   updatedAt: "2026-12-06T08:56:48Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.0/docs/memory.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.1/docs/memory.md"
   markdownUrl: "/markdown/agents/memory.md"
 ---
 A workspace has a memory: short notes that its agents recall in later runs. A note is a fact

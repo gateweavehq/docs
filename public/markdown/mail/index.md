@@ -132,12 +132,12 @@ workspace and copies its key, which is shown once. Then:
   environment variable, so it is never in the repository.
 - **Any other MCP client without OAuth:** point it at `https://mail.example.com/mcp` with the
   header `Authorization: Bearer <key>`, and give it the skill,
-  [`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.11.0/plugins/gateweave-mail/skills/mail/SKILL.md),
+  [`plugins/gateweave-mail/skills/mail/SKILL.md`](https://github.com/gateweavehq/mail/blob/v0.12.0/plugins/gateweave-mail/skills/mail/SKILL.md),
   which is plain Markdown.
-- **Code of your own:** [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.11.0/packages/mail) is a TypeScript client with a method
+- **Code of your own:** [`@gateweave/mail`](https://github.com/gateweavehq/mail/blob/v0.12.0/packages/mail) is a TypeScript client with a method
   for each route, typed from the API's document, a check of a webhook's signature, and a command
   line, `gateweave-mail`, that waits for a sign-in code or sends a message from a script or a CI
-  job. It isn't on npm yet: [its README](https://github.com/gateweavehq/mail/blob/v0.11.0/packages/mail#readme) says how to install a release from
+  job. It isn't on npm yet: [its README](https://github.com/gateweavehq/mail/blob/v0.12.0/packages/mail#readme) says how to install a release from
   `pkg.gateweave.com`. Or call the REST API at `https://mail.example.com/api/v1` with the same
   pasted-key header; `/api/v1` stays key-only and `/api/v1/openapi.json` describes it.
 
@@ -146,7 +146,7 @@ workspace and copies its key, which is shown once. Then:
 None of this exists yet; it is the direction, and it may change.
 
 - Agents that act on mail as well as read and send it, such as filing or labelling it.
-- Images in the composer's HTML, forwarding, and replying to all.
+- Images in the composer's HTML, and replying to all.
 - Aliases that point at a mailbox.
 - Transactional sending in Resend's shape, through Cloudflare Email Service.
 
@@ -223,17 +223,17 @@ Read [docs/architecture.md](/mail/architecture/) for how it is built, and
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/mail/blob/v0.11.0/CONTRIBUTING.md) and our
-[Code of Conduct](https://github.com/gateweavehq/mail/blob/v0.11.0/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
-[AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.11.0/AGENTS.md). Report security issues privately, as described in
-[SECURITY.md](https://github.com/gateweavehq/mail/blob/v0.11.0/SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/mail/blob/v0.12.0/CONTRIBUTING.md) and our
+[Code of Conduct](https://github.com/gateweavehq/mail/blob/v0.12.0/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
+[AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.12.0/AGENTS.md). Report security issues privately, as described in
+[SECURITY.md](https://github.com/gateweavehq/mail/blob/v0.12.0/SECURITY.md).
 
 ## License
 
 Copyright © 2026 Yiğit Tanrıverdi.
 
-Gateweave Mail is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/mail/blob/v0.11.0/LICENSE). You can
+Gateweave Mail is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/mail/blob/v0.12.0/LICENSE). You can
 self-host, use and modify Mail freely. If you run a modified version as a network service, you must
 make your changes available to its users under the same license.
 
-Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/mail/blob/v0.11.0/CLA.md).
+Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/mail/blob/v0.12.0/CLA.md).
