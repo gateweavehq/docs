@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/agent-workflows.md
 source:
   product: "Gateweave Track"
   title: "Track agent reference"
-  version: "v0.58.0"
-  updatedAt: "2026-12-12T20:37:02Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.58.0/docs/agent-workflows.md"
+  version: "v0.59.1"
+  updatedAt: "2026-12-24T18:51:32Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.59.1/docs/agent-workflows.md"
   markdownUrl: "/markdown/track/agent-workflows.md"
 ---
 ## Repository map
@@ -24,23 +24,23 @@ source:
 
 ## Commands
 
-| Command           | Purpose                                                                      |
-| ----------------- | ---------------------------------------------------------------------------- |
-| `pnpm install`    | Install dependencies                                                         |
-| `pnpm doctor`     | Check the local toolchain and setup, with fixes for anything missing         |
-| `pnpm dev:setup`  | One-time: create `.dev.vars` and migrate the local D1 database               |
-| `pnpm dev`        | Run the app on http://localhost:4710 (Workers, D1 and Durable Objects local) |
-| `pnpm dev:seed`   | Fill the running app with sample people, teams and issues (`--help`)         |
-| `pnpm check`      | Biome lint and format, and the migrations check (`pnpm format` fixes most)   |
-| `pnpm typecheck`  | Type-check every package (regenerates Wrangler and route types first)        |
-| `pnpm test`       | Run package and repository script tests                                      |
-| `pnpm test:e2e`   | Build, then run the browser tests (Playwright, Chromium) on port 4711        |
-| `pnpm test:perf`  | Build, then time a cached open and edit propagation against the budgets      |
-| `pnpm test:smoke` | Check a live deployment from outside (`TRACK_SMOKE_URL=https://…`)           |
-| `pnpm build`      | Production build                                                             |
-| `pnpm verify`     | Check, typecheck, test, build. Run e2e and perf separately.                  |
-| `pnpm run deploy` | Build, apply D1 migrations, deploy (see `docs/self-hosting.md`)              |
-| `pnpm wrangler`   | The pinned Wrangler, run from the repository root                            |
+| Command              | Purpose                                                                       |
+| -------------------- | ----------------------------------------------------------------------------- |
+| `bun install`        | Install dependencies                                                          |
+| `bun run doctor`     | Check the local toolchain and setup, with fixes for anything missing          |
+| `bun run dev:setup`  | One-time: create `.dev.vars` and migrate the local D1 database                |
+| `bun run dev`        | Run the app on http://localhost:4710 (Workers, D1 and Durable Objects local)  |
+| `bun run dev:seed`   | Fill the running app with sample people, teams and issues (`--help`)          |
+| `bun run check`      | Biome lint and format, and the migrations check (`bun run format` fixes most) |
+| `bun run typecheck`  | Type-check every package (regenerates Wrangler and route types first)         |
+| `bun run test`       | Run package and repository script tests                                       |
+| `bun run test:e2e`   | Build, then run the browser tests (Playwright, Chromium) on port 4711         |
+| `bun run test:perf`  | Build, then time a cached open and edit propagation against the budgets       |
+| `bun run test:smoke` | Check a live deployment from outside (`TRACK_SMOKE_URL=https://…`)            |
+| `bun run build`      | Production build                                                              |
+| `bun run verify`     | Check, typecheck, test, build. Run e2e and perf separately.                   |
+| `bun run deploy`     | Build, apply D1 migrations, deploy (see `docs/self-hosting.md`)               |
+| `bun run wrangler`   | The pinned Wrangler, run from the repository root                             |
 
 ## Gateway invariants
 

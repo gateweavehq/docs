@@ -2,10 +2,43 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<id>https://docs.gateweave.com/changelog.xml</id>
 	<title>Gateweave: what's new</title>
-	<updated>2026-12-24T00:00:00Z</updated>
+	<updated>2026-12-25T00:00:00Z</updated>
 	<author><name>Gateweave</name></author>
 	<link rel="self" type="application/atom+xml" href="https://docs.gateweave.com/changelog.xml"/>
 	<link rel="alternate" type="text/html" href="https://docs.gateweave.com/changelog/"/>
+	<entry>
+		<id>https://github.com/gateweavehq/track/releases/tag/v0.59.1</id>
+		<title>Gateweave Track 0.59.1</title>
+		<updated>2026-12-25T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.59.1"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.0</id>
+		<title>Gateweave ID 0.20.0</title>
+		<updated>2026-12-25T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.20.0"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.19.0 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/mail/releases/tag/v0.11.0</id>
+		<title>Gateweave Mail 0.11.0</title>
+		<updated>2026-12-25T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.11.0"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.13.1</id>
+		<title>Gateweave Guard 0.13.1</title>
+		<updated>2026-12-25T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.13.1"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.13.0 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/track/releases/tag/v0.59.0</id>
+		<title>Gateweave Track 0.59.0</title>
+		<updated>2026-12-24T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.59.0"/>
+		<summary type="text">Install Bun 1.5 if you deploy from the command line, then run bun install and bun run deploy. The first bun install replaces what pnpm put in node_modules. One workspace migration runs on its own when each workspace wakes: 0057_pull_request_revision, an empty revision column on pull requests. There is no D1 migration, and no new variable, secret or binding.</summary>
+	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/track/releases/tag/v0.58.0</id>
 		<title>Gateweave Track 0.58.0</title>
@@ -23,18 +56,6 @@
 		<title>Gateweave Track 0.57.0</title>
 		<updated>2026-12-24T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.57.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/track/releases/tag/v0.56.0</id>
-		<title>Gateweave Track 0.56.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.56.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/track/releases/tag/v0.55.5</id>
-		<title>Gateweave Track 0.55.5</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.55.5"/>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.40.0</id>
@@ -76,6 +97,12 @@
 		<summary type="text">Migration 0023 adds session.factor_confirmed_at, a nullable column. pnpm run deploy applies it. Set PASSKEY_HANDLE_SECRET (at least 32 random bytes, base64url, kept in your password manager) with pnpm wrangler secret put PASSKEY_HANDLE_SECRET. Without it, nobody can add a passkey. Changing it later leaves passkeys signing in, but they must be added again to confirm in place. See docs/self-hosting.md. Run pnpm install first, for the new dependency versions.</summary>
 	</entry>
 	<entry>
+		<id>https://github.com/gateweavehq/mail/releases/tag/v0.10.0</id>
+		<title>Gateweave Mail 0.10.0</title>
+		<updated>2026-12-24T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.10.0"/>
+	</entry>
+	<entry>
 		<id>https://github.com/gateweavehq/mail/releases/tag/v0.9.0</id>
 		<title>Gateweave Mail 0.9.0</title>
 		<updated>2026-12-24T00:00:00Z</updated>
@@ -92,12 +119,6 @@
 		<title>Gateweave Mail 0.8.0</title>
 		<updated>2026-12-24T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.8.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/mail/releases/tag/v0.7.0</id>
-		<title>Gateweave Mail 0.7.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.7.0"/>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/guard/releases/tag/v0.13.0</id>
@@ -127,19 +148,6 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.10.1"/>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.10.0</id>
-		<title>Gateweave Guard 0.10.0</title>
-		<updated>2026-12-19T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.10.0"/>
-		<summary type="text">One migration applies at deploy. 0018 adds a nullable connection.dnssec_outcome column. It is additive and needs no backfill. To turn on the new checks for a self-hosted copy, add the two optional read permissions to the Cloudflare token; docs/self-hosting.md lists them.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/mail/releases/tag/v0.6.0</id>
-		<title>Gateweave Mail 0.6.0</title>
-		<updated>2026-12-18T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.6.0"/>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.38.0</id>
 		<title>Gateweave Agents 0.38.0</title>
 		<updated>2026-12-10T00:00:00Z</updated>
@@ -157,12 +165,5 @@
 		<title>Gateweave Agents 0.37.0</title>
 		<updated>2026-12-05T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.37.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.17.0</id>
-		<title>Gateweave ID 0.17.0</title>
-		<updated>2026-12-04T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.17.0"/>
-		<summary type="text">One migration applies automatically at deploy. It ends outstanding password reset links: links asked for before reset identifiers were hashed cannot be carried over, so anyone in the middle of a reset asks for a fresh link after you update. Nothing else is needed. Machine clients stay off unless you opt in. The upgrade needs no new required setting; to use them, set OIDC_MACHINE_CLIENTS to &quot;1&quot; as a variable. The hosted cloud and staging configurations now supply their environment marker (GATEWEAVE_ENVIRONMENT), which the production Turnstile guard reads; a self-hosted copy needs nothing for it. No secret or binding is new, renamed or required. Deploy as usual, with pnpm install first so the new dependency versions are installed.</summary>
 	</entry>
 </feed>

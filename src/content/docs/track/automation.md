@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/automation.md"
 source:
   product: "Gateweave Track"
   title: "Automate work in Track"
-  version: "v0.58.0"
+  version: "v0.59.1"
   updatedAt: "2026-11-30T00:28:23Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.58.0/docs/automation.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.59.1/docs/automation.md"
   markdownUrl: "/markdown/track/automation.md"
 ---
 Use **Rules** when a Track issue is created, changes or receives a comment. Use a **Source**

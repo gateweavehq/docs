@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/roadmap.md"
 source:
   product: "Gateweave Track"
   title: "Roadmap"
-  version: "v0.58.0"
-  updatedAt: "2026-12-23T05:47:17Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.58.0/docs/roadmap.md"
+  version: "v0.59.1"
+  updatedAt: "2026-12-24T18:51:32Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.59.1/docs/roadmap.md"
   markdownUrl: "/markdown/track/roadmap.md"
 ---
 Where Gateweave Track is going, in order. Dates are deliberately absent; each phase ships when its
@@ -46,7 +46,7 @@ Where Gateweave Track is going, in order. Dates are deliberately absent; each ph
   workspace requires a verified address, so an invitation link on its own is no longer enough.
   Self-hosters can run without it.
 - **Self-hosting.** A "Deploy to Cloudflare" button, tested from a fresh copy through Workers
-  Builds to a working app, and `pnpm run deploy` for the command line. Both apply D1 migrations
+  Builds to a working app, and `bun run deploy` for the command line. Both apply D1 migrations
   before the new code goes live. [self-hosting.md](/track/self-hosting/) covers domains, agents,
   GitHub sign-in, email and updating.
 - **End-to-end tests.** Playwright drives Chromium against the production build: sign-up,

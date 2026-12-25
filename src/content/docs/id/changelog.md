@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave ID"
   title: "Changelog"
-  version: "v0.19.0"
-  updatedAt: "2026-12-24T21:23:46Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.19.0/CHANGELOG.md"
+  version: "v0.20.0"
+  updatedAt: "2026-12-25T01:35:39Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.20.0/CHANGELOG.md"
   markdownUrl: "/markdown/id/changelog.md"
 ---
 Notable changes to Gateweave ID, newest first. The format follows
@@ -15,6 +15,32 @@ Notable changes to Gateweave ID, newest first. The format follows
 
 Each version's [GitHub release](https://github.com/gateweavehq/id/releases) carries the same notes.
 Publishing a release deploys it to Gateweave Cloud.
+
+## [0.20.0] - 2026-12-25
+
+Sign-up, password reset and the start page are now in Turkish for browsers that ask for it, as the
+sign-in page already was. The tab no longer keeps the title of the page before it.
+
+### Changed
+
+- **Sign-up, password reset and the start page in Turkish**, where 0.19.0 had only the sign-in page:
+  the claim, no-email and code steps of sign-up, and the request to reset a password. A sentence
+  with the person's address puts it where Turkish word order wants it. Legal sentences stay in
+  English, and so do the other pages. ([#228](https://github.com/gateweavehq/id/pull/228))
+- **Dependencies:** Wrangler 4.173.1, which builds, deploys and tests ID.
+  ([#226](https://github.com/gateweavehq/id/pull/226))
+
+### Fixed
+
+- **The tab names the page you are on.** After "Sign in" on the sign-up page, or "Back to sign in"
+  on the password reset page, the tab still read "Create your account" or "Reset your password", and
+  a screen reader announced that as the page's name. A page now gives the tab "Gateweave ID" back
+  when it leaves. ([#229](https://github.com/gateweavehq/id/pull/229))
+
+### If you run your own
+
+- There is no migration, and no new variable, secret or binding, so you can go back to 0.19.0
+  without losing anything.
 
 ## [0.19.0] - 2026-12-24
 

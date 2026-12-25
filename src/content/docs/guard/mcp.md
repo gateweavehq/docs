@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Guard"
   title: "MCP"
-  version: "v0.13.0"
+  version: "v0.13.1"
   updatedAt: "2026-12-24T16:59:16Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.13.0/docs/mcp.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.13.1/docs/mcp.md"
   markdownUrl: "/markdown/guard/mcp.md"
 ---
 Guard has an MCP server, so an AI assistant can ask what is wrong in your Cloudflare account and

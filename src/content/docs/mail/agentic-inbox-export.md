@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/agentic-inbox-expor
 source:
   product: "Gateweave Mail"
   title: "Agentic Inbox source export"
-  version: "v0.9.0"
+  version: "v0.11.0"
   updatedAt: "2026-12-24T21:08:02Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.9.0/docs/agentic-inbox-export.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.11.0/docs/agentic-inbox-export.md"
   markdownUrl: "/markdown/mail/agentic-inbox-export.md"
 ---
 Use the standalone Node 24 exporter to make an encrypted source archive from an existing authorized Cloudflare Agentic Inbox session. The source stays live during the export. You can verify the archive offline before preparing the destination and switching mail delivery.

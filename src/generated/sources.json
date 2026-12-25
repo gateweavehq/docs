@@ -4,7 +4,7 @@
 		"name": "Gateweave Track",
 		"summary": "A realtime issue tracker on one Cloudflare Worker, with a local copy that works offline and AI agents as members.",
 		"repo": "gateweavehq/track",
-		"version": "v0.58.0"
+		"version": "v0.59.1"
 	},
 	{
 		"key": "agents",
@@ -18,21 +18,21 @@
 		"name": "Gateweave ID",
 		"summary": "An OpenID Connect provider with passkeys and access rules: one sign-in for Gateweave's products and your own apps.",
 		"repo": "gateweavehq/id",
-		"version": "v0.19.0"
+		"version": "v0.20.0"
 	},
 	{
 		"key": "mail",
 		"name": "Gateweave Mail",
 		"summary": "Mailboxes for people and AI agents on one Cloudflare Worker. Early: Gateweave Cloud takes new accounts by invitation, with a waitlist at gateweave.com/waitlist.",
 		"repo": "gateweavehq/mail",
-		"version": "v0.9.0"
+		"version": "v0.11.0"
 	},
 	{
 		"key": "guard",
 		"name": "Gateweave Guard",
 		"summary": "See Cloudflare and repository security findings in one place, then connect them to Track issues and Agents fixes.",
 		"repo": "gateweavehq/guard",
-		"version": "v0.13.0"
+		"version": "v0.13.1"
 	},
 	{
 		"key": "backup",

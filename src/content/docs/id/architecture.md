@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/architecture.md"
 source:
   product: "Gateweave ID"
   title: "Architecture"
-  version: "v0.19.0"
+  version: "v0.20.0"
   updatedAt: "2026-12-24T20:46:40Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.19.0/docs/architecture.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.20.0/docs/architecture.md"
   markdownUrl: "/markdown/id/architecture.md"
 ---
 Gateweave ID is an OpenID Connect provider that runs entirely on Cloudflare, with no server to run.

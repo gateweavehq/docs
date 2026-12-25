@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave ID"
   title: "Self-hosting"
-  version: "v0.19.0"
+  version: "v0.20.0"
   updatedAt: "2026-12-24T21:00:52Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.19.0/docs/self-hosting.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.20.0/docs/self-hosting.md"
   markdownUrl: "/markdown/id/self-hosting.md"
 ---
 Gateweave ID runs on your own Cloudflare account as one Worker, with a D1 database for accounts, a Durable

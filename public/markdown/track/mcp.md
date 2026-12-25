@@ -93,7 +93,8 @@ also carries a `receipt`: both comment IDs with the SHA-256 of their text as it 
 member account that answered and when, `request_edited_after` when the request's text changed
 after the answer (or in its millisecond: writes are stamped by the clock, so the flag may warn
 without need but never misses an edit), and `answer_edited_after` when the answer's text changed
-since it was written. An edited answer keeps its outcome. The receipt names an account, not a person: an agent that writes under
+since it was written. An edited answer keeps its outcome. Both read the issue's edit history, so a
+comment imported with its original date, or an answer that was deleted, is not taken for edited. The receipt names an account, not a person: an agent that writes under
 someone's account answers as them.
 
 Routed comments expose `body_hash` (SHA-256 of stored UTF-8 text). The change feed carries
@@ -225,7 +226,7 @@ it comes back under `proposed`, for a person to accept or dismiss. Track decides
 its own, so the other fields of the same call can still be applied.
 
 The table is generated from the server's own `tools/list`, not typed by hand. After changing a
-tool, rewrite it with `pnpm docs:mcp`; a test fails while it is out of date. What each tool needs
+tool, rewrite it with `bun run docs:mcp`; a test fails while it is out of date. What each tool needs
 comes from `TOOL_NEEDS` in `apps/web/src/server/mcp/reference.ts`.
 
 <!-- mcp-tools:start -->

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Track"
   title: "Architecture"
-  version: "v0.58.0"
-  updatedAt: "2026-12-03T07:12:30Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.58.0/docs/architecture.md"
+  version: "v0.59.1"
+  updatedAt: "2026-12-24T18:51:32Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.59.1/docs/architecture.md"
   markdownUrl: "/markdown/track/architecture.md"
 ---
 Gateweave Track is a realtime issue tracker that runs entirely on Cloudflare's developer platform.
@@ -528,11 +528,11 @@ isolate counts on its own rather than refuse or allow everyone.
 
 Gateweave runs a public demo at https://track-demo.gateweave.com, as its own deployment: the
 `demo` environment in `wrangler.jsonc`
-(`pnpm --filter @gateweave/track-web deploy:demo`, with `db:migrate:demo` for its database).
+(`bun run --cwd apps/web deploy:demo`, with `db:migrate:demo` for its database).
 Publishing a release deploys it, after production. It is a separate Worker with its own D1
 database and Durable Objects, and it shares nothing with production. Self-hosters do not need
 it, and the code stays inert on any deployment where the `TRACK_DEMO` variable is not `"1"`: the
-server function, the cleanup and the sign-in changes all check it first. To try it locally, add `TRACK_DEMO=1` to `.dev.vars` and restart `pnpm dev`.
+server function, the cleanup and the sign-in changes all check it first. To try it locally, add `TRACK_DEMO=1` to `.dev.vars` and restart `bun run dev`.
 
 A shared demo account would be vandalized within minutes, so each visitor gets a sandbox:
 
@@ -552,7 +552,7 @@ A shared demo account would be vandalized within minutes, so each visitor gets a
   sync membership as usual. The visitor owns it. Four sample people (Maya, Sam, Lena, Diego) are
   members; they are users with no credentials, shared by every sandbox. The sample teams, labels,
   issues and comments are written through the Durable Object's `mutate` RPC, each as the right
-  person, from the same steps `pnpm dev:seed` uses (`src/server/demo/sample.ts`).
+  person, from the same steps `bun run dev:seed` uses (`src/server/demo/sample.ts`).
 - The sample also has an [agent member](#agent-members), Coder, and one issue that shows an
   agent's work from start to finish (`AGENT` and `AGENT_EXAMPLE` in `sample-data.ts`). No agent
   can run in the demo, which has no model, sends no webhooks and has nothing for an agent to work
@@ -569,7 +569,7 @@ A shared demo account would be vandalized within minutes, so each visitor gets a
   into one entry. And the example is written in two halves, either side of the steps that wait
   for a cycle, which the demo sends in separate calls: steps of one call can share a time, and
   an issue's timeline lists changes before comments of the same moment. The welcome card points
-  to the issue by its key (`AGENT_EXAMPLE_ISSUE_KEY` in `src/lib/demo-links.ts`). `pnpm dev:seed`
+  to the issue by its key (`AGENT_EXAMPLE_ISSUE_KEY` in `src/lib/demo-links.ts`). `bun run dev:seed`
   seeds the same agent and issue where `/mcp` is on: it makes the agent as an admin does, sends
   the agent's steps as tool calls with its key, and revokes the key when it is done. Where
   `/mcp` is off, an agent has no way in, and the seed leaves both out.
@@ -616,7 +616,7 @@ A flag is meant to go. Once its feature is on for everyone, delete the key from 
 checks around it, and keep the feature. To try one locally, add the `flagship` binding to the top
 level of `wrangler.jsonc` for the moment (not in a commit) and turn the flag on in the local
 store, which starts empty:
-`pnpm wrangler flagship flags create <app id> <key> --default on --local`.
+`bun run wrangler flagship flags create <app id> <key> --default on --local`.
 
 ## Request flow and security
 
@@ -1833,7 +1833,7 @@ went; the latest gives the project its health, which is not stored on the projec
   first; `get_workspace` gives each project's `health`.
 - JSON exports carry every project's updates, and an import brings in those of the projects its
   issues are in, as the importer's with the author named in the text. The sample workspace
-  (`pnpm dev:seed`, the demo) has a few.
+  (`bun run dev:seed`, the demo) has a few.
 
 Project updates came with protocol version 21 and the Durable Object migration
 `0024_project_updates`.

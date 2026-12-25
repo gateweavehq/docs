@@ -4,14 +4,15 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/bun.md"
 source:
   product: "Gateweave Guard"
   title: "Working with Bun"
-  version: "v0.13.0"
-  updatedAt: "2026-12-24T19:19:09Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.13.0/docs/bun.md"
+  version: "v0.13.1"
+  updatedAt: "2026-12-24T23:13:09Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.13.1/docs/bun.md"
   markdownUrl: "/markdown/guard/bun.md"
 ---
 Bun 1.5 installs Guard's packages and runs its scripts. Node.js stays on PATH, because the scripts
 themselves run on it: Vite, Vitest, Wrangler and the files in `scripts/`. The deployed Worker runs
-in workerd.
+in workerd. Wrangler does not support Bun's runtime: under it, `wrangler dev` can't pass requests on
+to the Worker. So don't add `--bun` to a script.
 
 ```sh
 bun install --frozen-lockfile
@@ -43,6 +44,12 @@ A command for one package names its folder: `bun run --cwd apps/web test`.
 `bun run audit:dependencies` reads what the npm registry reports for `bun.lock`. A critical finding
 always fails. So does a high one: Bun's report leaves out the paths that an exception in
 `scripts/dependency-audit-policy.json` has to match, so a high finding is fixed, not accepted.
+
+## Copies that Workers Builds deploys
+
+A build command that starts with `pnpm` stops as soon as `package.json` names Bun, and the copy
+keeps its old version. `npm run build` and `npm run deploy` work before and after the move, so the
+guides and release notes name those two. See [Updating](/guard/self-hosting/#updating).
 
 ## Overrides
 

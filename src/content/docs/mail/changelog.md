@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Mail"
   title: "Changelog"
-  version: "v0.9.0"
-  updatedAt: "2026-12-24T21:12:05Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.9.0/CHANGELOG.md"
+  version: "v0.11.0"
+  updatedAt: "2026-12-25T01:42:20Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.11.0/CHANGELOG.md"
   markdownUrl: "/markdown/mail/changelog.md"
 ---
 Notable changes to Gateweave Mail, newest first. The format follows
@@ -16,6 +16,42 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/mail/releases) carries the same
 notes. Publishing a release deploys it.
+
+## [0.11.0] - 2026-12-25
+
+A message can now be forwarded with its files, and a reply keeps the people the message was copied to.
+
+### Added
+
+- **Forward.** Each opened message in a thread has Forward. It opens the composer with To empty, From set to the address the message came to, "Fwd: " before the subject once, and the message quoted under a "Forwarded message" block that says who wrote it, when, about what and to whom. The message's files are already attached; a file Mail won't send is refused when the composer opens, as one added by hand would be. The forward starts a thread of its own. [#172](https://github.com/gateweavehq/mail/pull/172)
+
+### Fixed
+
+- **A reply keeps the people the message was copied to.** A person's Reply to mail that came in left the Cc empty, so colleagues on the message silently dropped out. Reply now offers them in Cc, as an agent's reply already did: each address once, not the people the reply already goes to, not the mailbox's own addresses, not an address the workspace's mail won't go to, and no more than one message may go to. A Reply-To that names an address twice now gives it once. An agent's reply also leaves the mailbox's own addresses out of Cc now. [#171](https://github.com/gateweavehq/mail/pull/171)
+
+### Upgrade
+
+Run `bun run deploy` as for 0.10.0. There is no D1 migration, no mailbox schema change, and no new variable, secret or binding. Going back to 0.10.0 loses nothing.
+
+## [0.10.0] - 2026-12-24
+
+**Before you go back to an older release:** a release before 0.10.0 does not know the Trash. Mail in the Trash shows in the mailbox again as if never deleted, and Delete there deletes it at once, with no Trash. See "The Trash" in [the architecture notes](/mail/architecture/#what-exists).
+
+Mail now shows each person what is new to them, and Delete puts mail in a Trash that can give it back for 30 days.
+
+### Added
+
+- **New mail, per person.** A thread with mail that came in since someone last read it is bold, with a dot, and screen readers hear "Unread:" before it. The sidebar lists the mailboxes a person may read, each with a count of threads holding new mail ("99+" past 99), on a phone's menu too. Opening a thread reads it for that person only. A person's own sends, and their agents' sends, never make a thread new, and an agent with its key is never told mail is new. Mail from before someone first looks counts as read, so a full mailbox does not show everything as new on the day you update. [#166](https://github.com/gateweavehq/mail/pull/166)
+- **Trash.** Delete moves a message to the mailbox's Trash. Anyone who may read the mailbox can trash and restore mail; only owners and admins delete for good, one message or the whole Trash. An agent's key reaches none of it. Mail is deleted for good after 30 days in the Trash, and the Trash page says so. Mail that an import brought in already trashed stays until an owner empties the Trash. To lists, search, threads, unread counts, reading, answering and downloads, trashed mail is gone. A draft held for approval in a thread with trashed mail cannot be approved until that mail is restored. Unsent mail never goes in the Trash: an owner or admin still deletes it for good, as before. Trashed mail takes its space until it is deleted for good. [#169](https://github.com/gateweavehq/mail/pull/169)
+
+### Changed
+
+- **The workspace opens the mail.** `/<workspace>` opens the first mailbox the person may read. Setting up mailboxes moved to Settings › Mailboxes, and an owner or admin with no mailbox yet is sent there. A member with no mailbox sees "No mailboxes you can read". [#166](https://github.com/gateweavehq/mail/pull/166)
+- **Back from a thread.** The mailbox name over a thread is now a Back control ("← Support"), so a phone no longer needs the menu to get back to the list. [#166](https://github.com/gateweavehq/mail/pull/166)
+
+### Upgrade
+
+Run `bun run deploy` as for 0.9.0. There is no D1 migration, and no new variable, secret or binding. Each mailbox adds its new tables and columns by itself when it next wakes (mailbox schema 23 and 24); nothing moves to the Trash on its own. Going back to 0.9.0 loses no mail, but read the note at the top of this entry about the Trash first.
 
 ## [0.9.0] - 2026-12-24
 

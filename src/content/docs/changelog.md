@@ -8,11 +8,19 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Track
 
+- 2026-12-25 · [v0.59.1](https://github.com/gateweavehq/track/releases/tag/v0.59.1)
+- 2026-12-24 · [v0.59.0](https://github.com/gateweavehq/track/releases/tag/v0.59.0)
+
+  - Install [Bun](https://bun.com/docs/installation) 1.5 if you deploy from the command line, then run
+    `bun install` and `bun run deploy`. The first `bun install` replaces what pnpm put in
+    `node_modules`.
+  - **One workspace migration** runs on its own when each workspace wakes:
+    `0057_pull_request_revision`, an empty `revision` column on pull requests.
+  - There is no D1 migration, and no new variable, secret or binding.
+
 - 2026-12-24 · [v0.58.0](https://github.com/gateweavehq/track/releases/tag/v0.58.0)
 - 2026-12-24 · [v0.57.1](https://github.com/gateweavehq/track/releases/tag/v0.57.1)
 - 2026-12-24 · [v0.57.0](https://github.com/gateweavehq/track/releases/tag/v0.57.0)
-- 2026-12-24 · [v0.56.0](https://github.com/gateweavehq/track/releases/tag/v0.56.0)
-- 2026-12-24 · [v0.55.5](https://github.com/gateweavehq/track/releases/tag/v0.55.5)
 
 [Full Gateweave Track changelog](/track/changelog/)
 
@@ -27,6 +35,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 [Full Gateweave Agents changelog](/agents/changelog/)
 
 ## Gateweave ID
+
+- 2026-12-25 · [v0.20.0](https://github.com/gateweavehq/id/releases/tag/v0.20.0)
+
+  - There is no migration, and no new variable, secret or binding, so you can go back to 0.19.0
+    without losing anything.
 
 - 2026-12-24 · [v0.19.0](https://github.com/gateweavehq/id/releases/tag/v0.19.0)
 
@@ -58,31 +71,24 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   No migration, variable, secret or binding. Deploy as usual, with `pnpm install` first so the new
   dependency versions are installed.
 
-- 2026-12-04 · [v0.17.0](https://github.com/gateweavehq/id/releases/tag/v0.17.0)
-
-  - **One migration applies automatically at deploy.** It ends outstanding password reset links:
-    links asked for before reset identifiers were hashed cannot be carried over, so anyone in the
-    middle of a reset asks for a fresh link after you update. Nothing else is needed.
-  - **Machine clients stay off unless you opt in.** The upgrade needs no new required setting;
-    to use them, set `OIDC_MACHINE_CLIENTS` to `"1"` as a variable. The hosted cloud and staging
-    configurations now supply their environment marker (`GATEWEAVE_ENVIRONMENT`), which the
-    production Turnstile guard reads; a self-hosted copy needs nothing for it. No secret or binding
-    is new, renamed or required.
-  - Deploy as usual, with `pnpm install` first so the new dependency versions are installed.
-
 [Full Gateweave ID changelog](/id/changelog/)
 
 ## Gateweave Mail
 
+- 2026-12-25 · [v0.11.0](https://github.com/gateweavehq/mail/releases/tag/v0.11.0)
+- 2026-12-24 · [v0.10.0](https://github.com/gateweavehq/mail/releases/tag/v0.10.0)
 - 2026-12-24 · [v0.9.0](https://github.com/gateweavehq/mail/releases/tag/v0.9.0)
 - 2026-12-24 · [v0.8.1](https://github.com/gateweavehq/mail/releases/tag/v0.8.1)
 - 2026-12-24 · [v0.8.0](https://github.com/gateweavehq/mail/releases/tag/v0.8.0)
-- 2026-12-24 · [v0.7.0](https://github.com/gateweavehq/mail/releases/tag/v0.7.0)
-- 2026-12-18 · [v0.6.0](https://github.com/gateweavehq/mail/releases/tag/v0.6.0)
 
 [Full Gateweave Mail changelog](/mail/changelog/)
 
 ## Gateweave Guard
+
+- 2026-12-25 · [v0.13.1](https://github.com/gateweavehq/guard/releases/tag/v0.13.1)
+
+  - There is no migration, and no new variable, secret or binding, so you can go back to 0.13.0
+    without losing anything.
 
 - 2026-12-24 · [v0.13.0](https://github.com/gateweavehq/guard/releases/tag/v0.13.0)
 
@@ -112,12 +118,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
     changes.
 
 - 2026-12-24 · [v0.10.1](https://github.com/gateweavehq/guard/releases/tag/v0.10.1)
-- 2026-12-19 · [v0.10.0](https://github.com/gateweavehq/guard/releases/tag/v0.10.0)
-
-  - **One migration applies at deploy.** `0018` adds a nullable `connection.dnssec_outcome` column.
-    It is additive and needs no backfill.
-  - To turn on the new checks for a self-hosted copy, add the two optional read permissions to the
-    Cloudflare token; `docs/self-hosting.md` lists them.
 
 [Full Gateweave Guard changelog](/guard/changelog/)
 

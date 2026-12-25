@@ -79,7 +79,7 @@ with the callback URL `http://localhost:4730/api/auth/callback/github`, then unc
 `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.dev.vars`.
 
 `bun run verify` runs everything CI does: lint, types, tests and a build. See
-[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.19.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.19.0/AGENTS.md) for how the code is organized and
+[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.20.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.20.0/AGENTS.md) for how the code is organized and
 what must never break.
 
 ## Running your own
@@ -99,6 +99,6 @@ Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.c
 
 ## License
 
-[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.19.0/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.19.0/CLA.md) once, which covers every Gateweave project.
-Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.19.0/THIRD_PARTY_NOTICES.md). Report security
-problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.19.0/SECURITY.md) describes.
+[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.20.0/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.20.0/CLA.md) once, which covers every Gateweave project.
+Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.20.0/THIRD_PARTY_NOTICES.md). Report security
+problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.20.0/SECURITY.md) describes.

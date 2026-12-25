@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Track"
   title: "Changelog"
-  version: "v0.58.0"
-  updatedAt: "2026-12-24T18:23:42Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.58.0/CHANGELOG.md"
+  version: "v0.59.1"
+  updatedAt: "2026-12-25T01:36:05Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.59.1/CHANGELOG.md"
   markdownUrl: "/markdown/track/changelog.md"
 ---
 Notable changes to Gateweave Track, newest first. The format follows
@@ -16,6 +16,71 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/track/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
+
+## [0.59.1] - 2026-12-25
+
+A browser tab no longer keeps the name of a page you have left. There is no sync protocol change (it
+stays at 38), no migration, and nothing to do before you update.
+
+### Fixed
+
+- **The tab shows the product's name again after a titled page.** Leaving an issue, a project or
+  another page that names the tab kept its name there, so the tab named a page that was no longer
+  open. A page without its own title now gives the tab "Gateweave Track" back.
+  ([#595](https://github.com/gateweavehq/track/pull/595))
+- **The lockfile repair script says what to do when main lost a file.** When main no longer has a
+  `package.json` that a Dependabot pull request changes, the script now says to let Dependabot rebase
+  it. A second error used to hide that. It is a maintainer's tool and does not reach the app.
+  ([#592](https://github.com/gateweavehq/track/pull/592))
+
+### Changed
+
+- **Dependencies:** Playwright 1.66.0, which runs the browser tests only.
+  ([#593](https://github.com/gateweavehq/track/pull/593))
+- **docs/bun.md** says why Wrangler stays on Node: under Bun's runtime, `wrangler dev` can't pass
+  requests on to the Worker, so no script runs with `--bun`.
+  ([#594](https://github.com/gateweavehq/track/pull/594))
+
+## [0.59.0] - 2026-12-24
+
+**Before you update a copy that Workers Builds deploys:** this release builds with Bun. If the build
+command under the Worker's Settings › Build starts with `pnpm`, change it to `npm run build` and the
+deploy command to `npm run deploy` first. Both also work with the release you run now. Otherwise the
+build stops and your copy keeps its old version. See
+[docs/self-hosting.md](/track/self-hosting/).
+
+Track is now installed and run with Bun 1.5 instead of pnpm. The receipt of an answered request no
+longer calls an imported comment edited. There is no sync protocol change (it stays at 38). One
+workspace migration, `0057_pull_request_revision`, runs on its own.
+
+### Changed
+
+- **Built with Bun.** `bun install` and `bun run deploy` take the place of `pnpm install` and
+  `pnpm run deploy`, and `bun run wrangler` that of `pnpm wrangler`. Node.js stays: Wrangler, the
+  build and the tests run on it. A new version of a package still has to be 14 days old before an
+  install takes it. ([#584](https://github.com/gateweavehq/track/pull/584))
+- **Track remembers which commit a pull request is at.** GitHub's deliveries name the newest commit,
+  and Track now stores it with the pull request and updates it on every push. No page shows it yet.
+  ([#582](https://github.com/gateweavehq/track/pull/582))
+- **Dependencies:** Better Auth and its plugins 1.7.30, the MCP SDK 2.5.0, TanStack Router 1.171.0,
+  jose 6.3.1, radix-ui 1.8.4, Vite 8.4.2, Wrangler 4.173.1 and Miniflare 5.20261208.1.
+  ([#588](https://github.com/gateweavehq/track/pull/588))
+
+### Fixed
+
+- **A receipt no longer calls an imported comment edited.** The receipt that `get_issue` gives for a
+  decided request says whether either text changed after the answer. It took a comment imported with
+  its original date, and an answer that was deleted, for edited. It now reads the issue's edit
+  history. ([#585](https://github.com/gateweavehq/track/pull/585))
+
+### If you run your own
+
+- Install [Bun](https://bun.com/docs/installation) 1.5 if you deploy from the command line, then run
+  `bun install` and `bun run deploy`. The first `bun install` replaces what pnpm put in
+  `node_modules`.
+- **One workspace migration** runs on its own when each workspace wakes:
+  `0057_pull_request_revision`, an empty `revision` column on pull requests.
+- There is no D1 migration, and no new variable, secret or binding.
 
 ## [0.58.0] - 2026-12-24
 
