@@ -32,7 +32,7 @@ Use the narrowest tool for the task:
 | Back up Cloudflare data and test restores                   | [Backup](/backup/) | [Backup overview](/backup/)                         |
 | Deploy, update or check Track or ID infrastructure          | `gateweave` CLI  | the command table below                               |
 
-CLI 0.3.0's commands are per product; there is no product-agnostic `deploy`, `doctor` or `update`:
+CLI 0.3.1's commands are per product; there is no product-agnostic `deploy`, `doctor` or `update`:
 
 | Needed change                              | Command                       | What it does                                                                 |
 | ------------------------------------------ | ----------------------------- | ---------------------------------------------------------------------------- |
@@ -102,8 +102,8 @@ called by agents. From CLI 0.3.0, set `NO_DNA=1` and:
 - `gateweave help --json` prints the command catalogue: commands, options and exit codes.
 
 ```sh
-NO_DNA=1 npx --yes gateweave@0.3.0 doctor track
-NO_DNA=1 npx --yes gateweave@0.3.0 help --json
+NO_DNA=1 npx --yes gateweave@0.3.1 doctor track
+NO_DNA=1 npx --yes gateweave@0.3.1 help --json
 ```
 
 With an earlier CLI release, pass `--json` yourself and add `--yes` only after the person has
