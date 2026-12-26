@@ -36,10 +36,10 @@
 		"audit:dependencies": "node scripts/check-dependency-audit.mjs"
 	},
 	"dependencies": {
-		"@astrojs/mdx": "8.2.0",
-		"@astrojs/starlight": "0.43.2",
-		"@fontsource-variable/inter": "5.3.1",
-		"astro": "7.5.0",
+		"@astrojs/mdx": "8.2.1",
+		"@astrojs/starlight": "0.43.4",
+		"@fontsource-variable/inter": "5.3.2",
+		"astro": "7.5.3",
 		"astro-mermaid": "2.2.2",
 		"mermaid": "12.4.1",
 		"sharp": "0.35.6",
@@ -48,9 +48,9 @@
 	},
 	"devDependencies": {
 		"@astrojs/check": "0.9.12",
-		"@astrojs/markdown-satteri": "0.5.0",
-		"@biomejs/biome": "2.6.10",
-		"@fontsource/inter": "5.3.1",
+		"@astrojs/markdown-satteri": "0.5.1",
+		"@biomejs/biome": "2.6.12",
+		"@fontsource/inter": "5.3.2",
 		"@types/mdast": "4.0.4",
 		"@types/node": "24.19.5",
 		"@types/sax": "1.2.7",
@@ -65,11 +65,11 @@
 		"rehype-remark": "10.0.1",
 		"remark-gfm": "4.0.1",
 		"remark-stringify": "11.0.0",
-		"sax": "1.6.1",
+		"sax": "1.8.1",
 		"typescript": "6.0.3",
 		"unified": "11.0.5",
 		"unist-util-visit": "5.2.0",
 		"vitest": "5.1.2",
-		"wrangler": "4.173.1"
+		"wrangler": "4.177.0"
 	}
 }
