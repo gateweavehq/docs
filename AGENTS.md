@@ -56,7 +56,7 @@ repository.
 
 ## Commands
 
-Node.js 24 and Bun 1.5 (`packageManager` in `package.json`). Bun installs the packages and runs the
+Node.js 26 and Bun 1.5 (`packageManager` in `package.json`). Bun installs the packages and runs the
 scripts; Node stays on PATH, because Wrangler and the build scripts run on it.
 
 | Command | Purpose |
