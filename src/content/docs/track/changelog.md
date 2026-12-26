@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Track"
   title: "Changelog"
-  version: "v0.61.0"
-  updatedAt: "2026-12-26T07:31:41Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.61.0/CHANGELOG.md"
+  version: "v0.62.0"
+  updatedAt: "2026-12-26T13:08:12Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.62.0/CHANGELOG.md"
   markdownUrl: "/markdown/track/changelog.md"
 ---
 Notable changes to Gateweave Track, newest first. The format follows
@@ -16,6 +16,22 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/track/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
+
+## [0.62.0] - 2026-12-26
+
+Agents can name who should answer a comment the way the workspace shows it, instead of by id. There
+is no migration, and nothing to do before you update.
+
+### Added
+
+- **A waiting recipient can be an email or an exact name.** `add_comment` on MCP takes the member's
+  id, email or name in `waiting_on`. What is stored is always the id. An unknown name, or one that two
+  members share, is refused with the list of members. When two share a name, use the id or email.
+  ([#613](https://github.com/gateweavehq/track/pull/613))
+
+### If you run your own
+
+- You can go back to 0.61.0 without losing anything.
 
 ## [0.61.0] - 2026-12-26
 

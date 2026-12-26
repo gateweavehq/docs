@@ -8,6 +8,10 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Track
 
+- 2026-12-26 · [v0.62.0](https://github.com/gateweavehq/track/releases/tag/v0.62.0)
+
+  - You can go back to 0.61.0 without losing anything.
+
 - 2026-12-26 · [v0.61.0](https://github.com/gateweavehq/track/releases/tag/v0.61.0)
 
   - The bodies of finished deliveries are gone for good after the update. You can go back to 0.60.0
@@ -23,8 +27,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   - **One workspace migration** runs on its own when each workspace wakes:
     `0057_pull_request_revision`, an empty `revision` column on pull requests.
   - There is no D1 migration, and no new variable, secret or binding.
-
-- 2026-12-24 · [v0.58.0](https://github.com/gateweavehq/track/releases/tag/v0.58.0)
 
 [Full Gateweave Track changelog](/track/changelog/)
 
@@ -93,6 +95,11 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Guard
 
+- 2026-12-26 · [v0.14.0](https://github.com/gateweavehq/guard/releases/tag/v0.14.0)
+
+  - There is no migration, and no new variable, secret or binding, so you can go back to 0.13.2
+    without losing anything.
+
 - 2026-12-26 · [v0.13.2](https://github.com/gateweavehq/guard/releases/tag/v0.13.2)
 
   - There is no migration, and no new variable, secret or binding, so you can go back to 0.13.1
@@ -121,15 +128,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   - No migration, variable, secret or binding changes. Update as usual.
   - **Repositories that already use Bun can get new findings** at their next scan, within a day or on
     "Scan now", and the alerts that go with critical and high ones.
-
-- 2026-12-24 · [v0.11.0](https://github.com/gateweavehq/guard/releases/tag/v0.11.0)
-
-  - **Migration `0019_lockfiles_outcome`** adds `connection.lockfiles_outcome`, a nullable text column.
-    `pnpm run deploy` applies it. Connections show the new wording after their next scan.
-  - **Before updating:** members with an unverified address stop getting alerts and summaries. To see who
-    that affects, run
-    `SELECT email FROM user WHERE email_verified = 0` on the D1 database. No variable, secret or binding
-    changes.
 
 [Full Gateweave Guard changelog](/guard/changelog/)
 

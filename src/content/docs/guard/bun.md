@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/bun.md"
 source:
   product: "Gateweave Guard"
   title: "Working with Bun"
-  version: "v0.13.2"
-  updatedAt: "2026-12-24T23:13:09Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.13.2/docs/bun.md"
+  version: "v0.14.0"
+  updatedAt: "2026-12-26T07:53:33Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.14.0/docs/bun.md"
   markdownUrl: "/markdown/guard/bun.md"
 ---
 Bun 1.5 installs Guard's packages and runs its scripts. Node.js stays on PATH, because the scripts
@@ -28,8 +28,10 @@ A command for one package names its folder: `bun run --cwd apps/web test`.
 
 - Pin exact versions. A version shared by several packages goes in `workspaces.catalog` in the root
   `package.json`, and packages refer to it as `catalog:`.
-- `bunfig.toml` refuses a version younger than 14 days. An exception is a package in
-  `minimumReleaseAgeExcludes`, with its reason in a comment.
+- `bunfig.toml` refuses a version younger than 3 days: a poisoned release is usually found within
+  hours to a few days. An exception is a package in `minimumReleaseAgeExcludes`, with its reason in
+  a comment. A fix for a known security hole does not wait: add the package there in the same pull
+  request, with the GHSA or CVE id in the comment, and take it out once that version is 3 days old.
 - **Bun applies that rule when it resolves a version, not when it installs from `bun.lock`.** A
   frozen install, in CI too, accepts a younger version that the lock already holds. Look at the
   newly locked versions when you review a pull request.

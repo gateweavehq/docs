@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Track"
   title: "MCP reference"
-  version: "v0.61.0"
-  updatedAt: "2026-12-24T18:58:06Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.61.0/docs/mcp.md"
+  version: "v0.62.0"
+  updatedAt: "2026-12-26T12:46:42Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.62.0/docs/mcp.md"
   markdownUrl: "/markdown/track/mcp.md"
 ---
 Track is an [MCP](https://modelcontextprotocol.io) server. An agent connects to `/mcp`, works
@@ -67,7 +67,9 @@ Leave `headers` out to sign in with OAuth instead. For LangChain's Python MCP su
 
 ## Requests waiting for a reply
 
-Use member IDs from `get_workspace`. To ask for a decision, call `add_comment` with
+Name recipients by member ID, email or exact name as `get_workspace` shows them, case aside;
+what is stored is always the id. An unknown or ambiguous name is refused with the names that
+work. To ask for a decision, call `add_comment` with
 `{"workspace":"acme","key":"ENG-1","body":"Can we ship?","type":"question","waiting_on":["member-id"]}`.
 The optional `type` is one of `question`, `decision`, `ack`, `status` (default), `design` or
 `review-request`. Questions and review requests require recipients. A nonempty `waiting_on`

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Guard"
   title: "Architecture"
-  version: "v0.13.2"
+  version: "v0.14.0"
   updatedAt: "2026-12-26T05:58:28Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.13.2/docs/architecture.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.14.0/docs/architecture.md"
   markdownUrl: "/markdown/guard/architecture.md"
 ---
 How Gateweave Guard is built today, and the shape it is planned to take. This file changes with

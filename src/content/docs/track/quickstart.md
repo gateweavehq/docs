@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Track"
   title: "Quickstart"
-  version: "v0.61.0"
+  version: "v0.62.0"
   updatedAt: "2026-12-25T03:23:39Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.61.0/docs/quickstart.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.62.0/docs/quickstart.md"
   markdownUrl: "/markdown/track/quickstart.md"
 ---
 From a fresh clone, this page gets you Track on your own Cloudflare account, at a workers.dev
