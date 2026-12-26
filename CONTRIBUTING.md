@@ -36,7 +36,7 @@ in more detail.
 
 ## Setup
 
-Node.js 24 and Bun 1.5. Node stays on PATH: Wrangler and the build scripts run on it.
+Node.js 26 and Bun 1.5. Node stays on PATH: Wrangler and the build scripts run on it.
 
 ```sh
 bun install
