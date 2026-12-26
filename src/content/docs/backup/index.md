@@ -6,7 +6,7 @@ source:
   product: "Gateweave Backup"
   title: "Gateweave Backup"
   version: "main"
-  updatedAt: "2026-12-24T17:11:11Z"
+  updatedAt: "2026-12-26T06:20:01Z"
   url: "https://github.com/gateweavehq/backup/blob/main/README.md"
   markdownUrl: "/markdown/backup/index.md"
 ---
@@ -74,7 +74,7 @@ from that page alone.
   Worker's configuration asks for the five minutes of CPU a step may have on Paid. R2 is
   subscribed to separately in the dashboard and has a free allowance.
 - **The app's Workers in the same account.** Sources are bindings, not API tokens.
-- **Node.js 24** (22.13 or later works) and **Bun 1.5**, for Wrangler and the restore CLI.
+- **Node.js 26** (22.13 or later works) and **Bun 1.5**, for Wrangler and the restore CLI.
   Bun installs the packages and starts the scripts, which run on Node.
 
 ## Quick start

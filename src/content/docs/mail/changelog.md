@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Mail"
   title: "Changelog"
-  version: "v0.12.0"
-  updatedAt: "2026-12-25T11:53:34Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.12.0/CHANGELOG.md"
+  version: "v0.12.1"
+  updatedAt: "2026-12-26T08:53:42Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.12.1/CHANGELOG.md"
   markdownUrl: "/markdown/mail/changelog.md"
 ---
 Notable changes to Gateweave Mail, newest first. The format follows
@@ -16,6 +16,18 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/mail/releases) carries the same
 notes. Publishing a release deploys it.
+
+## [0.12.1] - 2026-12-26
+
+Pages load less JavaScript.
+
+### Changed
+
+- **zod no longer goes to the browser.** It was 23.6 kB, compressed, of the JavaScript every page loads; Valibot does its work there in 1.7 kB. Links with a missing or wrong search value open as before. ([#179](https://github.com/gateweavehq/mail/pull/179))
+
+### Upgrade
+
+Run `bun run deploy` as for 0.12.0. There is no D1 migration, no mailbox schema change, and no new variable, secret or binding. Going back to 0.12.0 loses nothing. Mail is now built and tested with Node.js 26, and `bun run repair:lock` can take a security fix that is younger than 3 days.
 
 ## [0.12.0] - 2026-12-25
 

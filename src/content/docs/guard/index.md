@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/README.md"
 source:
   product: "Gateweave Guard"
   title: "Gateweave Guard"
-  version: "v0.13.1"
+  version: "v0.13.2"
   updatedAt: "2026-12-24T16:59:16Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.13.1/README.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.13.2/README.md"
   markdownUrl: "/markdown/guard/index.md"
 ---
 Security in one place for teams on Cloudflare. Guard reads your account's Security Insights, your
@@ -53,7 +53,7 @@ your own Cloudflare account instead, see [docs/self-hosting.md](/guard/self-host
 | `bun run build`     | Production build                                         |
 | `bun run verify`    | Everything CI runs: check, typecheck, test and build     |
 
-To contribute, see [CONTRIBUTING.md](https://github.com/gateweavehq/guard/blob/v0.13.1/CONTRIBUTING.md). Report security problems privately, as
-[SECURITY.md](https://github.com/gateweavehq/guard/blob/v0.13.1/SECURITY.md) describes.
+To contribute, see [CONTRIBUTING.md](https://github.com/gateweavehq/guard/blob/v0.13.2/CONTRIBUTING.md). Report security problems privately, as
+[SECURITY.md](https://github.com/gateweavehq/guard/blob/v0.13.2/SECURITY.md) describes.
 
 Licensed under the GNU Affero General Public License v3.0 only.

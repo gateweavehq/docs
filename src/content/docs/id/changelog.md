@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave ID"
   title: "Changelog"
-  version: "v0.20.0"
-  updatedAt: "2026-12-25T01:35:39Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.20.0/CHANGELOG.md"
+  version: "v0.20.1"
+  updatedAt: "2026-12-26T08:58:24Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.20.1/CHANGELOG.md"
   markdownUrl: "/markdown/id/changelog.md"
 ---
 Notable changes to Gateweave ID, newest first. The format follows
@@ -15,6 +15,25 @@ Notable changes to Gateweave ID, newest first. The format follows
 
 Each version's [GitHub release](https://github.com/gateweavehq/id/releases) carries the same notes.
 Publishing a release deploys it to Gateweave Cloud.
+
+## [0.20.1] - 2026-12-26
+
+Pages load less JavaScript.
+
+### Changed
+
+- **20 kB less JavaScript on every page**, compressed: the first file goes from 160.1 to 139.9 kB.
+  Input is checked with Valibot instead of zod, with the same rules and the same words.
+  ([#231](https://github.com/gateweavehq/id/pull/231))
+
+### If you run your own
+
+- There is no migration, and no new variable, secret or binding, so you can go back to 0.20.0
+  without losing anything.
+- ID is now built and tested with Node.js 26. ([#232](https://github.com/gateweavehq/id/pull/232))
+- When Bun picks a new package version, it must be at least 3 days old, where it was 14. An install
+  from the lock file keeps the locked versions.
+  ([#233](https://github.com/gateweavehq/id/pull/233))
 
 ## [0.20.0] - 2026-12-25
 

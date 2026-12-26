@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Agents"
   title: "Architecture"
-  version: "v0.41.1"
-  updatedAt: "2026-12-25T08:23:56Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.1/docs/architecture.md"
+  version: "v0.41.3"
+  updatedAt: "2026-12-26T08:19:11Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.3/docs/architecture.md"
   markdownUrl: "/markdown/agents/architecture.md"
 ---
 How Gateweave Agents is built today. [spec.md](/agents/spec/) describes where it is going; this file
@@ -1200,7 +1200,7 @@ until their operator opts in. Cloud offers them only to the workspaces it invite
 - **One container per conversation.** `RunnerSandbox` (`packages/runtime/src/sandbox.ts`) is a
   Durable Object with a container, named like its conversation and reached only by it, over RPC.
   It has no route. The container starts on the first call, from `sandbox/Dockerfile` (Debian
-  with Node.js 24, Python 3, git, ripgrep, curl, jq and the shim `@cloudflare/sandbox` 1.0 talks
+  with Node.js 26, Python 3, git, ripgrep, curl, jq and the shim `@cloudflare/sandbox` 1.0 talks
   to), as a `standard-1` instance (`SANDBOX_INSTANCE`), and stops after `SANDBOX_IDLE_MINUTES`
   (5 by default) without a call; its disk goes with it. Deleting the conversation stops it at once. pnpm and Yarn come
   through Corepack, in the version a repository's `packageManager` names, downloaded from npm on

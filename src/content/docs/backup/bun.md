@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Working with Bun"
   version: "main"
-  updatedAt: "2026-12-25T02:58:02Z"
+  updatedAt: "2026-12-26T07:26:08Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/bun.md"
   markdownUrl: "/markdown/backup/bun.md"
 ---
@@ -28,8 +28,10 @@ folder, `bun run wrangler …` runs the Wrangler version pinned in `bun.lock`.
 
 - Pin exact versions. A version shared by several packages goes in `workspaces.catalog` in the root
   `package.json`, and packages refer to it as `catalog:`.
-- `bunfig.toml` refuses a version younger than 14 days. An exception is a package in
-  `minimumReleaseAgeExcludes`, with its reason in a comment.
+- `bunfig.toml` refuses a version younger than 3 days: a poisoned release is usually found within
+  hours to a few days. An exception is a package in `minimumReleaseAgeExcludes`, with its reason in
+  a comment. A fix for a known security hole does not wait: add the package there in the same pull
+  request, with the GHSA or CVE id in the comment, and take it out once that version is 3 days old.
 - **Bun applies that rule when it resolves a version, not when it installs from `bun.lock`.** A
   frozen install, in CI too, accepts a younger version that the lock already holds. Look at the
   newly locked versions when you review a pull request.

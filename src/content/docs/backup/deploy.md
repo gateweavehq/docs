@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Deploying the Worker"
   version: "main"
-  updatedAt: "2026-12-24T17:11:11Z"
+  updatedAt: "2026-12-26T07:26:08Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/deploy.md"
   markdownUrl: "/markdown/backup/deploy.md"
 ---
@@ -312,7 +312,7 @@ but there. Your own configuration goes at the top level, and you can delete `env
 - A bucket's backup takes a Workflow step per 1,000 objects listed and per 100 objects or 256 MB
   read, so the first backup of a bucket of hundreds of thousands of objects takes too many steps
   for one run. Later runs read only what is new.
-- A database whose rows come to more than 12 million characters is read a page at a time (see
+- A database whose rows come to more than 12 million bytes is read a page at a time (see
   [Core](/backup/architecture/#core)). One that changes during each of three tries is kept anyway, and
   says it wasn't read at one moment. A table that large without a rowid (`WITHOUT ROWID`) can't be
   read a page at a time, and its backup fails.

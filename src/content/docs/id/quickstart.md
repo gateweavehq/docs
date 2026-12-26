@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave ID"
   title: "Quickstart"
-  version: "v0.20.0"
+  version: "v0.20.1"
   updatedAt: "2026-12-24T18:35:53Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.20.0/docs/quickstart.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.20.1/docs/quickstart.md"
   markdownUrl: "/markdown/id/quickstart.md"
 ---
 Following this page on 27 November 2026 took about 3 minutes, from a fresh clone to Gateweave ID on

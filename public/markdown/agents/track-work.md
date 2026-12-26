@@ -143,6 +143,11 @@ exit code, running out of time, or the sandbox failing to run it.
   fixes files does: that stops and fails the round too, since the checks after it would not run
   on what gets pushed. Gateweave looks after each check. Called again, it commits what changed
   and checks that commit. Files git ignores, such as what a build leaves behind, do not count.
+- One passes, but afterwards Gateweave cannot tell whether the files are still the commit's,
+  because the sandbox could not say: the round does not pass either, and counts as a failed one.
+  Its result is `unverified`, not `failed`, since no check failed and nobody saw a file change.
+  When the last of the 3 rounds ends this way, the draft says so, and the chat shows **Checks not
+  verified**.
 - After 3 failed rounds in one run, the work is pushed as it is and the pull request is opened as
   a draft. The run is not failed for that. A pull request that was open already stays as it was:
   GitHub lets an app open a draft, not turn an open pull request into one.
@@ -207,7 +212,7 @@ comments continue the work, open the agent's page, edit its trigger under **Trig
 `comment.created` to **Events**, tick **One conversation per issue**, and make the prompt fit any
 event, such as `Track sent {{type}} for the issue {{data.issue.key}}. It is assigned to you: work
 on it as your instructions say.` Then add **Comment added** to the webhook's events in Track, and
-bring the `Track issue work` instructions up to date from [the current ones](https://github.com/gateweavehq/agents/blob/v0.41.1/apps/web/src/server/track-work.md).
+bring the `Track issue work` instructions up to date from [the current ones](https://github.com/gateweavehq/agents/blob/v0.41.3/apps/web/src/server/track-work.md).
 
 ## When it does not work
 

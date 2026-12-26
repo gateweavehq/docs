@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/README.md"
 source:
   product: "Gateweave Track"
   title: "Gateweave Track"
-  version: "v0.59.1"
-  updatedAt: "2026-12-24T18:51:32Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.59.1/README.md"
+  version: "v0.61.0"
+  updatedAt: "2026-12-26T07:22:51Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.61.0/README.md"
   markdownUrl: "/markdown/track/index.md"
 ---
 <p align="center">
@@ -116,7 +116,7 @@ Cloudflare Workers, Durable Objects and D1 · TypeScript 7 · Vitest · Biome
 
 ## Getting started
 
-Requirements: Node.js 24 (22+ works) and [Bun](https://bun.com/docs/installation) 1.5.
+Requirements: Node.js 26 (22+ works) and [Bun](https://bun.com/docs/installation) 1.5.
 
 ```sh
 bun install
@@ -180,7 +180,7 @@ an issue assigned, answered 26 seconds later, and a pull request open after 3 mi
 | `bun run dev`       | Run the app locally with Workers, D1 and Durable Objects |
 | `bun run dev:seed`  | Fill the running app with a sample workspace             |
 | `bun run doctor`    | Check the local toolchain and setup                      |
-| `bun run check`     | Lint and format check (Biome)                            |
+| `bun run check`     | Lint and format check (Oxlint and Biome)                 |
 | `bun run format`    | Apply formatting and safe lint fixes                     |
 | `bun run typecheck` | Type-check every package                                 |
 | `bun run test`      | Run the test suites                                      |
@@ -233,17 +233,17 @@ Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.c
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/track/blob/v0.59.1/CONTRIBUTING.md) and our
-[Code of Conduct](https://github.com/gateweavehq/track/blob/v0.59.1/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
-[AGENTS.md](https://github.com/gateweavehq/track/blob/v0.59.1/AGENTS.md). Questions and ideas go to [GitHub Discussions](https://github.com/gateweavehq/track/discussions).
-Report security issues privately, as described in [SECURITY.md](https://github.com/gateweavehq/track/blob/v0.59.1/SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/track/blob/v0.61.0/CONTRIBUTING.md) and our
+[Code of Conduct](https://github.com/gateweavehq/track/blob/v0.61.0/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
+[AGENTS.md](https://github.com/gateweavehq/track/blob/v0.61.0/AGENTS.md). Questions and ideas go to [GitHub Discussions](https://github.com/gateweavehq/track/discussions).
+Report security issues privately, as described in [SECURITY.md](https://github.com/gateweavehq/track/blob/v0.61.0/SECURITY.md).
 
 ## License
 
 Copyright © 2026 Yiğit Tanrıverdi.
 
-Gateweave Track is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/track/blob/v0.59.1/LICENSE). You can
+Gateweave Track is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/track/blob/v0.61.0/LICENSE). You can
 self-host, use and modify Track freely. If you run a modified version as a network service, you must
 make your changes available to its users under the same license.
 
-Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/track/blob/v0.59.1/CLA.md).
+Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/track/blob/v0.61.0/CLA.md).

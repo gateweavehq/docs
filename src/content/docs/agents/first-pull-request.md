@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/first-pull-reques
 source:
   product: "Gateweave Agents"
   title: "From zero to a first pull request"
-  version: "v0.41.1"
+  version: "v0.41.3"
   updatedAt: "2026-12-25T03:18:59Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.1/docs/first-pull-request.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.3/docs/first-pull-request.md"
   markdownUrl: "/markdown/agents/first-pull-request.md"
 ---
 Every step between an empty Cloudflare account and an agent on your own server that opens a pull

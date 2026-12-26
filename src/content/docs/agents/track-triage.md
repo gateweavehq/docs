@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/track-triage.md"
 source:
   product: "Gateweave Agents"
   title: "Triaging Gateweave Track issues"
-  version: "v0.41.1"
+  version: "v0.41.3"
   updatedAt: "2026-12-25T09:22:29Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.1/docs/track-triage.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.3/docs/track-triage.md"
   markdownUrl: "/markdown/agents/track-triage.md"
 ---
 An agent run by Gateweave can triage each new issue in a

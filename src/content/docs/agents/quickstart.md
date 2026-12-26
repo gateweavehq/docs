@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Agents"
   title: "Quickstart"
-  version: "v0.41.1"
+  version: "v0.41.3"
   updatedAt: "2026-12-25T09:22:29Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.1/docs/quickstart.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.3/docs/quickstart.md"
   markdownUrl: "/markdown/agents/quickstart.md"
 ---
 A fresh clone gets you Agents on your own Cloudflare account, at a workers.dev address, deployed

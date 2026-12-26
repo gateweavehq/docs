@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/github-app.md"
 source:
   product: "Gateweave Agents"
   title: "Connecting GitHub"
-  version: "v0.41.1"
+  version: "v0.41.3"
   updatedAt: "2026-12-25T08:23:56Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.1/docs/github-app.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.41.3/docs/github-app.md"
   markdownUrl: "/markdown/agents/github-app.md"
 ---
 Gateweave Agents reads the agent configuration in each repository, and applies setups by pull
