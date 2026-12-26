@@ -82,9 +82,11 @@ and changes many files; do not run it as part of an unrelated change.
   secret, and locally you set it yourself or log in with `wrangler login`.
 - Never commit a secret, token or `.dev.vars`/`.env` file.
 - Dependencies are pinned to exact versions in `package.json` and locked in `bun.lock`.
-  `bunfig.toml` refuses a version younger than 14 days when Bun resolves a new one; a frozen
+  `bunfig.toml` refuses a version younger than 3 days when Bun resolves a new one; a frozen
   install reuses what the lock already holds, so review newly locked versions in the pull
-  request. Only `trustedDependencies` (esbuild, sharp, workerd) may run install scripts.
+  request. A fix for a known security hole does not wait: its package goes into
+  `minimumReleaseAgeExcludes` with the GHSA or CVE id in a comment, until that version is 3 days
+  old. Only `trustedDependencies` (esbuild, sharp, workerd) may run install scripts.
   `bun run test` and `bun run test:node` run the same Vitest suites and the same
   `scripts/*.node-test.mjs` files, under Bun and under Node.
 - Dependabot's updates drop the fields of `bun.lock` that choose the right Linux binary, and
