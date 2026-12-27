@@ -8,6 +8,72 @@ read its entry before updating a self-hosted copy.
 Each version's [GitHub release](https://github.com/gateweavehq/track/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
 
+## [0.64.0] - 2026-12-27
+
+The agents' talk on a card moves into a closed log, so that a person sees the task first. There is no
+sync protocol change, no migration, and nothing to do before you update.
+
+### Added
+
+- **An agent log on every card.** Comments by agents, and those that start with an agent's header such
+  as `[Flow → Reviewer] status`, sit in "Agent log" below the comment box. It opens with one click, or
+  by itself when a link points into it. Decisions, questions and review requests stay in sight, and
+  nothing is deleted. ([#620](https://github.com/gateweavehq/track/pull/620))
+- **Usage figures for one workspace, for who runs the server.** With three settings, Track sends the
+  name of each MCP tool called in that workspace, whether it failed and how long it took, to PostHog.
+  Never what was asked or answered, nor by whom. Without the settings nothing is sent.
+  ([#627](https://github.com/gateweavehq/track/pull/627))
+
+### Changed
+
+- **Our own inputs are checked with Valibot instead of Zod.** The same input is accepted and refused as
+  before. ([#623](https://github.com/gateweavehq/track/pull/623),
+  [#624](https://github.com/gateweavehq/track/pull/624))
+
+### Fixed
+
+- **A search with many statuses or cycles answers.** More than about 100 values together were refused,
+  also when an agent named one status several times.
+  ([#622](https://github.com/gateweavehq/track/pull/622))
+
+### If you run your own
+
+- The usage figures need `POSTHOG_MCP_PROJECT_TOKEN`, `POSTHOG_MCP_HOST` and `POSTHOG_MCP_WORKSPACE`.
+  Leave them out and nothing changes.
+- You can go back to 0.63.0 without losing anything.
+
+## [0.63.0] - 2026-12-26
+
+Every page loads less JavaScript, and Ctrl K finds names whether or not you type their accents. There
+is no sync protocol change, no migration, and nothing to do before you update.
+
+### Added
+
+- **An agent can ask somebody who has no account in the workspace.** On MCP, `add_comment` takes a
+  question or a review request with nobody in `waiting_on` if it says `requires_reply: false`. Without
+  that it is still refused, so a forgotten recipient is caught.
+  ([#615](https://github.com/gateweavehq/track/pull/615))
+
+### Changed
+
+- **Less to load.** The browser no longer gets the Zod library: the first script went from 186 to
+  163 kB compressed.
+  ([#612](https://github.com/gateweavehq/track/pull/612),
+  [#617](https://github.com/gateweavehq/track/pull/617))
+
+### Fixed
+
+- **Ctrl K gives the keyboard back.** Closed without a choice, it left the focus nowhere. It now goes
+  back to where you were. ([#618](https://github.com/gateweavehq/track/pull/618))
+- **"istanbul" finds "İstanbul"** among commands and projects and in the issue filter.
+  ([#618](https://github.com/gateweavehq/track/pull/618))
+- **On a phone, a closed menu is out of the way** of the Tab key and of screen readers.
+  ([#618](https://github.com/gateweavehq/track/pull/618))
+
+### If you run your own
+
+- You can go back to 0.62.0 without losing anything.
+
 ## [0.62.0] - 2026-12-26
 
 Agents can name who should answer a comment the way the workspace shows it, instead of by id. There

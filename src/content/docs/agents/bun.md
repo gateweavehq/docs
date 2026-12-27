@@ -4,13 +4,13 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/bun.md"
 source:
   product: "Gateweave Agents"
   title: "Bun"
-  version: "v0.41.3"
-  updatedAt: "2026-12-26T01:50:12Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.3/docs/bun.md"
+  version: "v0.44.0"
+  updatedAt: "2026-12-26T13:29:52Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.44.0/docs/bun.md"
   markdownUrl: "/markdown/agents/bun.md"
 ---
 Agents installs its packages and runs its scripts with Bun 1.5.0, the version `packageManager`
-names in `package.json`. Node.js 24 still runs the tools. In a clean checkout, CI runs:
+names in `package.json`. Node.js 26 still runs the tools. In a clean checkout, CI runs:
 
 ```sh
 bun install --frozen-lockfile

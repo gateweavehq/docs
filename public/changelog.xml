@@ -2,10 +2,42 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<id>https://docs.gateweave.com/changelog.xml</id>
 	<title>Gateweave: what's new</title>
-	<updated>2026-12-26T00:00:00Z</updated>
+	<updated>2026-12-27T00:00:00Z</updated>
 	<author><name>Gateweave</name></author>
 	<link rel="self" type="application/atom+xml" href="https://docs.gateweave.com/changelog.xml"/>
 	<link rel="alternate" type="text/html" href="https://docs.gateweave.com/changelog/"/>
+	<entry>
+		<id>https://github.com/gateweavehq/track/releases/tag/v0.64.0</id>
+		<title>Gateweave Track 0.64.0</title>
+		<updated>2026-12-27T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.64.0"/>
+		<summary type="text">The usage figures need POSTHOG_MCP_PROJECT_TOKEN, POSTHOG_MCP_HOST and POSTHOG_MCP_WORKSPACE. Leave them out and nothing changes. You can go back to 0.63.0 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.44.0</id>
+		<title>Gateweave Agents 0.44.0</title>
+		<updated>2026-12-27T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.44.0"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.43.1</id>
+		<title>Gateweave Agents 0.43.1</title>
+		<updated>2026-12-27T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.43.1"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.43.0</id>
+		<title>Gateweave Agents 0.43.0</title>
+		<updated>2026-12-27T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.43.0"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/track/releases/tag/v0.63.0</id>
+		<title>Gateweave Track 0.63.0</title>
+		<updated>2026-12-26T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.63.0"/>
+		<summary type="text">You can go back to 0.62.0 without losing anything.</summary>
+	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/track/releases/tag/v0.62.0</id>
 		<title>Gateweave Track 0.62.0</title>
@@ -27,16 +59,30 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.60.0"/>
 	</entry>
 	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.42.0</id>
+		<title>Gateweave Agents 0.42.0</title>
+		<updated>2026-12-26T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.42.0"/>
+	</entry>
+	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.41.3</id>
 		<title>Gateweave Agents 0.41.3</title>
 		<updated>2026-12-26T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.41.3"/>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.41.2</id>
-		<title>Gateweave Agents 0.41.2</title>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.3</id>
+		<title>Gateweave ID 0.20.3</title>
 		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.41.2"/>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.20.3"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.20.2 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.2</id>
+		<title>Gateweave ID 0.20.2</title>
+		<updated>2026-12-26T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.20.2"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.20.1 without losing anything.</summary>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.1</id>
@@ -46,10 +92,30 @@
 		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.20.0 without losing anything. ID is now built and tested with Node.js 26. (#232) When Bun picks a new package version, it must be at least 3 days old, where it was 14. An install from the lock file keeps the locked versions. (#233)</summary>
 	</entry>
 	<entry>
+		<id>https://github.com/gateweavehq/mail/releases/tag/v0.12.2</id>
+		<title>Gateweave Mail 0.12.2</title>
+		<updated>2026-12-26T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.12.2"/>
+	</entry>
+	<entry>
 		<id>https://github.com/gateweavehq/mail/releases/tag/v0.12.1</id>
 		<title>Gateweave Mail 0.12.1</title>
 		<updated>2026-12-26T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.12.1"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.15.0</id>
+		<title>Gateweave Guard 0.15.0</title>
+		<updated>2026-12-26T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.15.0"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.14.1 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.14.1</id>
+		<title>Gateweave Guard 0.14.1</title>
+		<updated>2026-12-26T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.14.1"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.14.0 without losing anything.</summary>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/guard/releases/tag/v0.14.0</id>
@@ -64,24 +130,6 @@
 		<updated>2026-12-26T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.13.2"/>
 		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.13.1 without losing anything. To get the first fix, check that the token of your Cloudflare connection has Zone › DNS › Read.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/track/releases/tag/v0.59.1</id>
-		<title>Gateweave Track 0.59.1</title>
-		<updated>2026-12-25T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.59.1"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.41.1</id>
-		<title>Gateweave Agents 0.41.1</title>
-		<updated>2026-12-25T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.41.1"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.41.0</id>
-		<title>Gateweave Agents 0.41.0</title>
-		<updated>2026-12-25T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.41.0"/>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.0</id>
@@ -110,19 +158,6 @@
 		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.13.0 without losing anything.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/track/releases/tag/v0.59.0</id>
-		<title>Gateweave Track 0.59.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.59.0"/>
-		<summary type="text">Install Bun 1.5 if you deploy from the command line, then run bun install and bun run deploy. The first bun install replaces what pnpm put in node_modules. One workspace migration runs on its own when each workspace wakes: 0057_pull_request_revision, an empty revision column on pull requests. There is no D1 migration, and no new variable, secret or binding.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.40.0</id>
-		<title>Gateweave Agents 0.40.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.40.0"/>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.19.0</id>
 		<title>Gateweave ID 0.19.0</title>
 		<updated>2026-12-24T00:00:00Z</updated>
@@ -130,43 +165,9 @@
 		<summary type="text">Install Bun 1.5 if you deploy from the command line, then run bun install and bun run deploy. The first bun install replaces what pnpm put in node_modules. There is no migration, and no new variable, secret or binding, so you can go back to 0.18.1 without losing anything.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.18.1</id>
-		<title>Gateweave ID 0.18.1</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.18.1"/>
-		<summary type="text">Migration 0024 deletes the reset links stored the old way: links that were open when you upgrade stop working, so the person asks for a new one. pnpm run deploy applies it before the new code goes live. The statement in docs/self-hosting.md for letting a locked-out owner back in writes the new form; use the current one, not a copy you kept.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.18.0</id>
-		<title>Gateweave ID 0.18.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.18.0"/>
-		<summary type="text">Migration 0023 adds session.factor_confirmed_at, a nullable column. pnpm run deploy applies it. Set PASSKEY_HANDLE_SECRET (at least 32 random bytes, base64url, kept in your password manager) with pnpm wrangler secret put PASSKEY_HANDLE_SECRET. Without it, nobody can add a passkey. Changing it later leaves passkeys signing in, but they must be added again to confirm in place. See docs/self-hosting.md. Run pnpm install first, for the new dependency versions.</summary>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/mail/releases/tag/v0.10.0</id>
 		<title>Gateweave Mail 0.10.0</title>
 		<updated>2026-12-24T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.10.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/mail/releases/tag/v0.9.0</id>
-		<title>Gateweave Mail 0.9.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.9.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.13.0</id>
-		<title>Gateweave Guard 0.13.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.13.0"/>
-		<summary type="text">Install Bun 1.5 if you deploy from the command line, then run bun install and bun run deploy. The first bun install replaces what pnpm put in node_modules. There is no migration, and no new variable, secret or binding, so you can go back to 0.12.0 without losing anything. If you take Dependabot's pull requests: it leaves entries out of bun.lock. bun run repair:lock &lt;PR&gt; makes the lock again. (#135, #136, #138)</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.12.0</id>
-		<title>Gateweave Guard 0.12.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.12.0"/>
-		<summary type="text">No migration, variable, secret or binding changes. Update as usual. Repositories that already use Bun can get new findings at their next scan, within a day or on &quot;Scan now&quot;, and the alerts that go with critical and high ones.</summary>
 	</entry>
 </feed>

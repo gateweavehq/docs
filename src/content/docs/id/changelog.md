@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave ID"
   title: "Changelog"
-  version: "v0.20.1"
-  updatedAt: "2026-12-26T08:58:24Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.20.1/CHANGELOG.md"
+  version: "v0.20.3"
+  updatedAt: "2026-12-26T18:10:56Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.20.3/CHANGELOG.md"
   markdownUrl: "/markdown/id/changelog.md"
 ---
 Notable changes to Gateweave ID, newest first. The format follows
@@ -15,6 +15,31 @@ Notable changes to Gateweave ID, newest first. The format follows
 
 Each version's [GitHub release](https://github.com/gateweavehq/id/releases) carries the same notes.
 Publishing a release deploys it to Gateweave Cloud.
+
+## [0.20.3] - 2026-12-26
+
+### Fixed
+
+- **English pages write dates in English.** Until now a date could come in the language of your
+  browser. Times are still in your own time zone.
+  ([#243](https://github.com/gateweavehq/id/pull/243))
+
+### If you run your own
+
+- There is no migration, and no new variable, secret or binding, so you can go back to 0.20.2
+  without losing anything.
+
+## [0.20.2] - 2026-12-26
+
+### Fixed
+
+- **The owner can search the sign-up list for a long address.** The search failed when its text was
+  longer than 48 bytes. ([#237](https://github.com/gateweavehq/id/pull/237))
+
+### If you run your own
+
+- There is no migration, and no new variable, secret or binding, so you can go back to 0.20.1
+  without losing anything.
 
 ## [0.20.1] - 2026-12-26
 

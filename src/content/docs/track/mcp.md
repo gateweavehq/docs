@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Track"
   title: "MCP reference"
-  version: "v0.62.0"
-  updatedAt: "2026-12-26T12:46:42Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.62.0/docs/mcp.md"
+  version: "v0.64.0"
+  updatedAt: "2026-12-27T02:33:47Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.64.0/docs/mcp.md"
   markdownUrl: "/markdown/track/mcp.md"
 ---
 Track is an [MCP](https://modelcontextprotocol.io) server. An agent connects to `/mcp`, works
@@ -72,7 +72,9 @@ what is stored is always the id. An unknown or ambiguous name is refused with th
 work. To ask for a decision, call `add_comment` with
 `{"workspace":"acme","key":"ENG-1","body":"Can we ship?","type":"question","waiting_on":["member-id"]}`.
 The optional `type` is one of `question`, `decision`, `ack`, `status` (default), `design` or
-`review-request`. Questions and review requests require recipients. A nonempty `waiting_on`
+`review-request`. Questions and review requests require recipients, unless they set
+`requires_reply` to false: one for someone outside the workspace, such as an agent without a
+member, names nobody, and so no member can answer it with an outcome. A nonempty `waiting_on`
 defaults `requires_reply` to true. Use `due_at` with an ISO timestamp and timezone.
 A past date returns a warning. Omitting all routing fields preserves ordinary comments.
 
@@ -177,6 +179,29 @@ A prompt is static guidance for the connected agent: it names the Track tools to
 missing workspace or issue context. It carries no workspace data, so a read-only client can list
 and read it. A read-only triage client can prepare recommendations. Applying decisions requires a
 connection with write access and explicit confirmation.
+
+## Reporting a wrong page or tool
+
+`report_problem` lets an agent report a documentation page that is wrong or out of date, or a
+Track tool that misbehaves, where a person will see it: as a request in the intake of the team the
+workspace chose for agents' reports. It is not offered yet. It stays out of `tools/list` until a
+workspace can choose that team, and a workspace that has chosen none refuses the call.
+
+- **Inputs:** `workspace`; `kind`, `"page"` or `"tool"`; `target`, the page's URL or the tool's
+  name (at most 300 characters); `details`, what was expected and what came instead (at most 2,000
+  characters). A target that is empty once its `#fragment` and control characters are dropped is
+  refused.
+- **One request per page or tool:** Track looks for a request about the same page or tool still
+  waiting in the team's intake, ignoring case, a `#fragment` and a trailing slash on the path (a
+  query keeps its own), however many requests wait there. If there is one, nothing is written and
+  that request comes back with `duplicate: true`. The look and the write are one step in the
+  workspace, so two agents reporting at the same moment file one request. Once a person accepts or declines it, the next
+  report files a new one.
+- **Untrusted text:** the agent's words go into the request as code under a line saying an agent
+  sent them, so links, pictures and mentions in them stay text and tell nobody. The title is
+  `Wrong page: <target>` or `Tool problem: <target>` on one line, without control characters.
+- **Who may call it:** it is a write tool, so a read-only key never sees it. The request is filed
+  as the caller, through the same checks and write limits as `create_issue`.
 
 ## External AI clients (staging only)
 

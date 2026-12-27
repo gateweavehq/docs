@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Agents"
   title: "Architecture"
-  version: "v0.41.3"
-  updatedAt: "2026-12-26T08:19:11Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.3/docs/architecture.md"
+  version: "v0.44.0"
+  updatedAt: "2026-12-26T15:22:21Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.44.0/docs/architecture.md"
   markdownUrl: "/markdown/agents/architecture.md"
 ---
 How Gateweave Agents is built today. [spec.md](/agents/spec/) describes where it is going; this file
@@ -1810,7 +1810,15 @@ the CLI's requests, which answer a transient `503` that the CLI retries.
   by URL rather than through an `ai` binding, because the binding always calls Cloudflare: local
   development and the tests would need a Cloudflare login. Without the setting, requests go
   straight to the provider.
-- **Replies are Markdown**, rendered with `react-markdown` and GitHub's extensions. An image in
+- **A reply can hold parts of our own** (WEB-328): a code block in the language `gateweave-ui` with
+  one `{ component, props }`. The page draws it from the catalog in `packages/ui`, and only what a
+  chat may show: `Plan`, `Task`, `Figures` and `Choices`. Anything else, from an unknown name to an
+  extra key, stays the code block it is. Only the text of an agent's own reply is drawn so
+  (`<Markdown parts>`): a trigger's message, a person's, a tool's result and a wiki page keep the
+  block as code. No part acts: a choice puts its text into the message box,
+  and the person sends it. The model of a person's chat is told of the parts
+  (`packages/model/src/chat-parts.ts`); a trigger's turn and a team member's are not.
+- **Replies are Markdown**, drawn by our own `markdown-render.ts` with GitHub's extensions. An image in
   a reply shows as a link instead, so a reply cannot make the browser fetch an address it chose
   (which could carry the conversation away in its query).
 - **Deleting a conversation** removes its row, then destroys its Durable Object with the
@@ -2727,7 +2735,10 @@ each of which checks membership first, so a non-member gets the same "not found"
 workspace.
 
 - **Overview** counts what the registry holds and shows a matrix of repositories by the coding
-  agents each one configures, with each repository's drift.
+  agents each one configures, with each repository's drift. A new workspace's Overview asks what the
+  person wants to do first (`first-steps.tsx`) and shows the goal's steps. Each tick is read from what
+  the workspace holds (`firstSteps` in `getOverview`); only the open goal and "Hide" are kept, in the
+  browser.
 - **Projects** group repositories, and a project's page shows the same matrix for its
   repositories and the agents in them. Owners and admins create, edit and delete projects and
   choose their repositories; everyone else in the workspace sees them.

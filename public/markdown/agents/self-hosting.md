@@ -61,7 +61,7 @@ file unless you want them, and close what it opened.
 
 ## Deploy from the command line
 
-Requirements: Node.js 24 (22+ works) and Bun 1.5. [The quickstart](/agents/quickstart/) walks through
+Requirements: Node.js 26 (22+ works) and Bun 1.5. [The quickstart](/agents/quickstart/) walks through
 these steps and on to an agent's first answer through Workers AI.
 
 ```sh
@@ -602,6 +602,32 @@ AI on 20 November 2026. Choose another model in the agent's settings." Nothing c
 agent's model for you, because the next one costs something else: an owner or admin opens the
 agent under **Agents**, chooses **Edit**, and picks another model. Failed runs on the Runs page
 show which agents are left.
+
+### Optional PostHog AI figures
+
+This export is off by default. To enable it across the deployment, set the Worker secret
+`POSTHOG_AI_PROJECT_TOKEN` to your project token and `POSTHOG_AI_HOST` to its HTTPS ingestion
+origin, for example `https://eu.i.posthog.com`. Remove either setting to stop it.
+After each run, one background [batch](https://posthog.com/docs/api/capture)
+sends a trace, a generation per model call and a span per tool call. The trace records the
+run's duration and outcome even without calls. Each event has a null session ID.
+Run and call IDs are fresh and random. Connection and team edge steps are excluded.
+
+Generations report the public model and provider (or `unknown`), token counts including cache
+reads, time to first token when available, duration and a fixed error category on failure.
+PostHog sums the generation costs for the trace. Each generation includes its own estimated
+USD cost when known. The trace carries no duplicate token counts or costs.
+Only exact Track triage server and tool pairs are named. Other tools appear as `custom`.
+No prompts, responses, tool content, sizes, destinations, rule IDs, error text or user,
+repository or workspace identifiers are sent. Failed batches time out after two
+seconds or drop on error. Worker logs count dropped events without recording their contents.
+
+Both settings also enable [MCP analytics](https://posthog.com/docs/mcp-analytics/events) on both
+MCP servers. This is off by default and always off in the demo. Each tool handler reports its
+registered name, duration in milliseconds, success or failure, error category, a known client
+name (or `other`) and the server name and version. Each call gets a random identifier that names
+nobody.
+Arguments, results, error messages and user, workspace and session identifiers are excluded.
 
 ### Usage across workspaces
 

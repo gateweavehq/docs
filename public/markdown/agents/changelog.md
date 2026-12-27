@@ -8,6 +8,65 @@ read its entry before updating a self-hosted copy.
 Each version's [GitHub release](https://github.com/gateweavehq/agents/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
 
+## [0.44.0] - 2026-12-27
+
+An evaluation says what it is for before its first run, and PostHog shows a run as one trace.
+
+### Added
+
+- A run without an evaluation says what an evaluation is for and how to start one. ([#643](https://github.com/gateweavehq/agents/pull/643))
+- With the two PostHog settings set, the model and tool calls of one run arrive as one trace. No questions, answers or arguments are sent. ([#645](https://github.com/gateweavehq/agents/pull/645))
+
+## [0.43.1] - 2026-12-27
+
+The figures for PostHog that 0.43.0 promised now arrive.
+
+### Fixed
+
+- With the two PostHog settings set, the figures about model and MCP tool calls were never sent. They are now, and a failed attempt leaves a line in the log. ([#644](https://github.com/gateweavehq/agents/pull/644))
+
+## [0.43.0] - 2026-12-27
+
+Search reaches every page from the keyboard, chats have room on tablets, and self-hosters can send figures about model and tool calls to PostHog.
+
+### Added
+
+- **Search with Ctrl K.** Find pages, settings, projects, repositories, agents, teams and your own chats by name, from anywhere or with Search in the menu. ([#623](https://github.com/gateweavehq/agents/pull/623))
+- **Figures for PostHog, off by default.** With `POSTHOG_AI_PROJECT_TOKEN` and `POSTHOG_AI_HOST` set, a deployment sends the model, tokens, cost, duration and kind of error of each model call. No question, answer, name or workspace is sent. ([#639](https://github.com/gateweavehq/agents/pull/639))
+- The same two settings send the name, duration and result of each MCP tool call, without its arguments or its answer. ([#640](https://github.com/gateweavehq/agents/pull/640))
+
+### Fixed
+
+- An open chat has room between 768 and 1023 px: the menu and the conversations take turns there. On a phone, New leads to the choice of an agent. ([#629](https://github.com/gateweavehq/agents/pull/629))
+- Times and numbers are written the same way by the server and the browser, so pages no longer draw twice. ([#631](https://github.com/gateweavehq/agents/pull/631))
+- A run with more than 100 replays shows its totals again. ([#638](https://github.com/gateweavehq/agents/pull/638))
+
+## [0.42.0] - 2026-12-26
+
+Three screens are clearer: what a run did, what an agent answers in the chat, and what to do first in a new workspace.
+
+### Added
+
+- **First steps.** The Overview of a new workspace asks what you want to do first and shows the steps of that goal, with a button on the next one. A step is ticked when the workspace holds what it asks for, and a step you may not do names who can. ([#616](https://github.com/gateweavehq/agents/pull/616))
+- **Plans, figures and choices in the chat.** An agent can show a plan, a few figures or a list of choices as a drawn part of its reply. It can only name parts of our own catalog: anything else stays plain text. A choice fills your message box, and you send it. Text from a person, a tool or a trigger is never drawn. ([#615](https://github.com/gateweavehq/agents/pull/615))
+
+### Changed
+
+- **The run page** shows steps, nested runs, test results and policy findings as cards of one kind. Long tool names stay inside their card, also on a phone. ([#613](https://github.com/gateweavehq/agents/pull/613))
+- The message box grows with its text.
+
+### Fixed
+
+- **Searching the sign-up list and the MCP calls** no longer fails when the search is longer than 48 bytes. ([#619](https://github.com/gateweavehq/agents/pull/619))
+
+### Internal
+
+- Provider keys and spending caps, the Track setups, the review setup and row ids are checked with Valibot instead of zod. Each refusal says the same words as before.
+
+### Upgrade
+
+No migration in this release, and no new variable, secret or binding. Rolling back to 0.41.3 loses nothing but the changes above.
+
 ## [0.41.3] - 2026-12-26
 
 A small release. A refused request no longer repeats what was sent.

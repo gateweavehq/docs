@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/first-pull-reques
 source:
   product: "Gateweave Agents"
   title: "From zero to a first pull request"
-  version: "v0.41.3"
-  updatedAt: "2026-12-25T03:18:59Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.41.3/docs/first-pull-request.md"
+  version: "v0.44.0"
+  updatedAt: "2026-12-26T13:29:52Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.44.0/docs/first-pull-request.md"
   markdownUrl: "/markdown/agents/first-pull-request.md"
 ---
 Every step between an empty Cloudflare account and an agent on your own server that opens a pull
@@ -132,7 +132,7 @@ server, but agents cannot open merge requests on GitLab yet. For a pull request,
 
 ## 4. Turn sandboxes on
 
-Needs the Workers Paid plan, and a machine with Docker running, Node.js 24 (22+ works) and
+Needs the Workers Paid plan, and a machine with Docker running, Node.js 26 (22+ works) and
 Bun 1.5. Not tried in the rehearsal.
 
 1. Clone your copy of the repository and run `bun install`.
