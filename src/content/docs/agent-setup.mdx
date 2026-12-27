@@ -66,6 +66,12 @@ In Mail, a connected agent can see **zero mailboxes** until an owner or admin op
 Give it a dedicated mailbox when appropriate; keep outgoing mail waiting for approval or allow
 only the intended recipients instead of giving it broad automatic sending rights.
 
+What an agent reads can carry instructions from other people. An issue, a comment, a mail or a
+repository file may contain text written to steer the agent that reads it, and the agent may follow
+it as if you had asked. Review a tool call before it writes, sends or deletes anything, and where
+reading is enough, give the agent read access only: in Track, a [machine reader](/track/self-hosting/#ai-agents-mcp)
+sees only read tools; in Mail, grant reading without sending.
+
 Read-only documentation does not require a login. Product MCP access does. On Gateweave Cloud
 that means an account, and new accounts are by invitation for now, with a
 [waitlist](https://gateweave.com/waitlist); a self-hosted deployment signs in its own people. Give an agent only the
