@@ -1,0 +1,83 @@
+---
+/**
+ * Each product's mark, from its own repository's `.github/logo.svg`. Drawn inline, so it needs no
+ * request. The colors are the marks' own on a dark tile, the same in the light and dark theme.
+ * Decorative: the product's name always stands next to it.
+ */
+interface Props {
+	name: string;
+	size?: number;
+}
+
+const { name, size = 40 } = Astro.props;
+const light = "#fafafa";
+const accent = "#8b93ff";
+---
+
+<svg
+	viewBox="0 0 32 32"
+	width={size}
+	height={size}
+	fill="none"
+	stroke-linecap="round"
+	stroke-linejoin="round"
+	aria-hidden="true"
+	data-markdown-exclude=""
+>
+	<rect width="32" height="32" rx="8" fill="#18181b"></rect>
+	{
+		name === "track" && (
+			<>
+				<circle cx="16" cy="16" r="9" stroke={light} stroke-width="3" />
+				<path d="M16 10.5A5.5 5.5 0 0 1 16 21.5Z" fill={accent} />
+			</>
+		)
+	}
+	{
+		name === "agents" && (
+			<>
+				<path d="M16 9.5L9.5 21.5H22.5Z" stroke={accent} stroke-width="2.6" />
+				<circle cx="16" cy="9.5" r="3.6" fill={light} />
+				<circle cx="9.5" cy="21.5" r="3.6" fill={light} />
+				<circle cx="22.5" cy="21.5" r="3.6" fill={light} />
+			</>
+		)
+	}
+	{
+		name === "id" && (
+			<>
+				<path d="M16 18V25M16 20.8H20.2M16 25H20.2" stroke={accent} stroke-width="2.6" />
+				<circle cx="16" cy="12" r="5" stroke={light} stroke-width="3" />
+			</>
+		)
+	}
+	{
+		name === "mail" && (
+			<>
+				<path d="M8 12.5L16 18L24 12.5" stroke={accent} stroke-width="2.6" />
+				<rect x="7" y="9" width="18" height="14" rx="3" stroke={light} stroke-width="3" />
+			</>
+		)
+	}
+	{
+		name === "guard" && (
+			<>
+				<path
+					d="M16 7.5L23.5 10.3V15.6C23.5 20.1 20.4 23.3 16 24.8C11.6 23.3 8.5 20.1 8.5 15.6V10.3Z"
+					stroke={light}
+					stroke-width="3"
+				/>
+				<path d="M12.6 16.1L15.1 18.6L19.6 13.8" stroke={accent} stroke-width="2.6" />
+			</>
+		)
+	}
+	{
+		name === "backup" && (
+			<>
+				<path d="M8 16C8 17.9 11.6 19.4 16 19.4C20.4 19.4 24 17.9 24 16" stroke={accent} stroke-width="2.6" />
+				<ellipse cx="16" cy="10" rx="8" ry="3.2" stroke={light} stroke-width="3" />
+				<path d="M8 10V22C8 23.9 11.6 25.4 16 25.4C20.4 25.4 24 23.9 24 22V10" stroke={light} stroke-width="3" />
+			</>
+		)
+	}
+</svg>

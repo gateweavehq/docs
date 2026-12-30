@@ -294,6 +294,9 @@ describe("helpers", () => {
 		const track = documentTitle(`Quickstart${suffix}`, "Quickstart", "Gateweave Track");
 		expect(id).toBe(`Gateweave ID quickstart${suffix}`);
 		expect(track).toBe(`Gateweave Track quickstart${suffix}`);
+		expect(documentTitle("Gateweave Docs | Gateweave Docs", "Gateweave Docs")).toBe(
+			"Gateweave Docs",
+		);
 		expect(documentTitle(`Quickstart${suffix}`, "Quickstart")).toBe(`Quickstart${suffix}`);
 		expect(documentTitle(`Self-hosting${suffix}`, "Self-hosting", "Gateweave ID")).toBe(
 			`Self-hosting${suffix}`,

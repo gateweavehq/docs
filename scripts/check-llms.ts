@@ -108,15 +108,20 @@ function checkHomeMarkdown(file: string) {
 		if (!links.has(link)) problems.push(`/index.md: missing content link to ${link}`);
 	}
 	for (const content of [
-		"## Products",
+		"## What do you want to do?",
 		"## How the products fit together",
-		"## Where these pages come from",
-		"## For AI agents",
+		"## Connect your AI agent",
+		"claude mcp add --transport http gateweave-track https://track.gateweave.com/mcp",
+		"## Latest releases",
+		"## More ways to use these docs",
 		"**View as Markdown** and **Copy as Markdown**",
 		"page-specific **Copy prompt** action.",
 		"Track, Agents, Mail and Guard have MCP servers",
 	]) {
 		if (!markdown.includes(content)) problems.push(`/index.md: missing content ${content}`);
+	}
+	for (const pageOnly of ["[Section titled", "#tab-panel"]) {
+		if (markdown.includes(pageOnly)) problems.push(`/index.md: leaked ${pageOnly}`);
 	}
 }
 

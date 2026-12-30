@@ -1,6 +1,7 @@
 /* Gateweave's type and accent, as on gateweave.com and in the apps. */
 :root {
-	--sl-font: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+	--sl-font: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+	--sl-font-mono: "Geist Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
 	--sl-color-accent-low: oklch(0.3 0.09 272);
 	--sl-color-accent: oklch(0.62 0.17 272);
 	--sl-color-accent-high: oklch(0.87 0.06 272);
@@ -102,4 +103,10 @@
 .sl-markdown-content .table-scroll > table:not(:where(.not-content *)) {
 	display: table;
 	overflow: visible;
+}
+
+/* The site's name is not a link color: blue is for what a reader can follow in a text. */
+a.site-title {
+	color: var(--sl-color-white);
+	font-weight: 600;
 }

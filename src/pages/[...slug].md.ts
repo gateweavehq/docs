@@ -38,7 +38,13 @@ async function siteMarkdown(doc: DocsEntry, request: Request): Promise<string> {
 	});
 	const tree = htmlToMarkdown.parse(html);
 	visit(tree, "element", (node, index, parent) => {
-		if (!("dataMarkdownExclude" in node.properties) || index === undefined || !parent) return;
+		const { className, role } = node.properties;
+		// Parts that only make sense on the page: a heading's own anchor link, and a tab list.
+		const pageOnly =
+			"dataMarkdownExclude" in node.properties ||
+			role === "tablist" ||
+			(Array.isArray(className) && className.includes("sl-anchor-link"));
+		if (!pageOnly || index === undefined || !parent) return;
 		parent.children.splice(index, 1);
 		// The next sibling shifted into the removed element's index.
 		return [SKIP, index];

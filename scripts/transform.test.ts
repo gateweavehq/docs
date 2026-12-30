@@ -38,7 +38,7 @@ const id: Repository = {
 const at = (path: string, from = track): Context => ({ from, path, all: [track, id] });
 
 function cardsIn(page: string): string[] {
-	return [...page.matchAll(/product\("([^"]+)"\)/g)].map((match) => match[1] ?? "");
+	return [...page.matchAll(/release\("([^"]+)"\)/g)].map((match) => match[1] ?? "");
 }
 
 function missingCards(page: string, keys: string[]): string[] {

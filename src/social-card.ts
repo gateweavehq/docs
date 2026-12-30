@@ -29,6 +29,8 @@ export function cardTitle(title: string, product?: string): string {
  */
 export function documentTitle(headTitle: string, title: string, product?: string): string {
 	const named = cardTitle(title, product);
+	// The home page has the site's own title, so Starlight would write it twice.
+	if (headTitle === `${title} | ${title}`) return title;
 	return named !== title && headTitle.startsWith(title)
 		? named + headTitle.slice(title.length)
 		: headTitle;
