@@ -183,6 +183,10 @@
 						"slug": "agents/bun"
 					},
 					{
+						"label": "Shop assistant answers: test cases",
+						"slug": "agents/evaluations/shop-assistant"
+					},
+					{
 						"label": "Pull request review",
 						"slug": "agents/pull-request-review"
 					}

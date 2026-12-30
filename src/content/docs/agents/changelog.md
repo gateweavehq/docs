@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Agents"
   title: "Changelog"
-  version: "v0.44.0"
-  updatedAt: "2026-12-27T02:50:07Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.44.0/CHANGELOG.md"
+  version: "v0.44.1"
+  updatedAt: "2026-12-30T09:05:40Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.44.1/CHANGELOG.md"
   markdownUrl: "/markdown/agents/changelog.md"
 ---
 Notable changes to Gateweave Agents, newest first. The format follows
@@ -16,6 +16,19 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/agents/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
+
+## [0.44.1] - 2026-12-30
+
+### Fixed
+
+- **A tool call that a Workers AI model prints as text is no longer shown as the answer.** The run now
+  fails with a message that says what to do. The text is never carried out.
+  ([#648](https://github.com/gateweavehq/agents/pull/648))
+
+### If you run your own
+
+- There is no migration, and no new variable, secret or binding, so you can go back to 0.44.0
+  without losing anything.
 
 ## [0.44.0] - 2026-12-27
 

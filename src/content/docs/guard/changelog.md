@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Guard"
   title: "Changelog"
-  version: "v0.15.0"
-  updatedAt: "2026-12-26T17:17:26Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.15.0/CHANGELOG.md"
+  version: "v0.16.0"
+  updatedAt: "2026-12-30T12:52:33Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.16.0/CHANGELOG.md"
   markdownUrl: "/markdown/guard/changelog.md"
 ---
 Notable changes to Gateweave Guard, newest first. The format follows
@@ -18,6 +18,50 @@ Each version's [GitHub release](https://github.com/gateweavehq/guard/releases) c
 notes. Publishing a release deploys it.
 
 ## [Unreleased]
+
+## [0.16.0] - 2026-12-30
+
+The Findings page shows more at once, and a problem keeps its one Track issue when a repository changes its package manager.
+
+### Added
+
+- **Findings says how many findings are in its groups, and when the last scan ran.** Each group names
+  three of its sites. Open it for every site with its dates and actions.
+  ([#180](https://github.com/gateweavehq/guard/pull/180))
+- **On a phone the filters fold behind one button,** with the number of active filters. Search stays in
+  view, and more findings fit on the screen. ([#180](https://github.com/gateweavehq/guard/pull/180))
+
+### Fixed
+
+- **Labels on Findings are easier to read** in the light and the dark theme.
+  ([#180](https://github.com/gateweavehq/guard/pull/180))
+- **Moving from one lockfile to another keeps one Track issue.** Guard could close the issue and open a
+  second one for the same problem. A problem fixed after the move is now reported as fixed once.
+  ([#176](https://github.com/gateweavehq/guard/pull/176), [#178](https://github.com/gateweavehq/guard/pull/178))
+
+### If you run your own
+
+- One database migration, `0020`, adds an empty column to `finding`. `bun run deploy` applies it. You
+  can go back to 0.15.1, which ignores the column.
+
+## [0.15.1] - 2026-12-30
+
+### Fixed
+
+- **The menu on a phone says whether it is open, and Escape closes it.** A screen reader heard the
+  same words before and after the button was pressed.
+  ([#173](https://github.com/gateweavehq/guard/pull/173))
+- **Clicks work while a page switches to your local time.** If the time on a page changed as it
+  opened, Guard could redraw the page and miss your first click. This also affected the time a
+  finding was first seen.
+  ([#163](https://github.com/gateweavehq/guard/pull/163), [#166](https://github.com/gateweavehq/guard/pull/166))
+- **Numbers keep the same format as the page opens.** On Traffic, Findings, Connections and
+  Settings, a count such as 1,234 now keeps its comma regardless of your browser language.
+  ([#166](https://github.com/gateweavehq/guard/pull/166))
+
+### If you run your own
+
+- No database migration or configuration changes are needed. You can go back to 0.15.0.
 
 ## [0.15.0] - 2026-12-26
 

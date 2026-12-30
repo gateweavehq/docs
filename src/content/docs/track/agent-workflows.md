@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/agent-workflows.md
 source:
   product: "Gateweave Track"
   title: "Track agent reference"
-  version: "v0.64.0"
+  version: "v0.64.1"
   updatedAt: "2026-12-26T06:24:46Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.64.0/docs/agent-workflows.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.64.1/docs/agent-workflows.md"
   markdownUrl: "/markdown/track/agent-workflows.md"
 ---
 ## Repository map

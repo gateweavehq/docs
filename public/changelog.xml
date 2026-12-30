@@ -2,10 +2,58 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<id>https://docs.gateweave.com/changelog.xml</id>
 	<title>Gateweave: what's new</title>
-	<updated>2026-12-27T00:00:00Z</updated>
+	<updated>2026-12-30T00:00:00Z</updated>
 	<author><name>Gateweave</name></author>
 	<link rel="self" type="application/atom+xml" href="https://docs.gateweave.com/changelog.xml"/>
 	<link rel="alternate" type="text/html" href="https://docs.gateweave.com/changelog/"/>
+	<entry>
+		<id>https://github.com/gateweavehq/track/releases/tag/v0.64.1</id>
+		<title>Gateweave Track 0.64.1</title>
+		<updated>2026-12-30T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.64.1"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.64.0 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.44.1</id>
+		<title>Gateweave Agents 0.44.1</title>
+		<updated>2026-12-30T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.44.1"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.44.0 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.5</id>
+		<title>Gateweave ID 0.20.5</title>
+		<updated>2026-12-30T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.20.5"/>
+		<summary type="text">Better Auth is now 1.7.32. (#255) The settings table in docs/self-hosting.md now lists machine clients. (#258) There is no migration, and no new variable, secret or binding, so you can go back to 0.20.4 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.4</id>
+		<title>Gateweave ID 0.20.4</title>
+		<updated>2026-12-30T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.20.4"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.20.3 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/mail/releases/tag/v0.12.3</id>
+		<title>Gateweave Mail 0.12.3</title>
+		<updated>2026-12-30T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.12.3"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.16.0</id>
+		<title>Gateweave Guard 0.16.0</title>
+		<updated>2026-12-30T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.16.0"/>
+		<summary type="text">One database migration, 0020, adds an empty column to finding. bun run deploy applies it. You can go back to 0.15.1, which ignores the column.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.15.1</id>
+		<title>Gateweave Guard 0.15.1</title>
+		<updated>2026-12-30T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.15.1"/>
+		<summary type="text">No database migration or configuration changes are needed. You can go back to 0.15.0.</summary>
+	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/track/releases/tag/v0.64.0</id>
 		<title>Gateweave Track 0.64.0</title>
@@ -53,22 +101,10 @@
 		<summary type="text">The bodies of finished deliveries are gone for good after the update. You can go back to 0.60.0 without losing anything else.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/track/releases/tag/v0.60.0</id>
-		<title>Gateweave Track 0.60.0</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.60.0"/>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.42.0</id>
 		<title>Gateweave Agents 0.42.0</title>
 		<updated>2026-12-26T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.42.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.41.3</id>
-		<title>Gateweave Agents 0.41.3</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.41.3"/>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.3</id>
@@ -125,20 +161,6 @@
 		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.13.2 without losing anything.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.13.2</id>
-		<title>Gateweave Guard 0.13.2</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.13.2"/>
-		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.13.1 without losing anything. To get the first fix, check that the token of your Cloudflare connection has Zone › DNS › Read.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.0</id>
-		<title>Gateweave ID 0.20.0</title>
-		<updated>2026-12-25T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.20.0"/>
-		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.19.0 without losing anything.</summary>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/mail/releases/tag/v0.12.0</id>
 		<title>Gateweave Mail 0.12.0</title>
 		<updated>2026-12-25T00:00:00Z</updated>
@@ -149,25 +171,5 @@
 		<title>Gateweave Mail 0.11.0</title>
 		<updated>2026-12-25T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.11.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.13.1</id>
-		<title>Gateweave Guard 0.13.1</title>
-		<updated>2026-12-25T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.13.1"/>
-		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.13.0 without losing anything.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.19.0</id>
-		<title>Gateweave ID 0.19.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.19.0"/>
-		<summary type="text">Install Bun 1.5 if you deploy from the command line, then run bun install and bun run deploy. The first bun install replaces what pnpm put in node_modules. There is no migration, and no new variable, secret or binding, so you can go back to 0.18.1 without losing anything.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/mail/releases/tag/v0.10.0</id>
-		<title>Gateweave Mail 0.10.0</title>
-		<updated>2026-12-24T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.10.0"/>
 	</entry>
 </feed>

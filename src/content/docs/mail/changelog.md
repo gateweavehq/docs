@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Mail"
   title: "Changelog"
-  version: "v0.12.2"
-  updatedAt: "2026-12-26T18:10:56Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.12.2/CHANGELOG.md"
+  version: "v0.12.3"
+  updatedAt: "2026-12-30T12:11:16Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.12.3/CHANGELOG.md"
   markdownUrl: "/markdown/mail/changelog.md"
 ---
 Notable changes to Gateweave Mail, newest first. The format follows
@@ -16,6 +16,20 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/mail/releases) carries the same
 notes. Publishing a release deploys it.
+
+## [0.12.3] - 2026-12-30
+
+You can open messages with many different senders and approvers, and connect an agent even if you manage more than 100 workspaces.
+
+### Fixed
+
+- **Pages that name 100 people now load.** A page of 50 messages could fail to open if each message had a different sender and a different approver. This affected the mailbox, individual threads and the agent’s page. ([#193](https://github.com/gateweavehq/mail/pull/193))
+- **You can choose from all your workspaces when connecting an agent.** If you managed more than 100 workspaces, the page could fail before you could choose a mailbox. ([#193](https://github.com/gateweavehq/mail/pull/193))
+- **The browser tab names a missing page or workspace.** It said only “Gateweave Mail” before. ([#199](https://github.com/gateweavehq/mail/pull/199))
+
+### Upgrade
+
+Run `bun run deploy` as for 0.12.2. There is no D1 migration, no mailbox schema change, and no new variable, secret or binding. Going back to 0.12.2 loses nothing.
 
 ## [0.12.2] - 2026-12-26
 

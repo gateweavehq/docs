@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Track"
   title: "Changelog"
-  version: "v0.64.0"
-  updatedAt: "2026-12-27T03:46:58Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.64.0/CHANGELOG.md"
+  version: "v0.64.1"
+  updatedAt: "2026-12-30T09:01:22Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.64.1/CHANGELOG.md"
   markdownUrl: "/markdown/track/changelog.md"
 ---
 Notable changes to Gateweave Track, newest first. The format follows
@@ -16,6 +16,23 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/track/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
+
+## [0.64.1] - 2026-12-30
+
+### Fixed
+
+- **A project's board uses the whole page.** The details above it left the board about half the
+  height, and the wheel did nothing over them. They now scroll away, and the toolbar stays. Cycle
+  pages work the same way. ([#576](https://github.com/gateweavehq/track/pull/576))
+- **The buttons in the header stay on the screen.** Below 1280 px they take a row of their own when
+  they do not fit beside the title. ([#576](https://github.com/gateweavehq/track/pull/576))
+- **The plus button on a phone has a name for screen readers.** It is now called "New issue" at every
+  width. ([#576](https://github.com/gateweavehq/track/pull/576))
+
+### If you run your own
+
+- There is no migration, and no new variable, secret or binding, so you can go back to 0.64.0
+  without losing anything.
 
 ## [0.64.0] - 2026-12-27
 
