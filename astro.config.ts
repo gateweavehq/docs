@@ -41,9 +41,15 @@ export default defineConfig({
 				},
 			],
 			social: [{ icon: "github", label: "GitHub", href: "https://github.com/gateweavehq" }],
-			customCss: ["@fontsource-variable/inter", "./src/styles/theme.css"],
+			customCss: [
+				"@fontsource-variable/geist",
+				"@fontsource-variable/geist-mono",
+				"./src/styles/theme.css",
+				"./src/styles/home.css",
+			],
 			components: {
 				Footer: "./src/components/Footer.astro",
+				Hero: "./src/components/Hero.astro",
 				MarkdownContent: "./src/components/MarkdownContent.astro",
 				PageTitle: "./src/components/PageTitle.astro",
 			},

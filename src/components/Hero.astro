@@ -1,0 +1,103 @@
+---
+/** The home page's opening: what this site is, two ways in, and the prompt for an AI agent. */
+import Default from "@astrojs/starlight/components/Hero.astro";
+import AgentPrompt from "./AgentPrompt.astro";
+
+const { id, entry } = Astro.locals.starlightRoute;
+const isHome = id === "";
+const { title = entry.data.title, tagline } = entry.data.hero ?? {};
+---
+
+{
+	isHome ? (
+		<div class="home-hero">
+			<div class="home-hero-copy">
+				<h1 id="_top" data-page-title>
+					{title}
+				</h1>
+				<p>{tagline}</p>
+				<div class="home-hero-actions">
+					<a class="home-button primary" href="#what-do-you-want-to-do">
+						Pick a starting point
+					</a>
+					<a class="home-button" href="https://gateweave.com">
+						Gateweave Cloud
+					</a>
+				</div>
+			</div>
+			<AgentPrompt card />
+		</div>
+	) : (
+		<Default />
+	)
+}
+
+<style>
+	.home-hero {
+		position: relative;
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 2.5rem;
+		align-items: center;
+		padding-block: clamp(2rem, 6vw, 4.5rem) clamp(1rem, 3vw, 2rem);
+	}
+	.home-hero::before {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		inset: -2rem 0 0;
+		background-image:
+			linear-gradient(to right, var(--sl-color-hairline) 1px, transparent 1px),
+			linear-gradient(to bottom, var(--sl-color-hairline) 1px, transparent 1px);
+		background-size: 3rem 3rem;
+		mask-image: radial-gradient(ellipse 75% 70% at 50% 20%, black 20%, transparent 100%);
+	}
+	h1 {
+		margin: 0;
+		color: var(--sl-color-white);
+		font-size: clamp(2.25rem, 1.4rem + 3.6vw, 3.75rem);
+		font-weight: 600;
+		letter-spacing: -0.03em;
+		line-height: 1.08;
+		text-wrap: balance;
+	}
+	p {
+		max-width: 38rem;
+		margin: 1.25rem 0 0;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-lg);
+		text-wrap: pretty;
+	}
+	.home-hero-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+		margin-top: 1.75rem;
+	}
+	.home-button {
+		padding: 0.6rem 1.1rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.5rem;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-white);
+		font-weight: 500;
+		text-decoration: none;
+	}
+	.home-button:hover {
+		border-color: var(--sl-color-gray-3);
+	}
+	.home-button.primary {
+		border-color: var(--sl-color-white);
+		background: var(--sl-color-white);
+		color: var(--sl-color-black);
+	}
+	.home-button.primary:hover {
+		opacity: 0.88;
+	}
+	@media (min-width: 60rem) {
+		.home-hero {
+			grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+			gap: 3.5rem;
+		}
+	}
+</style>

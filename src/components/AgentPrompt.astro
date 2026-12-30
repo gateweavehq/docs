@@ -1,18 +1,35 @@
 ---
 interface Props {
 	excludeFromMarkdown?: boolean;
+	/** Shows the prompt itself above the button, as on the home page. */
+	card?: boolean;
 }
 
-const { excludeFromMarkdown } = Astro.props;
+const { excludeFromMarkdown, card } = Astro.props;
 const prompt = `Use Gateweave's official documentation at https://docs.gateweave.com/llms.txt. First find the relevant product and page, then read its Markdown version before answering or changing code. Check the page's source version and the product repository's AGENTS.md. For implementation work, follow that repository's instructions, verify the result, and link the documentation and pull request in your summary. Do not put secrets in prompts or source files.`;
 ---
 
-<button
-	type="button"
-	class="agent-prompt"
-	data-agent-prompt={prompt}
-	data-markdown-exclude={excludeFromMarkdown ? "" : undefined}>Copy prompt for an AI agent</button
->
+{
+	card ? (
+		<section class="agent-card" aria-labelledby="agent-card-title">
+			<h2 id="agent-card-title">Working with an AI agent?</h2>
+			<p>Give it this prompt. It finds the right page by itself.</p>
+			<blockquote>{prompt}</blockquote>
+			<button type="button" class="agent-prompt" data-agent-prompt={prompt}>
+				Copy prompt for an AI agent
+			</button>
+		</section>
+	) : (
+		<button
+			type="button"
+			class="agent-prompt"
+			data-agent-prompt={prompt}
+			data-markdown-exclude={excludeFromMarkdown ? "" : undefined}
+		>
+			Copy prompt for an AI agent
+		</button>
+	)
+}
 
 <script>
 	for (const button of document.querySelectorAll<HTMLButtonElement>("[data-agent-prompt]")) {
@@ -32,6 +49,37 @@ const prompt = `Use Gateweave's official documentation at https://docs.gateweave
 </script>
 
 <style>
+	.agent-card {
+		padding: 1.5rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		background: var(--sl-color-bg-nav);
+	}
+	.agent-card h2 {
+		margin: 0;
+		color: var(--sl-color-white);
+		font-size: var(--sl-text-lg);
+		font-weight: 600;
+	}
+	.agent-card p {
+		margin: 0.35rem 0 1rem;
+		color: var(--sl-color-gray-2);
+		font-size: var(--sl-text-sm);
+	}
+	.agent-card blockquote {
+		margin: 0 0 1rem;
+		padding: 0.9rem 1rem;
+		border: 1px solid var(--sl-color-hairline);
+		border-radius: 0.5rem;
+		background: var(--sl-color-bg);
+		color: var(--sl-color-gray-2);
+		font-family: var(--__sl-font-mono);
+		font-size: var(--sl-text-xs);
+		line-height: 1.6;
+	}
+	.agent-card .agent-prompt {
+		width: 100%;
+	}
 	.agent-prompt {
 		border: 1px solid var(--sl-color-text-accent);
 		border-radius: 0.35rem;

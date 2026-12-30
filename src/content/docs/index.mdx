@@ -5,190 +5,262 @@ template: splash
 editUrl: false
 next: false
 hero:
-  tagline: How to use, run and build on Gateweave's open-source business tools. Each one is a single Cloudflare Worker you can run on your own account, or use on Gateweave Cloud.
-  actions:
-    - text: Start with Track
-      link: /track/
-      icon: right-arrow
-    - text: Gateweave Cloud
-      link: https://gateweave.com
-      icon: external
-      variant: minimal
+  title: Build with Gateweave
+  tagline: Open-source tools for teams that work with AI agents. Each one is a single Cloudflare Worker that you can run on your own account or use on Gateweave Cloud.
 ---
 
-import { Card, CardGrid } from "@astrojs/starlight/components";
-import AgentPrompt from "../../components/AgentPrompt.astro";
+import { Code, TabItem, Tabs } from "@astrojs/starlight/components";
 import MarkdownActions from "../../components/MarkdownActions.astro";
+import ProductIcon from "../../components/ProductIcon.astro";
 import products from "../../generated/sources.json";
+import { latestReleases } from "../../latest-releases.ts";
+import whatsNew from "./changelog.md?raw";
 
-export function product(key) {
+export function release(key) {
 	const found = products.find((product) => product.key === key);
 	if (!found) throw new Error(`The sync does not know ${key}`);
-	return found;
+	return found.version === "main" ? "Not released yet" : found.version;
 }
 
-export function versioned(key) {
-	const found = product(key);
-	return `${found.summary} ${found.version === "main" ? "Not released yet." : `Version ${found.version}.`}`;
-}
+export const releases = latestReleases(whatsNew);
 
-## Products
+## What do you want to do?
 
-Gateweave Cloud takes new accounts by invitation for now. To ask for one, join the
-[waitlist](https://gateweave.com/waitlist). Every product also runs on your own Cloudflare account,
-with no invitation: each one's quickstart and self-hosting pages say how.
+Every product runs on your own Cloudflare account, with no invitation. The times were measured by
+following each quickstart in November 2026, without installing tools or signing in to Cloudflare.
 
 {/* The anchor elements stay on their own lines: the link validator does not see inline JSX. */}
-<CardGrid>
-	<Card title={product("track").name}>
-		<p>{versioned("track")}</p>
+<ul class="home-cards not-content">
+	<li>
+		<ProductIcon name="track" />
+		<h3>
+			<a href="/track/">Plan work that people and agents share</a>
+		</h3>
+		<p>Track is a realtime issue tracker that works offline and has AI agents as members.</p>
+		<p class="home-meta">{release("track")} · about 3 minutes to your first issue</p>
 		<ul>
 			<li>
-				<a href="/track/">Overview</a>
-			</li>
-			<li>
-				<a href="/track/quickstart/">Get started</a>
+				<a href="/track/quickstart/">Quickstart</a>
 			</li>
 			<li>
 				<a href="/track/self-hosting/">Self-host</a>
 			</li>
 			<li>
-				<a href="/track/#connect-an-ai-agent">MCP</a>
+				<a href="/track/mcp/">MCP</a>
 			</li>
 		</ul>
-	</Card>
-	<Card title={product("agents").name}>
-		<p>{versioned("agents")}</p>
+	</li>
+	<li>
+		<ProductIcon name="agents" />
+		<h3>
+			<a href="/agents/">Run coding agents on your repositories</a>
+		</h3>
+		<p>Agents shows who works where, runs your own agents and keeps a wiki of each repository.</p>
+		<p class="home-meta">{release("agents")} · about 3 minutes to your first workspace</p>
 		<ul>
 			<li>
-				<a href="/agents/">Overview</a>
+				<a href="/agents/quickstart/">Quickstart</a>
 			</li>
 			<li>
-				<a href="/agents/quickstart/">Get started</a>
-			</li>
-			<li>
-				<a href="/agents/self-hosting/">Self-host</a>
+				<a href="/agents/first-pull-request/">First pull request</a>
 			</li>
 			<li>
 				<a href="/agents/mcp/">MCP</a>
 			</li>
 		</ul>
-	</Card>
-	<Card title={product("id").name}>
-		<p>{versioned("id")}</p>
+	</li>
+	<li>
+		<ProductIcon name="id" />
+		<h3>
+			<a href="/id/">Add one sign-in to your apps</a>
+		</h3>
+		<p>ID is an OpenID Connect provider with passkeys and access rules, for Gateweave and for your own apps.</p>
+		<p class="home-meta">{release("id")} · about 3 minutes to a registered app</p>
 		<ul>
 			<li>
-				<a href="/id/">Overview</a>
+				<a href="/id/quickstart/">Quickstart</a>
 			</li>
 			<li>
-				<a href="/id/quickstart/">Get started</a>
+				<a href="/id/connect-an-app/">Connect an app</a>
 			</li>
 			<li>
 				<a href="/id/self-hosting/">Self-host</a>
 			</li>
 		</ul>
-	</Card>
-	<Card title={product("mail").name}>
-		<p>{versioned("mail")}</p>
+	</li>
+	<li>
+		<ProductIcon name="mail" />
+		<h3>
+			<a href="/mail/">Give people and agents a mailbox</a>
+		</h3>
+		<p>Mail runs mailboxes on one Worker. You decide which agent may read and which may send.</p>
+		<p class="home-meta">{release("mail")} · about 4 minutes up to the DNS record</p>
 		<ul>
 			<li>
-				<a href="/mail/">Overview</a>
-			</li>
-			<li>
-				<a href="/mail/quickstart/">Get started</a>
+				<a href="/mail/quickstart/">Quickstart</a>
 			</li>
 			<li>
 				<a href="/mail/self-hosting/">Self-host</a>
 			</li>
 			<li>
-				<a href="/mail/#connect-an-agent">MCP</a>
+				<a href="/mail/mcp/">MCP</a>
 			</li>
 		</ul>
-	</Card>
-	<Card title={product("guard").name}>
-		<p>{versioned("guard")}</p>
+	</li>
+	<li>
+		<ProductIcon name="guard" />
+		<h3>
+			<a href="/guard/">See security findings in one place</a>
+		</h3>
+		<p>Guard reads your Cloudflare account and your repositories, and can turn a finding into an issue.</p>
+		<p class="home-meta">{release("guard")} · about 3 minutes to a workspace</p>
 		<ul>
 			<li>
-				<a href="/guard/">Overview</a>
-			</li>
-			<li>
-				<a href="/guard/quickstart/">Get started</a>
+				<a href="/guard/quickstart/">Quickstart</a>
 			</li>
 			<li>
 				<a href="/guard/self-hosting/">Self-host</a>
 			</li>
 			<li>
-				<a href="/guard/self-hosting/#connect-an-ai-assistant">MCP</a>
+				<a href="/guard/mcp/">MCP</a>
 			</li>
 		</ul>
-	</Card>
-	<Card title={product("backup").name}>
-		<p>{versioned("backup")}</p>
+	</li>
+	<li>
+		<ProductIcon name="backup" />
+		<h3>
+			<a href="/backup/">Back up D1, R2, KV and Durable Objects</a>
+		</h3>
+		<p>Backup makes scheduled, encrypted copies of Cloudflare data and tests that they restore.</p>
+		<p class="home-meta">{release("backup")}</p>
 		<ul>
 			<li>
-				<a href="/backup/">Overview</a>
+				<a href="/backup/#quick-start">Quick start</a>
 			</li>
 			<li>
-				<a href="/backup/#quick-start">Get started</a>
-			</li>
-			<li>
-				<a href="/backup/deploy/">Self-host</a>
+				<a href="/backup/deploy/">Deploy</a>
 			</li>
 		</ul>
-	</Card>
-</CardGrid>
+	</li>
+</ul>
+
+### Guides for one job
+
+- [Put a sign-in in front of an app with Cloudflare Access](/id/cloudflare-access/)
+- [Sign in to Grafana with your own provider](/id/recipes/grafana/)
+- [Restore Cloudflare data from a backup](/backup/restore/)
+- [Automate issues with Zapier, Make or n8n](/track/automation/)
+
+Gateweave Cloud takes new accounts by invitation for now. To ask for one, join the
+[waitlist](https://gateweave.com/waitlist).
+
+## Connect your AI agent
+
+Track, Agents, Mail and Guard have MCP servers. An agent signs in as you, or with a key of its own
+where the product offers one, and can do only what that account may do.
+
+<Tabs>
+	<TabItem label="Track">
+		<Code
+			code="claude mcp add --transport http gateweave-track https://track.gateweave.com/mcp"
+			lang="sh"
+		/>
+	</TabItem>
+	<TabItem label="Agents">
+		<Code
+			code="claude mcp add --transport http gateweave-agents https://agents.gateweave.com/mcp"
+			lang="sh"
+		/>
+	</TabItem>
+	<TabItem label="Guard">
+		<Code
+			code="claude mcp add --transport http guard https://guard.gateweave.com/mcp"
+			lang="sh"
+		/>
+	</TabItem>
+	<TabItem label="Mail">
+		<Code
+			code="claude mcp add --transport http gateweave-mail https://mail.example.com/mcp"
+			lang="sh"
+		/>
+	</TabItem>
+</Tabs>
+
+These lines are for Claude Code. The first three use Gateweave Cloud, and Mail's stands for your own
+server. For another client or your own server, see [Agent setup](/agent-setup/).
 
 ## How the products fit together
 
-See where your apps, repositories and Cloudflare account connect to the Gateweave products.
+Each product works alone. Together they close a loop, from a finding to the pull request that fixes it.
 
-```mermaid
-flowchart TD
-	ID -- "OpenID Connect sign-in" --> Track
-	ID -- "OpenID Connect sign-in" --> Agents
-	ID -- "OpenID Connect sign-in" --> Mail
-	ID -- "OpenID Connect sign-in" --> Guard
-	ID -- "OpenID Connect sign-in" --> Apps["Your apps"]
-	Cloudflare["Your Cloudflare account"] -- "Security findings" --> Guard
-	Repositories -- "Security findings" --> Guard
-	Guard -- "Can file findings and fix requests as issues" --> Track
-	Track -- "Issues to work on" --> Agents
-	Agents -- "Opens pull requests, including fixes" --> Repositories
-	AI["AI agents"] -- "MCP" --> Track
-	AI -- "MCP" --> Agents
-	AI -- "MCP" --> Mail
-	AI -- "MCP" --> Guard
-	Backup -- "Backs up D1, Durable Object, R2 and KV data" --> Cloudflare
-```
+<ol class="home-loop not-content">
+	<li>
+		<ProductIcon name="guard" size={32} />
+		<h3>Guard finds it</h3>
+		<p>It reads your Cloudflare account and your repositories' lockfiles.</p>
+	</li>
+	<li>
+		<ProductIcon name="track" size={32} />
+		<h3>Track holds it</h3>
+		<p>A finding can become an issue, with an owner and a history.</p>
+	</li>
+	<li>
+		<ProductIcon name="agents" size={32} />
+		<h3>Agents works on it</h3>
+		<p>An agent takes the issue and opens a pull request.</p>
+	</li>
+	<li>
+		<svg
+			viewBox="0 0 32 32"
+			width="32"
+			height="32"
+			fill="none"
+			stroke="currentColor"
+			stroke-width="2.4"
+			stroke-linecap="round"
+			aria-hidden="true"
+			data-markdown-exclude=""
+		>
+			<circle cx="10" cy="8" r="3" />
+			<circle cx="10" cy="24" r="3" />
+			<circle cx="22" cy="12" r="3" />
+			<path d="M10 11V21M22 15C22 19 16 18 10.5 21" />
+		</svg>
+		<h3>You decide</h3>
+		<p>The change waits in your repository for your review.</p>
+	</li>
+</ol>
 
-- ID signs people in to Track, Agents, Mail, Guard and your own apps over OpenID Connect.
-- Guard reads your Cloudflare account and your repositories' lockfiles. It can file a finding as a
-  Track issue, and a dependency finding can ask Agents for a fix through Track.
-- Agents works from Track issues and opens pull requests in your repositories.
-- AI agents connect to Track, Agents, Mail and Guard over MCP.
-- Backup copies your Cloudflare account's D1, Durable Object, R2 and KV data.
+- **ID** signs people in to Track, Agents, Mail, Guard and your own apps over OpenID Connect.
+- **Mail** gives people and agents addresses, with reading and sending granted separately.
+- **Backup** copies your account's D1, Durable Object, R2 and KV data.
 
-## Where these pages come from
+## Latest releases
 
-Each product's pages are its own `README.md`, `docs/` and `CHANGELOG.md`, copied from [its
-repository](https://github.com/gateweavehq) at its latest release every day. Every page links to
-the file it came from, so a fix goes to the product's repository as a pull request.
+{/* prettier-ignore */}
+<ul class="home-releases not-content">
+	{releases.map(({ product, date, version, url }) => (
+		<li>
+			<time datetime={date}>
+				{new Date(date).toLocaleDateString("en", { dateStyle: "medium", timeZone: "UTC" })}
+			</time>
+			<strong>{product}</strong>
+			<a href={url}>{version}</a>
+		</li>
+	))}
+</ul>
 
-## For AI agents
+[What's new](/changelog/) has the upgrade notes, and there is an [Atom feed](/changelog.xml).
 
-<AgentPrompt excludeFromMarkdown />
+## More ways to use these docs
+
+- **As an agent skill:** `npx skills add docs.gateweave.com` lets an agent find the right page by itself.
+- **As plain text:** [`/llms.txt`](/llms.txt) lists every page, [`/llms-small.txt`](/llms-small.txt) is
+  the compact version and [`/llms-full.txt`](/llms-full.txt) has everything.
+- **As Markdown:** every page has **View as Markdown** and **Copy as Markdown**; product pages also have a
+  page-specific **Copy prompt** action.
+- **To contribute:** each product's pages come from [its repository](https://github.com/gateweavehq), copied
+  daily at its latest release. Every page links to its source, so a fix is a pull request there.
+  The [community rules](/community-rules/) say how that works.
+
 <MarkdownActions markdownUrl="/index.md" excludeFromMarkdown />
-
-See [Agent setup](/agent-setup/) for a short workflow to choose the right docs and connect product
-tools. Every page has **View as Markdown** and **Copy as Markdown**; product pages also have a
-page-specific **Copy prompt** action.
-
-The same pages as plain text, for a model's context:
-
-- [`/llms.txt`](/llms.txt) lists what is here.
-- [`/llms-full.txt`](/llms-full.txt) has every page, and [`/llms-small.txt`](/llms-small.txt) the same without changelogs and architecture notes.
-- Each product's pages on their own are linked from `/llms.txt`.
-
-An agent can also work in the products, not only read about them.
-Track, Agents, Mail and Guard have MCP servers; Agents' also answers questions from its repository
-wikis and can start runs. Their overviews say how to connect one.
