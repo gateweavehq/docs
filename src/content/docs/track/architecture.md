@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Track"
   title: "Architecture"
-  version: "v0.64.1"
-  updatedAt: "2026-12-26T17:19:36Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.64.1/docs/architecture.md"
+  version: "v0.65.0"
+  updatedAt: "2026-12-31T08:23:44Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.65.0/docs/architecture.md"
   markdownUrl: "/markdown/track/architecture.md"
 ---
 Gateweave Track is a realtime issue tracker that runs entirely on Cloudflare's developer platform.
@@ -699,6 +699,7 @@ uses their own provider: one path, differing only by configuration.
 - **Linking is never assumed.** The provider is not in `trustedProviders`, so an existing account
   links only when the provider says the address is verified and Track's account has verified it too.
   Anything but a JSON `true` in `email_verified` counts as unverified, since some providers send text.
+  A user who already has an account at the provider is given no second one, whatever the address says.
 - **Track keeps no tokens.** It signs people in and never acts for them at the provider, so the
   account hook clears them all, and the ID token too, as soon as it has served its purpose. The same
   goes for signing in with GitHub: the GitHub integration makes an exchange of its own. The client
@@ -1957,6 +1958,14 @@ Comments are ordinary synced rows. Any member can comment. Only the author edits
 there is a single writer and the last edit wins without any conflict check. The author or an
 admin can delete it.
 
+A comment records how it was written (`via`): `app` for what a person typed in the app, `mcp` for
+what came through MCP, and nothing for what the server or an import wrote, or what is older than
+the column. A routed comment that came through MCP also carries where it stands (`routingState`:
+type, `waiting_on` and whether it is still `open`). When an answer or a replacement closes a
+request, the server records that on the request and sends it to replicas again, without listing
+it in the public change feed. `inAgentLog` (`packages/protocol/src/agent-log.ts`) reads these to
+keep the agents' talk in a card's closed Agent log; the inbox reads the same rule.
+
 Activity, an issue's history, is written by the server as a side effect of issue mutations and
 never by clients. It cannot be forged, needs no prediction, and arrives in the same delta as the
 change it describes. Each entry is one person changing one field: status, priority, assignee,
@@ -2159,6 +2168,9 @@ rules and no client can skip them.
 - **`inbox.update`** marks up to 500 items (`MAX_INBOX_BATCH`) read or unread, archives them
   (which also reads them) or snoozes them. Each names the `updatedAt` the person saw, and an item
   with news since then is left alone, so nothing unseen is read or archived away.
+- **The agents' log is not news.** A comment through MCP that belongs in the card's Agent log
+  reaches nobody but those it mentions and those whose reply it asks for. A person named in
+  `waiting_on` hears of a request through MCP whether or not they followed the issue.
 - **Agents have no inbox.** They hear of their work through [webhooks](#webhooks); they are
   never subscribed and both mutations refuse them.
 - **Clean-up.** Deleting an issue deletes its subscriptions and items, and removing a member

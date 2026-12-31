@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/bun.md"
 source:
   product: "Gateweave Mail"
   title: "Working with Bun"
-  version: "v0.12.3"
-  updatedAt: "2026-12-26T08:05:46Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.12.3/docs/bun.md"
+  version: "v0.13.0"
+  updatedAt: "2026-12-31T05:49:48Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.0/docs/bun.md"
   markdownUrl: "/markdown/mail/bun.md"
 ---
 Bun 1.5 installs Mail's packages and runs its scripts. Node.js stays on PATH, because the scripts
@@ -68,6 +68,7 @@ guides and release notes name those two. See [Updating](/mail/self-hosting/#upda
 
 | Package    | Kept at | Why                                                                                                                                                                                                     |
 | ---------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `undici` 7 | 7.30.1  | High advisories below it (GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx and others). It only comes in through miniflare, for local dev and tests.                                       |
-| `ws` 8     | 8.23.0  | GHSA-37g9-w4hg-h9qr.                                                                                                                                                                                    |
+| `undici` 7 | 7.30.1  | High advisories below it (GHSA-xjj6-f33q-929c, GHSA-4w7w-5xrc-9h26, GHSA-2m5v-pch6-74hx and others). `bun.lock` holds no undici 7 today: miniflare, for local dev and tests, now brings 8.13.1.         |
+| `ws`       | 8.23.4  | GHSA-37g9-w4hg-h9qr and GHSA-rx28-c24h-x234. The override raises the 8.23.1 of miniflare. An older rule sends 8.0 to 8.22 to 8.23.0; `bun.lock` has none today.                                         |
+| `js-yaml`  | 4.3.3   | GHSA-2xrw-5p2q-h55j. xmlbuilder2 asks for 4.3.2, and the override raises it.                                                                                                                            |
 | `esbuild`  | 0.25.12 | Up to 0.24.2 any website can read a running esbuild dev server (GHSA-67mh-4wv8-2f99). drizzle-kit brings 0.18.20 through `@esbuild-kit/core-utils`, which only transforms and never starts that server. |

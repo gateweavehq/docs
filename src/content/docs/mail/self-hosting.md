@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Mail"
   title: "Self-hosting"
-  version: "v0.12.3"
-  updatedAt: "2026-12-24T20:47:20Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.12.3/docs/self-hosting.md"
+  version: "v0.13.0"
+  updatedAt: "2026-12-31T06:52:20Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.0/docs/self-hosting.md"
   markdownUrl: "/markdown/mail/self-hosting.md"
 ---
 Gateweave Mail runs on your own Cloudflare account as one Worker. It is early: today it has
@@ -495,7 +495,8 @@ without the provider changing it back. Someone whose address already has one lin
 the provider says the address is verified and they have verified it in Mail too, so anyone who could
 sign up at the provider with that address cannot take over the account. Without
 [email](#email) nobody can verify an address in Mail, so existing accounts stay with their
-passwords.
+passwords. An account here keeps one account at the provider: another one with the same address is
+refused, and the person signs in the way they did before or asks whoever runs the server.
 
 If the provider is down, its button says so, and everything else keeps working. People already
 signed in stay signed in, because Mail asks the provider nothing except when someone uses that

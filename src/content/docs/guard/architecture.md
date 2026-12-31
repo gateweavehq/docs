@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Guard"
   title: "Architecture"
-  version: "v0.16.0"
-  updatedAt: "2026-12-30T10:12:27Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.16.0/docs/architecture.md"
+  version: "v0.19.0"
+  updatedAt: "2026-12-31T09:49:26Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.0/docs/architecture.md"
   markdownUrl: "/markdown/guard/architecture.md"
 ---
 How Gateweave Guard is built today, and the shape it is planned to take. This file changes with
@@ -269,13 +269,53 @@ Cloudflare), `apps/web/src/server/connections/traffic.ts` (what a scan reads, ju
   `app.<zone>`, so no visitor of the site met it (SEC-123). The errors are counted by host as well,
   and only when a zone would get a finding are the busiest five hosts with 530s looked up
   (`hostsWithoutRecords`: the name itself, then a wildcard at each level up to the zone), with
-  Zone › DNS › Read, the optional permission DNSSEC reads with. Without it every error counts, as
-  before. Only whether a record exists is read, never its content.
+  Zone › DNS › Read, the optional permission DNSSEC reads with. Without it the
+  same hosts are looked up in public DNS over HTTPS (`hostsWithoutAddress`, Cloudflare's resolver,
+  no token sent): a name with neither an A nor an AAAA answer has no record. When that fails too,
+  every error counts. Only whether a record exists is read, never its content.
 - **The Traffic page** (`/$workspace/traffic`, `GET /api/traffic/<workspace>`) is for any member and
   answers a non-member as a missing workspace. Per zone it draws the stored days as inline SVG bars
   with a text summary beside it, and lists yesterday's top rules (marked "sampled", or "partial"), the
   top countries and hosts of the last seven days, and this week against last week. A zone with nothing
   stored says why: not scanned yet, no permission, or nothing acted on.
+
+### Asking the site
+
+For `always_https_not_enabled`, `tls_not_enabled` and `hsts_not_enabled`, Cloudflare speaks of the
+zone's setting, and a site whose own code or host does the job would look unsafe. So a scan asks the
+site itself (`connections/settings-check.ts`): a public DNS lookup, then at most one `HEAD` over
+http and one over https, following no redirect, with no cookie and a five second timeout. Only host
+names inside an active zone of the account are asked, five at a time and at most 100 a scan, those
+asked longest ago first. A scan of 100 names with an address makes 300 requests (100 lookups and
+200 to the sites), 400 where they have only IPv6.
+
+- **The site does it** (a redirect to https on the same name; a valid certificate; a `max-age`
+  above zero): the finding is resolved, not dismissed, with a note, and opens again when a later
+  check sees otherwise. After that it takes two checks in a row to close it, so a site that comes
+  and goes does not open and close its issue in Track on every scan.
+- **The name does not answer** (no address, or no connection on either): open at low severity.
+- **A timeout, a server error or a refusal** changes nothing. An uncertain check closes nothing.
+
+### Changes
+
+A scan of a Cloudflare connection reads the account's audit log (`GET /accounts/{id}/logs/audit`)
+with Account › Audit Logs › Read, which is optional: without it the connections page says the log
+was not read, never that nothing changed. It asks for successful changes only, oldest first, from
+the newest entry it has read, and an hour before it for entries logged late; a first read goes 30
+days back. A scan reads at most five pages of 100; with more, the page says it is behind and the
+next run comes within the hour.
+
+The person is not stored, not even as a hash. `packages/scan/src/audit-log.ts` names the fields that
+are read: an entry's id, the action and its time, the product, type and id of what changed, the zone
+id, and the actor's type, context and token id. The request and response bodies are turned into
+three yes-or-no facts in memory and dropped. The page links to Cloudflare's own log for who.
+
+`account_change` keeps one row for each change worth a look: an API token created or changed, a
+member added or changed, a rule or ruleset deleted or switched off, a DNS record whose proxy was set
+off, a weak SSL mode or minimum TLS version set, an Access application or policy deleted. The log
+gives no earlier value, so "switched off" and "weakened" say what was set, not what it was before.
+`account_change_count` counts every change by product and day; an entry logged late is listed but
+not counted. Both are kept 90 days and deleted by the daily run.
 
 ### The account's API tokens
 
@@ -477,6 +517,17 @@ Email shows titles, severities, counts and the names people gave a connection or
 token or its hint, an address, a lockfile's path or anything read from a request. The links need
 `BETTER_AUTH_URL`: the hourly run has no request to take the address from, so without it the email
 has no button and no unsubscribe link, and says where to change the setting instead.
+
+**The webhook.** An owner or admin can give a workspace one address, on the Notifications page, for
+Guard to call about new critical and high findings ([webhooks.md](/guard/webhooks/) has what it sends).
+It is off until then. The hourly run does it after the scans and the emails (`server/webhooks`), so
+a scan never waits for a receiver. A call and the mark on its findings (`finding.hooked_at`) are one
+batch, so a finding goes into one call; findings raised before the address was added are never sent,
+and credential incidents are not sent at all. A call that does not arrive is tried again after 1, 2,
+4 and 8 hours and a day after the first try, then given up, and the page says so. The signing secret
+is sealed like a connection's token (place `webhook:<workspace id>`) and resealed with the others.
+The address must be public https, asked when it is saved and before each call; redirects are not
+followed, and the receiver's answer is never read beyond its status.
 
 ### Credential incident reports
 
@@ -695,7 +746,8 @@ client and signs in in the browser. There is no key to copy.
   non-member gets the same "not found" as for a missing workspace, in the same words. What a role may
   do is not decided in the tools. Each tool calls the function the page's endpoint calls after
   "who is this member": `findingsOf`, `findingOf` and `changeFindingsAs` (`findings-gateway.ts`),
-  `scanNow` (`gateway.ts`) and `trafficOf` (`traffic-gateway.ts`). `list_connections` reads the
+  `scanNow` (`gateway.ts`), `protectionOf` (`protection-gateway.ts`) and `trafficOf`
+  (`traffic-gateway.ts`). `list_connections` reads the
   same connection rows through `connectionRefs`, without token fields. So a member's token can read
   and nothing else, an owner's or admin's can also dismiss a finding, with a reason held to the
   page's bounds, and start a scan under the page's limit of once in a few minutes per connection.
@@ -704,9 +756,12 @@ client and signs in in the browser. There is no key to copy.
   "new since I last looked", in the page's order, 50 by default and at most 200 a call, with a cursor
   that is only an offset); `get_finding` (all the page shows, for a package its installed and fixed
   versions, lockfile and repository, and who dismissed it and why); `dismiss_finding`;
-  `start_scan`, which waits for the scan and returns its outcome; and `traffic_summary` (the page's
+  `start_scan`, which waits for the scan and returns its outcome; `traffic_summary` (the page's
   periods: 14 days, this week against the last, yesterday's rules, the week's countries and hosts, and
-  what Cloudflare did by action; never addresses, user agents or paths, which Guard does not store).
+  what Cloudflare did by action; never addresses, user agents or paths, which Guard does not store);
+  and `protection_summary` (each zone's protection as the last scan stored it, with when it was read
+  and what differs from the advice; what Guard does not know is `unknown`, never off, and nothing is
+  read from Cloudflare for it).
   Reading through MCP does not clear the person's "New" badge.
 - **What is never returned:** a token, its hint, a sealed value, a rule's expression (Guard never
   reads one), the Track key, or anything of another workspace. A finding about multi-factor
@@ -931,7 +986,8 @@ Agents and Mail have the same code, and the same reasons.
   upgrade that moves it fails the tests rather than the deployment.
 - **Linking is never assumed.** The provider is not in `trustedProviders`, so an existing account
   links only when the provider says the address is verified and Guard's account has verified it
-  too. Anything but a JSON `true` in `email_verified` counts as unverified.
+  too. Anything but a JSON `true` in `email_verified` counts as unverified. A user who already has
+  an account at the provider is given no second one, whatever the address says.
 - **Guard keeps no tokens of the sign-in.** It signs people in and never acts for them at the
   provider, so the account hook clears them all, and the ID token too, as soon as it has served its
   purpose. The same goes for signing in with GitHub. (Tokens for the accounts and repositories

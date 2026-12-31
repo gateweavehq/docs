@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Guard"
   title: "Self-hosting"
-  version: "v0.16.0"
-  updatedAt: "2026-12-24T20:32:14Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.16.0/docs/self-hosting.md"
+  version: "v0.19.0"
+  updatedAt: "2026-12-31T06:51:24Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.0/docs/self-hosting.md"
   markdownUrl: "/markdown/guard/self-hosting.md"
 ---
 Gateweave Guard runs on your own Cloudflare account as one Worker. It is early: today it has
@@ -152,6 +152,7 @@ because `wrangler.jsonc` sets `keep_vars`.
 | `CLOUDFLARE_API_URL`          | For tests and mirrors: where Cloudflare's API is reached. Unset: `https://api.cloudflare.com/client/v4`.           |
 | `GITHUB_API_URL`              | For tests and mirrors: where GitHub's API is reached. Unset: `https://api.github.com`.                             |
 | `OSV_API_URL`                 | For tests and mirrors: where OSV is reached. Unset: `https://api.osv.dev/v1`.                                      |
+| `DNS_QUERY_URL`               | For tests and mirrors: where public DNS is asked over HTTPS. Unset: `https://cloudflare-dns.com/dns-query`.        |
 
 ### Connect an AI assistant
 
@@ -363,6 +364,9 @@ the provider says the address is verified and they have verified it in Guard too
 could sign up at the provider with that address cannot take over the account. Without
 [email](#email) nobody can verify an address in Guard, so existing accounts stay with their
 passwords.
+
+A person keeps to one account at the provider. If another one with the same address tries to sign in,
+Guard refuses it and the sign-in page says so.
 
 If the provider is down, its button says so, and everything else keeps working. People already
 signed in stay signed in, because Guard asks the provider nothing except when someone uses that

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Agents"
   title: "Architecture"
-  version: "v0.44.1"
-  updatedAt: "2026-12-26T15:22:21Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.44.1/docs/architecture.md"
+  version: "v0.47.0"
+  updatedAt: "2026-12-31T09:15:42Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.47.0/docs/architecture.md"
   markdownUrl: "/markdown/agents/architecture.md"
 ---
 How Gateweave Agents is built today. [spec.md](/agents/spec/) describes where it is going; this file
@@ -604,8 +604,8 @@ are `gitlab_connections` rows in the registry (`gitlab/connections.ts`).
 TypeScript with no I/O, so it runs in the Worker. The scanner lists the repository's tree, asks
 `wantsFile` which paths it needs, downloads those, and calls `detect`.
 
-- **One adapter per coding agent** (Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot and
-  Devin), each knowing only its own files, so a repository with just `AGENTS.md` has a Codex agent
+- **One adapter per coding agent** (Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot,
+  Devin and JetBrains Junie), each knowing only its own files, so a repository with just `AGENTS.md` has a Codex agent
   and nothing else. The vendor's documentation is linked at the top of each adapter.
 - **GitHub Copilot and Devin** are scanned (AGT-69) and written (AGT-74).
   - **Copilot** reads `.github/copilot-instructions.md`, `.github/instructions`, prompt files,
@@ -618,6 +618,15 @@ TypeScript with no I/O, so it runs in the Worker. The scanner lists the reposito
     Its MCP servers live in a file its docs keep out of Git, and its docs name no folder for
     skills, so a setup reports both as not written for it. A scan lists Devin once the repository
     has a file of Devin's own.
+- **JetBrains Junie** is scanned only. A Junie file at the project root enables the reader.
+  It combines `AGENTS.md`, `.junie/AGENTS.md`, the playbook and immediate rules, falling back
+  to `.junie/guidelines.md` or the files directly under `.junie/guidelines/`. It reads project
+  commands, subagents, skills and MCP servers in their default locations, including shared
+  `.agents` subagents and skills. Project settings can turn default locations off. Commands and
+  subagents have distinct keys when a file also serves as another agent's instructions.
+  The scan keeps server names, transport and variable names. It omits arbitrary arguments,
+  addresses, hook text and proxy settings, and masks provider keys. Custom Gemini context names
+  cannot expose structured configuration as raw instructions.
 - **Shared files are shared assets.** `detect` merges what the adapters find by asset key, so
   `AGENTS.md` or a `.agents/skills` folder is one asset that several agents read.
 - **Secrets stay in the adapters.** Settings and MCP configuration are stored as canonical JSON
@@ -1989,6 +1998,23 @@ includes matching tool and runner policy IDs from the runtime build. The runner 
 `gateweave-coding-runner-v1` identifies Gateweave's coding loop and sandbox application policy.
 Change the relevant ID when its policy changes. Image and package versions, provider model weights
 and exact tool replay are outside the claim.
+
+### Case runs
+
+A saved case whose setup is pinnable can be run again (`startCaseRun`). An owner or admin writes
+the message once on the case's run page (`evaluation_drafts.message`, empty until then) and starts
+a run there, which opens a conversation marked with the case (`conversations.case_of`) and takes
+the message as its one turn: nothing of the case's conversation is copied. The turn is admitted like any other, so pauses,
+limits and budgets apply, and only if its own setup is captured, with no memory, environment set or
+MCP server, on the case's repository. The run keeps the case (`runs.case_of`) and its setup digest,
+which `listCaseRuns` reads to tell whether the case already ran for a setup. It cannot be replayed.
+An agent's page names the cases that have not run with the digest its setup would capture now.
+
+A case run publishes nothing. The turn has the sandbox's tools alone: no MCP server, team edge,
+memory or `open_pull_request` is connected. Its sandbox checks out the case's commit detached and
+keeps it (`case-commit`, which also moves with the workspace): from then on git has no push
+window there, so no write token is minted for it. A commit GitHub no longer has stops the run
+with that reason, not as a failure.
 
 ### Synthetic run baseline
 

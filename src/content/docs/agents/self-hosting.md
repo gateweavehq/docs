@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Agents"
   title: "Self-hosting"
-  version: "v0.44.1"
-  updatedAt: "2026-12-27T01:50:28Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.44.1/docs/self-hosting.md"
+  version: "v0.47.0"
+  updatedAt: "2026-12-31T06:48:16Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.47.0/docs/self-hosting.md"
   markdownUrl: "/markdown/agents/self-hosting.md"
 ---
 Agents runs on your own Cloudflare account as one Worker. It uses:
@@ -454,7 +454,8 @@ without the provider changing it back. Someone whose address already has one lin
 the provider says the address is verified and they have verified it in Agents too, so anyone who could
 sign up at the provider with that address cannot take over the account. Without
 [email](#email) nobody can verify an address in Agents, so existing accounts stay with their
-passwords.
+passwords. An account here keeps one account at the provider: another one with the same address is
+refused, and the person signs in the way they did before or asks whoever runs the server.
 
 If the provider is down, its button says so, and everything else keeps working. People already
 signed in stay signed in, because Agents asks the provider nothing except when someone uses that

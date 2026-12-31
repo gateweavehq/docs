@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Agents"
   title: "MCP reference"
-  version: "v0.44.1"
-  updatedAt: "2026-12-24T07:48:50Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.44.1/docs/mcp.md"
+  version: "v0.47.0"
+  updatedAt: "2026-12-31T07:28:47Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.47.0/docs/mcp.md"
   markdownUrl: "/markdown/agents/mcp.md"
 ---
 `/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI agents can
@@ -97,6 +97,16 @@ For another client, a generic JSON config:
 Use your own address from the table above on a self-hosted copy. The client finds the
 authorization server from the `401` that `/mcp` answers without a token, and asks for the scopes
 it wants.
+
+## What an agent can stop and start
+
+An agent may stop things; only a signed-in person starts them again. Resuming a paused agent or
+trigger, raising or removing a limit, changing or switching off a rule, and accepting a held tool
+definition are done on Agents' own pages by a person with the role for it. No MCP tool does any of
+them.
+
+`run_agent` is the one MCP tool here that changes something: it starts a new run, and a paused
+agent refuses a new task. Asking again for a task that started before the pause returns that run. No tool here pauses an agent or lowers a limit yet; a person does that too.
 
 ## External AI clients (staging only)
 

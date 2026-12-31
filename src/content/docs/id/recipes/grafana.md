@@ -1,15 +1,22 @@
 ---
-title: "Sign in to Grafana with Gateweave ID"
+title: "Sign in to Grafana with OpenID Connect, tested values"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/recipes/grafana.md"
 source:
   product: "Gateweave ID"
-  title: "Sign in to Grafana with Gateweave ID"
-  version: "v0.20.5"
-  updatedAt: "2026-11-06T23:43:27Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.20.5/docs/recipes/grafana.md"
+  title: "Sign in to Grafana with OpenID Connect, tested values"
+  version: "v0.21.0"
+  updatedAt: "2026-12-31T04:42:17Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.21.0/docs/recipes/grafana.md"
   markdownUrl: "/markdown/id/recipes/grafana.md"
 ---
-Grafana works with ID's default settings, and can set each person's role from their groups.
+Grafana signs in with any OpenID Connect provider through its generic_oauth integration. This page gives
+the working settings — tested against a live OIDC server with Grafana 13.3.0 in Docker on 2026-11-06 —
+including the two that the reference pages bury: `use_pkce`, which defaults to false, and `auth_style`,
+which decides how the client secret is sent.
+
+The same block maps roles from the provider's groups, so an admin group in your workspace becomes Grafana
+Admin without a second user list. The values use Gateweave ID; the addresses of any OIDC provider drop
+into the same places.
 
 **How far this has been checked.** On 2026-11-06 a script ran this against ID's staging server, with Grafana
 13.3.0 in Docker on `localhost`, in Chromium. [What has not been tried](#what-has-not-been-tried) has the rest.

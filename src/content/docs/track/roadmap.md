@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/roadmap.md"
 source:
   product: "Gateweave Track"
   title: "Roadmap"
-  version: "v0.64.1"
+  version: "v0.65.0"
   updatedAt: "2026-12-24T18:51:32Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.64.1/docs/roadmap.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.65.0/docs/roadmap.md"
   markdownUrl: "/markdown/track/roadmap.md"
 ---
 Where Gateweave Track is going, in order. Dates are deliberately absent; each phase ships when its

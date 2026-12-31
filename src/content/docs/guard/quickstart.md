@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Guard"
   title: "Quickstart"
-  version: "v0.16.0"
-  updatedAt: "2026-12-24T16:59:16Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.16.0/docs/quickstart.md"
+  version: "v0.19.0"
+  updatedAt: "2026-12-30T17:12:01Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.0/docs/quickstart.md"
   markdownUrl: "/markdown/guard/quickstart.md"
 ---
 Following this page on 26 November 2026 took about 3 minutes, from a fresh clone to a signed-in
@@ -133,9 +133,6 @@ This is the shortest path: no custom domain, no sign-in provider and no email. T
    ```text
    $ bun run --cwd apps/web deploy
    $ node scripts/deploy.mjs
-   (!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, …
-     - import "./scripts/dev-secrets" without a file extension (vite.config.ts:…). Add the file extension
-   Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.
    ...
    vite v… building client environment for production...
    ...

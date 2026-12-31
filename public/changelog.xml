@@ -2,10 +2,88 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
 	<id>https://docs.gateweave.com/changelog.xml</id>
 	<title>Gateweave: what's new</title>
-	<updated>2026-12-30T00:00:00Z</updated>
+	<updated>2026-12-31T00:00:00Z</updated>
 	<author><name>Gateweave</name></author>
 	<link rel="self" type="application/atom+xml" href="https://docs.gateweave.com/changelog.xml"/>
 	<link rel="alternate" type="text/html" href="https://docs.gateweave.com/changelog/"/>
+	<entry>
+		<id>https://github.com/gateweavehq/track/releases/tag/v0.65.0</id>
+		<title>Gateweave Track 0.65.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.65.0"/>
+		<summary type="text">One migration of each workspace adds three empty columns and runs by itself. It deletes and rewrites nothing. Open tabs on the old version are asked to reload, and keep what was not yet sent. A production release stops when the Turnstile keys are missing or are test keys. (#643) If you go back to 0.64.2, the new columns stay unused and every comment is kept.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/track/releases/tag/v0.64.2</id>
+		<title>Gateweave Track 0.64.2</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.64.2"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.64.1 without losing anything.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.47.0</id>
+		<title>Gateweave Agents 0.47.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.47.0"/>
+		<summary type="text">The new migrations run by themselves and only add. You can go back to 0.46.0. Saved cases stay, but they cannot be run again there.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.46.0</id>
+		<title>Gateweave Agents 0.46.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.46.0"/>
+		<summary type="text">Migration 0079 adds two tables and one column to each workspace's registry. It runs by itself. You can go back to 0.45.0, but it does not know daily limits: those rules stop working there.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.45.0</id>
+		<title>Gateweave Agents 0.45.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.45.0"/>
+		<summary type="text">There is no migration, and no new variable, secret or binding. You can go back to 0.44.1, but it does not know Junie: its next scan removes the Junie agents and their access to code. After another update the agents come back, and a member has to give them that access again.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.21.0</id>
+		<title>Gateweave ID 0.21.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.21.0"/>
+		<summary type="text">The change is offered only where your server sends email and has BETTER_AUTH_URL. ws is 8.23.4 and js-yaml 4.3.3, which close published advisories. (#263) There is no migration, and no new variable, secret or binding, so you can go back to 0.20.5 and keep every account and address. There, a change still waiting for its code cannot be finished, and the activity list shows changes of address by their internal name.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/mail/releases/tag/v0.13.0</id>
+		<title>Gateweave Mail 0.13.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.13.0"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.19.0</id>
+		<title>Gateweave Guard 0.19.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.19.0"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.18.0</id>
+		<title>Gateweave Guard 0.18.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.18.0"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.17.0</id>
+		<title>Gateweave Guard 0.17.0</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.17.0"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.16.2</id>
+		<title>Gateweave Guard 0.16.2</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.16.2"/>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.16.1</id>
+		<title>Gateweave Guard 0.16.1</title>
+		<updated>2026-12-31T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.16.1"/>
+	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/track/releases/tag/v0.64.1</id>
 		<title>Gateweave Track 0.64.1</title>
@@ -41,20 +119,6 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.12.3"/>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.16.0</id>
-		<title>Gateweave Guard 0.16.0</title>
-		<updated>2026-12-30T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.16.0"/>
-		<summary type="text">One database migration, 0020, adds an empty column to finding. bun run deploy applies it. You can go back to 0.15.1, which ignores the column.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.15.1</id>
-		<title>Gateweave Guard 0.15.1</title>
-		<updated>2026-12-30T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.15.1"/>
-		<summary type="text">No database migration or configuration changes are needed. You can go back to 0.15.0.</summary>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/track/releases/tag/v0.64.0</id>
 		<title>Gateweave Track 0.64.0</title>
 		<updated>2026-12-27T00:00:00Z</updated>
@@ -68,43 +132,11 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.44.0"/>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.43.1</id>
-		<title>Gateweave Agents 0.43.1</title>
-		<updated>2026-12-27T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.43.1"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.43.0</id>
-		<title>Gateweave Agents 0.43.0</title>
-		<updated>2026-12-27T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.43.0"/>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/track/releases/tag/v0.63.0</id>
 		<title>Gateweave Track 0.63.0</title>
 		<updated>2026-12-26T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.63.0"/>
 		<summary type="text">You can go back to 0.62.0 without losing anything.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/track/releases/tag/v0.62.0</id>
-		<title>Gateweave Track 0.62.0</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.62.0"/>
-		<summary type="text">You can go back to 0.61.0 without losing anything.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/track/releases/tag/v0.61.0</id>
-		<title>Gateweave Track 0.61.0</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/track/releases/tag/v0.61.0"/>
-		<summary type="text">The bodies of finished deliveries are gone for good after the update. You can go back to 0.60.0 without losing anything else.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.42.0</id>
-		<title>Gateweave Agents 0.42.0</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.42.0"/>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.3</id>
@@ -121,13 +153,6 @@
 		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.20.1 without losing anything.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.20.1</id>
-		<title>Gateweave ID 0.20.1</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.20.1"/>
-		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.20.0 without losing anything. ID is now built and tested with Node.js 26. (#232) When Bun picks a new package version, it must be at least 3 days old, where it was 14. An install from the lock file keeps the locked versions. (#233)</summary>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/mail/releases/tag/v0.12.2</id>
 		<title>Gateweave Mail 0.12.2</title>
 		<updated>2026-12-26T00:00:00Z</updated>
@@ -140,36 +165,9 @@
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.12.1"/>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.15.0</id>
-		<title>Gateweave Guard 0.15.0</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.15.0"/>
-		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.14.1 without losing anything.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.14.1</id>
-		<title>Gateweave Guard 0.14.1</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.14.1"/>
-		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.14.0 without losing anything.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.14.0</id>
-		<title>Gateweave Guard 0.14.0</title>
-		<updated>2026-12-26T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.14.0"/>
-		<summary type="text">There is no migration, and no new variable, secret or binding, so you can go back to 0.13.2 without losing anything.</summary>
-	</entry>
-	<entry>
 		<id>https://github.com/gateweavehq/mail/releases/tag/v0.12.0</id>
 		<title>Gateweave Mail 0.12.0</title>
 		<updated>2026-12-25T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.12.0"/>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/mail/releases/tag/v0.11.0</id>
-		<title>Gateweave Mail 0.11.0</title>
-		<updated>2026-12-25T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.11.0"/>
 	</entry>
 </feed>

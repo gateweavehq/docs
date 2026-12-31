@@ -8,6 +8,85 @@ read its entry before updating a self-hosted copy.
 Each version's [GitHub release](https://github.com/gateweavehq/agents/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
 
+## [0.47.0] - 2026-12-31
+
+A run that went wrong can be kept as a case and run again later, to see whether today's setup does
+better.
+
+### Added
+
+- **Run a saved case again.** An owner or admin writes the case's message once on its run page and starts it again with today's
+  setup. The run begins at the commit the case started from and changes nothing outside: no push, no
+  pull request, no connected tools. If the commit is gone from GitHub, the run stops and is not counted
+  as failed. Only a case whose run kept its setup and its starting commit can run again, so older runs
+  cannot. ([#672](https://github.com/gateweavehq/agents/pull/672),
+  [#673](https://github.com/gateweavehq/agents/pull/673))
+- **See where a setup stands.** The page lists the case's runs, and the agent's page names saved cases that have
+  not run with the current setup. A run that stopped
+  early counts as run. Nothing starts by itself. ([#673](https://github.com/gateweavehq/agents/pull/673))
+
+### If you run your own
+
+- The new migrations run by themselves and only add.
+- You can go back to 0.46.0. Saved cases stay, but they cannot be run again there.
+
+## [0.46.0] - 2026-12-31
+
+A rule can limit how often an agent uses a tool in a day, and a person keeps to one account at the
+sign-in provider.
+
+### Added
+
+- **Daily limits for tool calls.** A rule on tool calls can now say how many calls each agent may make
+  in a UTC day, and the rules page shows today's count. A call over the limit does not run. A call
+  that runs and fails is counted, because it may still have done something. If the count cannot be
+  checked, the call does not run. ([#667](https://github.com/gateweavehq/agents/pull/667))
+
+### Fixed
+
+- **The `apply` hint after `check` keeps your folder.** Copying it could write to the current folder
+  instead of the one you checked. ([#594](https://github.com/gateweavehq/agents/pull/594))
+
+### Security
+
+- **One provider account for each person.** If you sign in through an OpenID Connect provider, a
+  second provider account with the same address is refused, and the sign-in page says what to do.
+  Joining a password account for the first time works as before.
+  ([#668](https://github.com/gateweavehq/agents/pull/668))
+
+### If you run your own
+
+- Migration 0079 adds two tables and one column to each workspace's registry. It runs by itself.
+- You can go back to 0.45.0, but it does not know daily limits: those rules stop working there.
+
+## [0.45.0] - 2026-12-31
+
+A scan reads JetBrains Junie projects, and a run that hit a limit shows the last lines of its log.
+
+### Added
+
+- **JetBrains Junie in a repository scan.** The scan finds a `.junie` project's instructions, rules,
+  skills, commands, subagents and MCP servers. It only reads them: a setup does not write Junie files.
+  Shared files such as `AGENTS.md` alone do not add a Junie agent.
+  ([#655](https://github.com/gateweavehq/agents/pull/655))
+
+### Fixed
+
+- **A run stopped by the time limit or by a full memory shows the end of its log.** Before, the
+  message named only the limit. ([#659](https://github.com/gateweavehq/agents/pull/659))
+
+### Security
+
+- `ws` 8.23.4 and `js-yaml` 4.3.3 close high advisories.
+  ([#663](https://github.com/gateweavehq/agents/pull/663))
+
+### If you run your own
+
+- There is no migration, and no new variable, secret or binding.
+- You can go back to 0.44.1, but it does not know Junie: its next scan removes the Junie agents and
+  their access to code. After another update the agents come back, and a member has to give them that
+  access again.
+
 ## [0.44.1] - 2026-12-30
 
 ### Fixed

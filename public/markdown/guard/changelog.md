@@ -10,6 +10,106 @@ notes. Publishing a release deploys it.
 
 ## [Unreleased]
 
+## [0.19.0] - 2026-12-31
+
+Guard shows what changed in a connected Cloudflare account, and emails the changes that matter.
+
+### Added
+
+- **What changed in the account.** The Connections page lists changes of the last 90 days: API tokens, members,
+  rules, DNS records, TLS settings and Access. It says what kind of change it was, in which product and when, and
+  links to Cloudflare's own log. Guard does not store who made it. This needs one more read permission on the
+  connection's token, "Account › Audit Logs › Read". Without it, the page says that nothing was read.
+  ([#195](https://github.com/gateweavehq/guard/pull/195))
+- **An email for the changes that matter.** The alert email also names an API token created or changed, a member
+  added or changed, a rule or ruleset deleted or switched off, and a DNS record that is no longer proxied. The
+  same people get it, with the same switch, at most once an hour. An account's first read sends nothing.
+  ([#196](https://github.com/gateweavehq/guard/pull/196))
+
+### Upgrade
+
+- Migrations 0023 and 0024 only add a table and columns. There is no new variable, secret or binding.
+- Existing connections work as before. To see changes, add the permission to the token in Cloudflare.
+- You can go back to 0.18.0: the list and its emails then stop, and nothing else changes.
+
+## [0.18.0] - 2026-12-31
+
+Guard can call an address of yours when a scan finds something serious, and it asks your site before it
+says that HTTPS is off.
+
+### Added
+
+- **A webhook for new findings.** An owner or admin can give the workspace one https address, on the
+  Notifications page. After the hourly run, Guard sends it the new critical and high findings in one signed
+  call, so that a script or an agent can start on them. It is off until you add an address. The page can send
+  a test, make a new secret and remove the address. The signature is the one Gateweave Track uses, so one
+  receiver serves both; [the guide](/guard/webhooks/) shows how
+  to check it. ([#193](https://github.com/gateweavehq/guard/pull/193))
+
+### Fixed
+
+- **Fewer false reports about HTTPS and HSTS.** Guard repeated the zone's setting, so a site that redirects to
+  https or sends HSTS by itself was listed as unsafe. A scan now asks the site first and closes the finding
+  with a note when the site does it. A site that does not answer stays listed, at low severity.
+  ([#192](https://github.com/gateweavehq/guard/pull/192))
+
+### Upgrade
+
+- Migrations 0021 and 0022 only add columns and tables. There is no new variable, secret or binding.
+- A scan now sends at most one plain and one secure request to each name with such a finding, and never
+  follows a redirect.
+- You can go back to 0.17.0. The webhook then stops, and the findings it closed come back with the next scan.
+
+## [0.17.0] - 2026-12-31
+
+An assistant can ask how each of your sites is protected, and a daily scan keeps its hour.
+
+### Added
+
+- **`protection_summary` for assistants.** Over MCP, an assistant can read the protection settings of each
+  zone that Guard last saw, together with when it saw them. It only reads, and only what a member of the workspace
+  sees on the page. ([#189](https://github.com/gateweavehq/guard/pull/189))
+
+### Fixed
+
+- **A daily scan no longer moves back by an hour every day.** The next scan was due a minute after the hourly run
+  had passed, so it waited for the next one. The run now takes what is due within ten minutes.
+  ([#190](https://github.com/gateweavehq/guard/pull/190))
+
+### Upgrade
+
+There is no migration, and no new variable, secret or binding. You can go back to 0.16.2 and lose nothing.
+
+## [0.16.2] - 2026-12-31
+
+A person keeps to one account at the sign-in provider.
+
+### Security
+
+- **One provider account for each person.** If you sign in through an OpenID Connect provider, a
+  second provider account with the same address is refused, and the sign-in page says what to do.
+  Joining a password account for the first time works as before.
+  ([#187](https://github.com/gateweavehq/guard/pull/187))
+
+### Upgrade
+
+There is no migration, and no new variable, secret or binding. Going back to 0.16.1 loses nothing.
+
+## [0.16.1] - 2026-12-31
+
+Guard no longer reports server errors for host names that somebody only guessed.
+
+### Fixed
+
+- **Requests for host names nobody made no longer count as a site's server errors when Guard's token
+  may not read DNS.** Guard now asks public DNS whether the name exists, so no permission has to be
+  added. ([#184](https://github.com/gateweavehq/guard/pull/184))
+
+### Security
+
+- **Two packages that Guard is built with are updated** to versions without known problems.
+  ([#183](https://github.com/gateweavehq/guard/pull/183))
+
 ## [0.16.0] - 2026-12-30
 
 The Findings page shows more at once, and a problem keeps its one Track issue when a repository changes its package manager.

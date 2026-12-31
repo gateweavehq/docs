@@ -183,6 +183,10 @@
 						"slug": "agents/bun"
 					},
 					{
+						"label": "Where a tool call's values come from",
+						"slug": "agents/design/value-provenance"
+					},
+					{
 						"label": "Shop assistant answers: test cases",
 						"slug": "agents/evaluations/shop-assistant"
 					},
@@ -373,6 +377,10 @@
 					{
 						"label": "Working with Bun",
 						"slug": "guard/bun"
+					},
+					{
+						"label": "Webhooks",
+						"slug": "guard/webhooks"
 					}
 				]
 			},

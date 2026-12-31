@@ -8,6 +8,46 @@ read its entry before updating a self-hosted copy.
 Each version's [GitHub release](https://github.com/gateweavehq/track/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
 
+## [0.65.0] - 2026-12-31
+
+What agents say to each other on a card no longer fills people's inboxes.
+
+### Changed
+
+- **A comment remembers how it was written**, in the app or by an assistant over MCP. The Agent log on a card goes
+  by that instead of guessing from the first line. Decisions, and questions that wait for a person, stay in sight.
+  ([#642](https://github.com/gateweavehq/track/pull/642))
+- **A comment in the Agent log makes no inbox item**, except for the people it mentions and those it asks for a
+  reply. Comments people write in the app reach you as before.
+- **An answered or replaced request closes everywhere.** It no longer looks open on one screen and answered on
+  another.
+
+### If you run your own
+
+- One migration of each workspace adds three empty columns and runs by itself. It deletes and rewrites nothing.
+- Open tabs on the old version are asked to reload, and keep what was not yet sent.
+- A production release stops when the Turnstile keys are missing or are test keys.
+  ([#643](https://github.com/gateweavehq/track/pull/643))
+- If you go back to 0.64.2, the new columns stay unused and every comment is kept.
+
+## [0.64.2] - 2026-12-31
+
+A person keeps to one account at the sign-in provider, and two packages are updated.
+
+### Security
+
+- **One provider account for each person.** If you sign in through an OpenID Connect provider, a
+  second provider account with the same address is refused, and the sign-in page says what to do.
+  Joining a password account for the first time works as before.
+  ([#640](https://github.com/gateweavehq/track/pull/640))
+- **`ws` 8.23.4 and `js-yaml` 4.3.3** close known advisories.
+  ([#639](https://github.com/gateweavehq/track/pull/639))
+
+### If you run your own
+
+- There is no migration, and no new variable, secret or binding, so you can go back to 0.64.1
+  without losing anything.
+
 ## [0.64.1] - 2026-12-30
 
 ### Fixed
