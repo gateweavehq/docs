@@ -65,7 +65,7 @@ scripts; Node stays on PATH, because Wrangler and the build scripts run on it.
 | `bun run dev` | Run the site on http://localhost:4730 |
 | `bun run sync` | Copy the products' docs again (set `GITHUB_TOKEN` to raise GitHub's limit) |
 | `bun run whats-new` | Rebuild the What's new page and feed from the changelog pages already here (no network) |
-| `bun run check` | Biome lint and format, and Astro's type check (`bun run format` fixes most Biome findings) |
+| `bun run check` | Biome lint and format, Oxlint's faults-only rules with types (`.oxlintrc.json`), and Astro's type check (`bun run format` fixes most Biome findings) |
 | `bun run test` | Run the tests for `scripts/` |
 | `bun run build` | Build the site into `dist/`, then check every page's social card and tags |
 | `bun run verify` | Everything CI runs: check, test, build |
