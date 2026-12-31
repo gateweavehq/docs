@@ -98,6 +98,7 @@ and changes many files; do not run it as part of an unrelated change.
   `ws` 8.23.0 for GHSA-37g9-w4hg-h9qr; `domutils` 4.1.2 under `css-select`, because css-select 6
   asks for domutils 3 and the fix for GHSA-42h4-gpjh-8xhf and GHSA-67qx-9g9r-35qr is only in 4.1;
   `dompurify` 3.5.0 for GHSA-hrxw-jjj6-2g2j.
+- Commits, pull requests and comments carry no AI attribution: no `Co-authored-by` trailer naming an AI and no "Generated with" line.
 - Commits follow [Conventional Commits](https://www.conventionalcommits.org). The sync's own
   commits are `docs: sync from the products' repositories`.
 - Pull requests are reviewed and merged by a maintainer; the repository's CLA applies (see
