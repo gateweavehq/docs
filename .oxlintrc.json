@@ -1,0 +1,39 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	// Faults only, with types: Oxlint's group for code that is wrong. Biome keeps style and formatting.
+	"plugins": ["typescript"],
+	"categories": { "correctness": "error" },
+	"options": { "typeAware": true },
+	"rules": {
+		// node:test's test() and its hooks answer with a promise the runner itself waits for.
+		"typescript/no-floating-promises": [
+			"error",
+			{
+				"allowForKnownSafeCalls": [
+					{
+						"from": "package",
+						"package": "node:test",
+						"name": [
+							"test",
+							"describe",
+							"it",
+							"suite",
+							"before",
+							"after",
+							"beforeEach",
+							"afterEach"
+						]
+					}
+				]
+			}
+		],
+		"typescript/no-misused-promises": "error",
+		"typescript/no-unsafe-enum-comparison": "error",
+		"eslint/no-unreachable": "error"
+	},
+	"overrides": [
+		// The JavaScript files declare no types, so the rule cannot tell that each array sorted there holds strings.
+		{ "files": ["**/*.mjs"], "rules": { "typescript/require-array-sort-compare": "off" } }
+	],
+	"ignorePatterns": ["dist/**", "src/generated/**"]
+}
