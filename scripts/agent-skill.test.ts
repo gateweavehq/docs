@@ -41,6 +41,20 @@ describe("agent skill", () => {
 		expect(files.has("references/cli.md")).toBe(true);
 	});
 
+	it("links every synced Markdown page exactly once from its product reference", () => {
+		const missing: string[] = [];
+		for (const { key } of products) {
+			const reference = files.get(`references/${key}.md`) ?? "";
+			const dir = join(root, "public/markdown", key);
+			for (const name of readdirSync(dir, { recursive: true, encoding: "utf8" })) {
+				if (!name.endsWith(".md")) continue;
+				const path = markdownPath(`${key}/${name.replaceAll("\\", "/").slice(0, -3)}`);
+				if (reference.split(`](${SITE}${path})`).length !== 2) missing.push(path);
+			}
+		}
+		expect(missing).toEqual([]);
+	});
+
 	it("pins each reference to the version the docs were synced at", () => {
 		expect(files.get("references/track.md")).toMatch(
 			/Written against (release v\d|the `main` branch)/,

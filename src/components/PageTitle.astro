@@ -20,7 +20,7 @@ const assistantPrompt = source
 <Default />
 {
 	source && (
-		<p class="source">
+		<p class="source" data-pagefind-ignore>
 			{source.product} · {source.version === "main" ? "unreleased" : source.version} ·{" "}
 			<time datetime={source.updatedAt}>
 				Last updated {new Date(source.updatedAt).toLocaleDateString("en", { dateStyle: "medium", timeZone: "UTC" })}

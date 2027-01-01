@@ -54,10 +54,10 @@ function headLinks(page: string): Record<string, string>[] {
 		.map((node) => attrs(node));
 }
 
-function elements(page: string, nodeName: string): Record<string, string>[] {
+function elements(page: string, ...names: string[]): Record<string, string>[] {
 	const found: Record<string, string>[] = [];
 	const walk = (node: Node) => {
-		if (node.nodeName === nodeName) found.push(attrs(node));
+		if (names.includes(node.nodeName)) found.push(attrs(node));
 		for (const child of node.childNodes ?? []) walk(child);
 	};
 	const document = parsePage(page);
@@ -175,6 +175,14 @@ for (const page of htmlPages()) {
 		checkHomeMarkdown(file);
 	} else if (page === "agent-setup") {
 		checkAgentSetupMarkdown(file);
+	}
+	for (const control of elements(page, "div", "p")) {
+		if (
+			control.class?.split(/\s+/).some((name) => name === "doc-actions" || name === "source") &&
+			!("data-pagefind-ignore" in control)
+		) {
+			problems.push(`/${page}: Pagefind includes documentation controls or source information`);
+		}
 	}
 	const copyButtons = elements(page, "button").filter(
 		(button) => button["data-doc-markdown"] === markdown,

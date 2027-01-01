@@ -57,16 +57,19 @@ function pagesOf(root: string, key: string): string[] {
 		...(product.groups.reference ?? []),
 		"changelog",
 	];
-	const pages: string[] = [];
+	const files = readdirSync(dir, { recursive: true, encoding: "utf8" })
+		.filter((name) => name.endsWith(".md"))
+		.map((name) => name.replaceAll("\\", "/"))
+		.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
+	// Keep the curated order, then include new pages before the sidebar has grouped them.
+	const pages = new Set<string>();
 	for (const slug of slugs) {
-		if (existsSync(join(dir, `${slug}.md`))) pages.push(`${key}/${slug}.md`);
-		else if (existsSync(join(dir, slug)) && statSync(join(dir, slug)).isDirectory()) {
-			for (const file of readdirSync(join(dir, slug)).sort()) {
-				if (file.endsWith(".md")) pages.push(`${key}/${slug}/${file}`);
-			}
+		for (const file of files) {
+			if (file === `${slug}.md` || file.startsWith(`${slug}/`)) pages.add(file);
 		}
 	}
-	return [...new Set(pages)];
+	for (const file of files) pages.add(file);
+	return [...pages].map((file) => `${key}/${file}`);
 }
 
 function productReference(root: string, source: Source): string {
@@ -109,7 +112,11 @@ function productReference(root: string, source: Source): string {
 	}
 	lines.push("", "## Key pages", "");
 	for (const page of pages) {
-		if (page.endsWith("/index.md") || page.endsWith("/quickstart.md") || page.endsWith("/mcp.md"))
+		if (
+			page === `${source.key}/index.md` ||
+			page === `${source.key}/quickstart.md` ||
+			page === `${source.key}/mcp.md`
+		)
 			continue;
 		lines.push(`- [${titleOf(root, page)}](${url(page)})`);
 	}
