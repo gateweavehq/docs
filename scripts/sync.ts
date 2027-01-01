@@ -10,7 +10,7 @@ import { mkdir, rm, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { OWNER, type Product, products } from "./products.ts";
 import { type SidebarGroup, sidebarFor } from "./sidebar.ts";
-import { convert, isAsset, pageUrl, type Repository, slugOf } from "./transform.ts";
+import { convert, isAsset, pageUrl, type Repository, slugOf, titleFor } from "./transform.ts";
 import { buildWhatsNew, FEED_PATH, PAGE_PATH, type WhatsNewSource } from "./whats-new.ts";
 
 const root = join(import.meta.dirname, "..");
@@ -101,21 +101,6 @@ async function read(product: Product): Promise<Fetched> {
 	};
 }
 
-/** Titles that would be the same for every product say which one they are about. */
-function titleFor(title: string, product: Product): string {
-	const short = product.name.replace(/^Gateweave /, "");
-	switch (title) {
-		case "Architecture":
-		case "Changelog":
-		case "Roadmap":
-			return `${short} ${title.toLowerCase()}`;
-		case "Self-hosting":
-			return `Self-hosting ${short}`;
-		default:
-			return title;
-	}
-}
-
 function fallbackTitle(slug: string, product: Product): string {
 	return slug === "" ? product.name : (slug.split("/").at(-1) ?? slug);
 }
@@ -148,6 +133,27 @@ for (const product of products) {
 	fetched.push(result);
 }
 const all = fetched.map((f) => f.repository);
+
+// A title two products' pages share is told apart by the product's name in front of it (titleFor).
+const titlesByProduct = new Map<string, Set<string>>();
+for (const { product, repository, files } of fetched) {
+	for (const [path, bytes] of files) {
+		const slug = slugOf(path);
+		if (slug === null) continue;
+		const { title } = convert(
+			new TextDecoder().decode(bytes),
+			{ from: repository, path, all },
+			fallbackTitle(slug, product),
+		);
+		const products = titlesByProduct.get(title) ?? new Set<string>();
+		products.add(product.key);
+		titlesByProduct.set(title, products);
+	}
+}
+const shared = new Set(
+	[...titlesByProduct].filter(([, products]) => products.size > 1).map(([title]) => title),
+);
+
 const titles = new Map<string, string>();
 for (const { product, repository, files } of fetched) {
 	for (const [path, bytes] of files) {
@@ -158,7 +164,7 @@ for (const { product, repository, files } of fetched) {
 			{ from: repository, path, all },
 			fallbackTitle(slug, product),
 		);
-		titles.set(pageUrl(product.key, slug), titleFor(title, product));
+		titles.set(pageUrl(product.key, slug), titleFor(title, product, shared));
 	}
 }
 
@@ -193,7 +199,7 @@ for (const { product, repository, version, pageDates, files } of fetched) {
 			});
 		}
 		const header = frontMatter({
-			title: titleFor(page.title, product),
+			title: titleFor(page.title, product, shared),
 			description: page.description,
 			editUrl: `https://github.com/${OWNER}/${product.repo}/edit/main/${path}`,
 			source: {
@@ -209,7 +215,7 @@ for (const { product, repository, version, pageDates, files } of fetched) {
 		await write(join(contentDir, product.key, file), header + page.body);
 		await write(
 			join(markdownDir, product.key, file),
-			`# ${titleFor(page.title, product)}\n\n${page.markdown}`,
+			`# ${titleFor(page.title, product, shared)}\n\n${page.markdown}`,
 		);
 	}
 	sidebar.push(sidebarFor(product, labels));

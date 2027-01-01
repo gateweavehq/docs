@@ -1,5 +1,6 @@
 ---
 title: "The Gateweave ecosystem"
+description: "Gateweave is the umbrella for a family of open-source business tools that run natively on Cloudflare. Gateweave Track, the issue tracker in this repository, is"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/ecosystem.md"
 source:
   product: "Gateweave Track"

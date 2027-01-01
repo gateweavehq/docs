@@ -1,5 +1,6 @@
 ---
 title: "External writes: effect-bound approvals"
+description: "Track's external MCP facade is read-only. This document is the design gate for the first write. It adds no tools, endpoints, or enabled action classes. It"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/external-writes.md"
 source:
   product: "Gateweave Track"

@@ -1,12 +1,13 @@
 ---
-title: "Quickstart"
+title: "Mail quickstart"
+description: "A fresh clone gets you Gateweave Mail on your own Cloudflare account, at a workers.dev address, deployed from the command line, with you signed in as its first"
 editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Mail"
   title: "Quickstart"
-  version: "v0.13.17"
+  version: "v0.13.18"
   updatedAt: "2027-01-01T07:49:55Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.13.17/docs/quickstart.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.18/docs/quickstart.md"
   markdownUrl: "/markdown/mail/quickstart.md"
 ---
 A fresh clone gets you Gateweave Mail on your own Cloudflare account, at a workers.dev address,

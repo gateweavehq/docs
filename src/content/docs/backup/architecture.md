@@ -1,5 +1,6 @@
 ---
 title: "Backup architecture"
+description: "Gateweave Backup keeps copies of what an app on Cloudflare stores (D1 databases, Durable Objects' SQLite, R2 buckets and KV namespaces) somewhere a mistake or"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Backup"

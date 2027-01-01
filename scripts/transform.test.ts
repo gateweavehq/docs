@@ -17,6 +17,7 @@ import {
 	rewriteHtml,
 	rewriteUrl,
 	slugOf,
+	titleFor,
 } from "./transform.ts";
 
 const track: Repository = {
@@ -348,6 +349,92 @@ describe("pages", () => {
 		expect(convert("Just text.\n", at("docs/self-hosting.md"), "self-hosting").title).toBe(
 			"self-hosting",
 		);
+	});
+});
+
+describe("the description", () => {
+	it("falls back to the first paragraph when the page has no tagline", () => {
+		const doc = [
+			"# Self-hosting",
+			"",
+			"Run Track on your own Cloudflare account. One Worker does the board, the API and the mail.",
+			"",
+			"## Before you start",
+			"",
+		].join("\n");
+		const page = convert(doc, at("docs/self-hosting.md"), "fallback");
+		expect(page.description).toBe(
+			"Run Track on your own Cloudflare account. One Worker does the board, the API and the mail.",
+		);
+	});
+
+	it("cuts the first paragraph at a word within 160 characters", () => {
+		const sentence =
+			"Alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho sigma tau upsilon phi chi psi omega. ".repeat(
+				2,
+			);
+		const long = `# Guide\n\n${sentence}And a tail that is over the line.\n`;
+		const page = convert(long, at("docs/guide.md"), "fallback");
+		const description = page.description ?? "";
+		expect(description.length).toBeLessThanOrEqual(160);
+		expect(description.length).toBeGreaterThan(0);
+		// Whole words only: the cut never ends inside one, and what follows in the source is a space.
+		expect(sentence.startsWith(`${description} `)).toBe(true);
+	});
+
+	it("keeps the page's own tagline over the first paragraph", () => {
+		const readme = [
+			'<p align="center"><h1>Gateweave Track</h1></p>',
+			"",
+			'<p align="center"><strong>An issue tracker on one Worker.</strong></p>',
+			"",
+			"This paragraph must not win over the tagline.",
+			"",
+		].join("\n");
+		const page = convert(readme, at("README.md"), "fallback");
+		expect(page.description).toBe("An issue tracker on one Worker.");
+	});
+
+	it("skips headings, html blocks and empty paragraphs when falling back", () => {
+		const doc = [
+			"# Guide",
+			"",
+			"<table><tr><td>layout</td></tr></table>",
+			"",
+			"## Setup",
+			"",
+			"The first real paragraph says what the page is about.",
+			"",
+		].join("\n");
+		expect(convert(doc, at("docs/guide.md"), "fallback").description).toBe(
+			"The first real paragraph says what the page is about.",
+		);
+	});
+
+	it("stays undefined when no paragraph has text", () => {
+		expect(convert("# Only a heading\n", at("docs/x.md"), "fallback").description).toBeUndefined();
+	});
+});
+
+describe("titleFor", () => {
+	const trackProduct = { name: "Gateweave Track" } as never;
+	it("keeps the existing disambiguated titles as they are", () => {
+		expect(titleFor("Architecture", trackProduct, new Set(["Architecture"]))).toBe(
+			"Track architecture",
+		);
+		expect(titleFor("Self-hosting", trackProduct, new Set(["Self-hosting"]))).toBe(
+			"Self-hosting Track",
+		);
+	});
+	it("puts the product in front of any title two products share", () => {
+		const shared = new Set(["Invariants", "Working with Bun", "MCP reference", "Conventions"]);
+		expect(titleFor("Invariants", trackProduct, shared)).toBe("Track invariants");
+		expect(titleFor("Working with Bun", trackProduct, shared)).toBe("Working with Bun in Track");
+		expect(titleFor("MCP reference", trackProduct, shared)).toBe("Track MCP reference");
+		expect(titleFor("Conventions", trackProduct, shared)).toBe("Track conventions");
+	});
+	it("leaves a title only one product has alone", () => {
+		expect(titleFor("Invariants", trackProduct, new Set())).toBe("Invariants");
 	});
 });
 

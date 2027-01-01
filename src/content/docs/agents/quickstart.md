@@ -1,12 +1,13 @@
 ---
-title: "Quickstart"
+title: "Agents quickstart"
+description: "A fresh clone gets you Agents on your own Cloudflare account, at a workers.dev address, deployed from the command line, with you signed in as its first account"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Agents"
   title: "Quickstart"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2027-01-01T07:41:57Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/quickstart.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/quickstart.md"
   markdownUrl: "/markdown/agents/quickstart.md"
 ---
 A fresh clone gets you Agents on your own Cloudflare account, at a workers.dev address, deployed

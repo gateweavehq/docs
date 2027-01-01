@@ -1,4 +1,4 @@
-# MCP reference
+# Track MCP reference
 
 Track is an [MCP](https://modelcontextprotocol.io) server. An agent connects to `/mcp`, works
 with the permissions of whoever it signs in as, and everyone sees its edits live, as they would

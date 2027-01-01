@@ -1,12 +1,13 @@
 ---
 title: "Sign in to Gitea with Gateweave ID"
+description: "Gitea works once Require PKCE is off, and can make people admins from their groups. Read what that setting costs before you decide."
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/recipes/gitea.md"
 source:
   product: "Gateweave ID"
   title: "Sign in to Gitea with Gateweave ID"
-  version: "v0.24.12"
+  version: "v0.24.14"
   updatedAt: "2026-11-06T23:43:27Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/recipes/gitea.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.14/docs/recipes/gitea.md"
   markdownUrl: "/markdown/id/recipes/gitea.md"
 ---
 Gitea works once **Require PKCE** is off, and can make people admins from their groups. Read

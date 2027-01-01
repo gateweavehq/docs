@@ -1,12 +1,13 @@
 ---
 title: "Gateweave Guard"
+description: "Security in one place for teams on Cloudflare. Guard reads your account's Security Insights, your zones' WAF and bot activity, and the lockfiles of your"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/README.md"
 source:
   product: "Gateweave Guard"
   title: "Gateweave Guard"
-  version: "v0.19.16"
+  version: "v0.19.18"
   updatedAt: "2027-01-01T07:54:11Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/README.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.18/README.md"
   markdownUrl: "/markdown/guard/index.md"
 ---
 Security in one place for teams on Cloudflare. Guard reads your account's Security Insights, your
@@ -53,7 +54,7 @@ your own Cloudflare account instead, see [docs/self-hosting.md](/guard/self-host
 | `bun run build`     | Production build                                         |
 | `bun run verify`    | Everything CI runs: check, typecheck, test and build     |
 
-To contribute, see [CONTRIBUTING.md](https://github.com/gateweavehq/guard/blob/v0.19.16/CONTRIBUTING.md). Report security problems privately, as
-[SECURITY.md](https://github.com/gateweavehq/guard/blob/v0.19.16/SECURITY.md) describes.
+To contribute, see [CONTRIBUTING.md](https://github.com/gateweavehq/guard/blob/v0.19.18/CONTRIBUTING.md). Report security problems privately, as
+[SECURITY.md](https://github.com/gateweavehq/guard/blob/v0.19.18/SECURITY.md) describes.
 
 Licensed under the GNU Affero General Public License v3.0 only.

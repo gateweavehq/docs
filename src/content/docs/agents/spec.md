@@ -1,12 +1,13 @@
 ---
 title: "Gateweave Agents: product spec"
+description: "Teams now work with several AI agents at once: Claude Code, Codex, Gemini CLI, Cursor and agents they build themselves. Each one is configured separately, in"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/spec.md"
 source:
   product: "Gateweave Agents"
   title: "Gateweave Agents: product spec"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2026-12-30T12:53:12Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/spec.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/spec.md"
   markdownUrl: "/markdown/agents/spec.md"
 ---
 > **Status: agreed.** Phases 1 to 3 (the registry, the library and setups, and the runtime) are

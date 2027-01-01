@@ -1,5 +1,6 @@
 ---
-title: "Quickstart"
+title: "Track quickstart"
+description: "From a fresh clone, this page gets you Track on your own Cloudflare account, at a workers.dev address, deployed from the command line, with you signed in as"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Track"
@@ -274,6 +275,6 @@ through [mcp.md](/track/mcp/).
 <a class="link-card-title" href="/track/self-hosting/">Self-hosting Track</a><span class="sr-only">: </span><span class="link-card-description">Your own domain, GitHub or single sign-on, email, who may sign up, updating and backups.</span>
 </li>
 <li class="link-card">
-<a class="link-card-title" href="/track/mcp/">MCP reference</a><span class="sr-only">: </span><span class="link-card-description">Connect an AI agent to your Track at <code>&lt;your address&gt;/mcp</code>, which step 8 turned on.</span>
+<a class="link-card-title" href="/track/mcp/">Track MCP reference</a><span class="sr-only">: </span><span class="link-card-description">Connect an AI agent to your Track at <code>&lt;your address&gt;/mcp</code>, which step 8 turned on.</span>
 </li>
 </ul>

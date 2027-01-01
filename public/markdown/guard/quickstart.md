@@ -1,4 +1,4 @@
-# Quickstart
+# Guard quickstart
 
 Following this page on 26 November 2026 took about 3 minutes, from a fresh clone to a signed-in
 first account with a workspace, on the Connections page and ready to connect a Cloudflare account.

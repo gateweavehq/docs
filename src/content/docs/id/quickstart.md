@@ -1,12 +1,13 @@
 ---
-title: "Quickstart"
+title: "ID quickstart"
+description: "Following this page on 27 November 2026 took about 3 minutes, from a fresh clone to Gateweave ID on your own Cloudflare account, at a workers.dev address,"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave ID"
   title: "Quickstart"
-  version: "v0.24.12"
+  version: "v0.24.14"
   updatedAt: "2027-01-01T07:55:04Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/quickstart.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.14/docs/quickstart.md"
   markdownUrl: "/markdown/id/quickstart.md"
 ---
 Following this page on 27 November 2026 took about 3 minutes, from a fresh clone to Gateweave ID on

@@ -211,6 +211,32 @@ if (describedBy.length !== 1 || describedBy[0]?.href !== `${site}/llms.txt`) {
 	problems.push(`/: expected exactly one describedby link to ${site}/llms.txt`);
 }
 
+// A missing page is for a crawler's mistake, not for the index or an LLM's reading list.
+const notFound = join(dist, "404.html");
+if (!existsSync(notFound)) {
+	problems.push("/404.html: missing from the build");
+} else {
+	const html = readFileSync(notFound, "utf8");
+	const metas = (parse(html) as unknown as Node).childNodes
+		?.find((node) => node.nodeName === "html")
+		?.childNodes?.find((node) => node.nodeName === "head")
+		?.childNodes?.filter((node) => node.nodeName === "meta")
+		.map((node) => attrs(node));
+	if (!metas?.some((meta) => meta.name === "robots" && (meta.content ?? "").includes("noindex"))) {
+		problems.push(
+			"/404.html: missing <meta robots noindex> — a not-found page must not be indexed",
+		);
+	}
+}
+// The string itself may honestly appear inside a changelog entry; what must never be
+// there is the not-found page's own section, headed like any page.
+for (const file of ["llms.txt", "llms-full.txt", "llms-small.txt"]) {
+	const path = join(dist, file);
+	if (existsSync(path) && /^# Page not found$/m.test(readFileSync(path, "utf8"))) {
+		problems.push(`${file}: includes the not-found page`);
+	}
+}
+
 if (problems.length > 0) {
 	console.error(
 		`llms.txt: ${problems.length} problem(s)\n${problems.map((p) => `  ${p}`).join("\n")}`,

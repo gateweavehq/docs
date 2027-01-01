@@ -1,4 +1,4 @@
-# Invariants
+# ID invariants
 
 These are load-bearing. Breaking one breaks users' data or security, usually silently.
 

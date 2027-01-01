@@ -1,11 +1,12 @@
 ---
 title: "Restoring"
+description: "A restore needs three things: the master key, the repository's objects, and the CLI in packages/cli. Nothing else: no Gateweave service, no Worker, not even"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/restore.md"
 source:
   product: "Gateweave Backup"
   title: "Restoring"
   version: "main"
-  updatedAt: "2027-01-01T06:21:26Z"
+  updatedAt: "2027-01-01T13:53:28Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/restore.md"
   markdownUrl: "/markdown/backup/restore.md"
 ---
@@ -34,6 +35,9 @@ node packages/cli/dist/gateweave-backup.mjs --help
 `packages/cli/dist/gateweave-backup.mjs` can be copied anywhere and run with `node`. Keep a copy
 with your key's backup, so a restore doesn't depend on this repository either. The commands below
 run it from where it was copied to, as `node gateweave-backup.mjs`.
+
+Build and copy it again after each update of the Worker: an older CLI may not know what a newer
+backup records, such as that a bucket's snapshot is partial, and then does not say it.
 
 ## The key
 

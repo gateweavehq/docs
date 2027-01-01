@@ -1,12 +1,13 @@
 ---
 title: "ID architecture"
+description: "Gateweave ID is an OpenID Connect provider that runs entirely on Cloudflare, with no server to run. It is in the space of Pocket ID and authentik. People hold"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/architecture.md"
 source:
   product: "Gateweave ID"
   title: "Architecture"
-  version: "v0.24.12"
+  version: "v0.24.14"
   updatedAt: "2027-01-01T10:12:06Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/architecture.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.14/docs/architecture.md"
   markdownUrl: "/markdown/id/architecture.md"
 ---
 Gateweave ID is an OpenID Connect provider that runs entirely on Cloudflare, with no server to run.

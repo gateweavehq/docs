@@ -82,6 +82,27 @@ describe("checkSocialCards", () => {
 		expect(await checkSocialCards(dist, site)).toEqual([]);
 	});
 
+	it("reports a quickstart whose og:title names no product", async () => {
+		write(
+			"track/quickstart/index.html",
+			page({ "og:title": "Quickstart" }, "/og/track/quickstart.png"),
+		);
+		write("og/track/quickstart.png", await png(1200, 630));
+		const problems = await checkSocialCards(dist, site);
+		expect(problems).toContain(
+			'/track/quickstart/index.html: og:title is the bare "Quickstart" several products share',
+		);
+	});
+
+	it("accepts a quickstart whose og:title names the product", async () => {
+		write(
+			"track/quickstart/index.html",
+			page({ "og:title": "Gateweave Track quickstart" }, "/og/track/quickstart.png"),
+		);
+		write("og/track/quickstart.png", await png(1200, 630));
+		expect(await checkSocialCards(dist, site)).toEqual([]);
+	});
+
 	it("reports a page with no card tags at all", async () => {
 		write("track/index.html", "<html><head></head></html>");
 		const problems = await checkSocialCards(dist, site);

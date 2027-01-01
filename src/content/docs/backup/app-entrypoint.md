@@ -1,5 +1,6 @@
 ---
 title: "Make your app's Durable Objects backable"
+description: "A Worker can't open another Worker's Durable Objects, so Gateweave Backup can't reach the SQLite your app keeps in them the way it reaches a D1 database or a"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/app-entrypoint.md"
 source:
   product: "Gateweave Backup"

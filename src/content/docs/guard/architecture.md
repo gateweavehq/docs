@@ -1,12 +1,13 @@
 ---
 title: "Guard architecture"
+description: "How Gateweave Guard is built today, and the shape it is planned to take. This file changes with the code."
 editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Guard"
   title: "Architecture"
-  version: "v0.19.16"
+  version: "v0.19.18"
   updatedAt: "2027-01-01T11:09:33Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/docs/architecture.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.18/docs/architecture.md"
   markdownUrl: "/markdown/guard/architecture.md"
 ---
 How Gateweave Guard is built today, and the shape it is planned to take. This file changes with

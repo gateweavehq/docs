@@ -1,5 +1,6 @@
 ---
 title: "Backup changelog"
+description: "Notable changes to Gateweave Backup, newest first. The format follows Keep a Changelog, and versions follow Semantic Versioning. Until 1.0, any release may"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Backup"

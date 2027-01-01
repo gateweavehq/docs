@@ -10,6 +10,44 @@ notes. Publishing a release deploys it.
 
 ## [Unreleased]
 
+## [0.19.18] - 2027-01-01
+
+Moving through a workspace waits less, and somebody locked out finds whom to ask.
+
+### Fixed
+
+- **Moving between a workspace's pages** asks the server once instead of twice.
+- **The findings list** shows 50 groups a page instead of up to 500, so a busy workspace's page is about a tenth of its size.
+- **File in Track, Ask Agents for a fix and Un-dismiss** show that they are working and take no second press.
+- **The sign-in and password pages, and emails about your password or a deleted account,** link the server's legal notice,
+  where it has one (`LEGAL_NOTICE_URL`).
+
+All in [#250](https://github.com/gateweavehq/guard/pull/250) and [#251](https://github.com/gateweavehq/guard/pull/251).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.19.17] - 2027-01-01
+
+A Guard page that is open while Guard is updated says so, instead of failing.
+
+### Fixed
+
+- **A page whose files are gone** loads the new version by itself once. It never does so while a field on it holds text; then it
+  says that a newer version is available and offers a reload. This also holds where the browser blocks storage.
+
+### Changed
+
+- The Inter font package is version 6. It comes as WOFF2 only, which every supported browser reads.
+
+All in [#246](https://github.com/gateweavehq/guard/pull/246), [#247](https://github.com/gateweavehq/guard/pull/247) and
+[#248](https://github.com/gateweavehq/guard/pull/248).
+
+### If you run your own
+
+- No database migration and no new setting.
+
 ## [0.19.16] - 2027-01-01
 
 Guard works from a phone, with the keyboard alone and with a screen reader, and its findings name the day they are about.

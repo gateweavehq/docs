@@ -1,5 +1,6 @@
 ---
 title: "Repository format, version 1"
+description: "A backup repository is a set of objects under one prefix in a bucket: R2, or any S3-compatible store. Everything in it can be restored from the key and the"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/format.md"
 source:
   product: "Gateweave Backup"

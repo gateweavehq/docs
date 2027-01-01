@@ -1,5 +1,6 @@
 ---
 title: "Track architecture"
+description: "Gateweave Track is a realtime issue tracker that runs entirely on Cloudflare's developer platform. This document explains how the pieces fit together and why"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Track"

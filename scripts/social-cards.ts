@@ -90,7 +90,11 @@ export async function checkSocialCards(dist: string, site: string): Promise<stri
 			return value;
 		};
 
-		need("og:title");
+		const ogTitle = need("og:title");
+		// Every product's quickstart page is titled "Quickstart"; a card or share that keeps the
+		// bare word names no product at all. The rewrite in routeData.ts must have reached og:title.
+		if (ogTitle === "Quickstart" || ogTitle?.startsWith("Quickstart |"))
+			problems.push(`${page}: og:title is the bare "Quickstart" several products share`);
 		need("og:description");
 		const url = need("og:url");
 		if (url && !url.startsWith(`${site}/`))

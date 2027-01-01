@@ -1,5 +1,6 @@
 ---
 title: "Triage a team's intake"
+description: "An AI agent reads each request waiting in a team's intake and suggests accepting or declining it, and which ones repeat another. You decide, and it makes the"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/triage-intake.md"
 source:
   product: "Gateweave Track"

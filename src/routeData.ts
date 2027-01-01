@@ -9,6 +9,19 @@ export const onRequest = defineRouteMiddleware((context) => {
 		if (item.tag === "title" && typeof item.content === "string") {
 			item.content = documentTitle(item.content, entry.data.title, entry.data.source?.product);
 		}
+		// The card's title is the document's: a shared link heads "Gateweave Track quickstart"
+		// exactly like the tab and the search result do, never the bare "Quickstart" every product shares.
+		if (
+			item.tag === "meta" &&
+			item.attrs?.property === "og:title" &&
+			typeof item.attrs.content === "string"
+		) {
+			item.attrs.content = documentTitle(
+				item.attrs.content,
+				entry.data.title,
+				entry.data.source?.product,
+			);
+		}
 	}
 	const image = new URL(cardPath(context.locals.starlightRoute.id), context.site).href;
 	head.push(

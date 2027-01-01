@@ -32,6 +32,10 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
 ## Gateweave Agents
 
+- 2027-01-01 · [v0.49.11](https://github.com/gateweavehq/agents/releases/tag/v0.49.11)
+
+  - No database migration and no new setting.
+
 - 2027-01-01 · [v0.49.10](https://github.com/gateweavehq/agents/releases/tag/v0.49.10)
 
   - No database migration and no new setting.
@@ -49,14 +53,17 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
   - The memory index of a workspace is rebuilt once, by itself. No new setting.
 
-- 2027-01-01 · [v0.49.6](https://github.com/gateweavehq/agents/releases/tag/v0.49.6)
-
-  - Migration `0022` only adds two tables and a column, and runs with the deploy. The version before still works on it. No new
-    setting.
-
 [Full Gateweave Agents changelog](/agents/changelog/)
 
 ## Gateweave ID
+
+- 2027-01-01 · [v0.24.14](https://github.com/gateweavehq/id/releases/tag/v0.24.14)
+
+  - No database migration and no new setting.
+
+- 2027-01-01 · [v0.24.13](https://github.com/gateweavehq/id/releases/tag/v0.24.13)
+
+  - No database migration and no new setting.
 
 - 2027-01-01 · [v0.24.12](https://github.com/gateweavehq/id/releases/tag/v0.24.12)
 
@@ -70,17 +77,13 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
   - No database migration and no new setting.
 
-- 2027-01-01 · [v0.24.9](https://github.com/gateweavehq/id/releases/tag/v0.24.9)
-
-  - No database migration and no new setting.
-
-- 2027-01-01 · [v0.24.8](https://github.com/gateweavehq/id/releases/tag/v0.24.8)
-
-  - No database migration and no new setting.
-
 [Full Gateweave ID changelog](/id/changelog/)
 
 ## Gateweave Mail
+
+- 2027-01-01 · [v0.13.18](https://github.com/gateweavehq/mail/releases/tag/v0.13.18)
+
+  - No database migration and no new setting.
 
 - 2027-01-01 · [v0.13.17](https://github.com/gateweavehq/mail/releases/tag/v0.13.17)
 
@@ -98,13 +101,17 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
 
   - No database migration and no new setting.
 
-- 2027-01-01 · [v0.13.13](https://github.com/gateweavehq/mail/releases/tag/v0.13.13)
-
-  - No database migration and no new setting.
-
 [Full Gateweave Mail changelog](/mail/changelog/)
 
 ## Gateweave Guard
+
+- 2027-01-01 · [v0.19.18](https://github.com/gateweavehq/guard/releases/tag/v0.19.18)
+
+  - No database migration and no new setting.
+
+- 2027-01-01 · [v0.19.17](https://github.com/gateweavehq/guard/releases/tag/v0.19.17)
+
+  - No database migration and no new setting.
 
 - 2027-01-01 · [v0.19.16](https://github.com/gateweavehq/guard/releases/tag/v0.19.16)
 
@@ -115,14 +122,6 @@ The latest 5 releases of each Gateweave product, newest first. Under a release, 
   - No database migration and no new setting.
 
 - 2027-01-01 · [v0.19.14](https://github.com/gateweavehq/guard/releases/tag/v0.19.14)
-
-  - No database migration and no new setting.
-
-- 2027-01-01 · [v0.19.13](https://github.com/gateweavehq/guard/releases/tag/v0.19.13)
-
-  - No database migration and no new setting.
-
-- 2027-01-01 · [v0.19.12](https://github.com/gateweavehq/guard/releases/tag/v0.19.12)
 
   - No database migration and no new setting.
 

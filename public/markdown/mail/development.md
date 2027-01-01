@@ -1,6 +1,6 @@
 # Development
 
-Detail behind [AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.13.17/AGENTS.md).
+Detail behind [AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.13.18/AGENTS.md).
 
 ## The project
 

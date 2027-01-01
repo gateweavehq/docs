@@ -160,6 +160,19 @@ export function convert(source: string, context: Context, fallbackTitle: string)
 		}
 	}
 
+	// Without a tagline the page's own first paragraph says what it is about, in its own words;
+	// the only alternative is the site-wide family sentence nearly every page would share.
+	if (description === undefined) {
+		for (const node of tree.children) {
+			if (removed.has(node as Nodes) || node.type !== "paragraph") continue;
+			const text = textOf(node).replace(/\s+/g, " ").trim();
+			if (text) {
+				description = cutAtWord(text);
+				break;
+			}
+		}
+	}
+
 	for (const node of removed) {
 		const start = node.position?.start.offset;
 		const end = node.position?.end.offset;
@@ -301,6 +314,45 @@ export function rewriteHtml(html: string, context: Context): string {
 			return `${prefix}"${rewritten.replaceAll('"', "&quot;")}"`;
 		},
 	);
+}
+
+/** A description's length limit, cut at a word boundary: never mid-word, no ellipsis invented. */
+function cutAtWord(text: string, max = 160): string {
+	if (text.length <= max) return text;
+	const cut = text.slice(0, max);
+	const space = cut.lastIndexOf(" ");
+	return space > 0 ? cut.slice(0, space) : cut;
+}
+
+/**
+ * Titles that would be the same for every product say which one they are about. `shared` holds
+ * the raw titles more than one product's pages use, so the rule covers every clash, not only the
+ * ones a list was written for. The first letter of a shared title is lowered, unless it opens an
+ * all-caps name like "MCP".
+ */
+export function titleFor(
+	title: string,
+	product: { name: string },
+	shared: ReadonlySet<string> = new Set(),
+): string {
+	const short = product.name.replace(/^Gateweave /, "");
+	switch (title) {
+		case "Architecture":
+		case "Changelog":
+		case "Roadmap":
+			return `${short} ${title.toLowerCase()}`;
+		case "Self-hosting":
+			return `Self-hosting ${short}`;
+		default:
+			break;
+	}
+	if (!shared.has(title)) return title;
+	// "Working with Bun" reads as a sentence: the product goes behind it.
+	if (/^\p{Lu}\p{Ll}+ing /u.test(title)) return `${title} in ${short}`;
+	const lowered = /^[A-Z]{2}/.test(title)
+		? title
+		: title.replace(/^\p{Lu}/u, (letter) => letter.toLowerCase());
+	return `${short} ${lowered}`;
 }
 
 /** The text of a bit of HTML, without its tags. */

@@ -1,12 +1,13 @@
 ---
 title: "Docker cloud sandboxes as a sandbox backend"
+description: "A decision record for AGT-55: whether Gateweave Agents should run its sandboxes on Docker's cloud sandboxes, part of the Docker Agentic Platform, instead of or"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/docker-sandboxes.md"
 source:
   product: "Gateweave Agents"
   title: "Docker cloud sandboxes as a sandbox backend"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2026-12-24T07:48:50Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/docker-sandboxes.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/docker-sandboxes.md"
   markdownUrl: "/markdown/agents/docker-sandboxes.md"
 ---
 A decision record for AGT-55: whether Gateweave Agents should run its sandboxes on Docker's

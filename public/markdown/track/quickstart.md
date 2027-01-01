@@ -1,4 +1,4 @@
-# Quickstart
+# Track quickstart
 
 From a fresh clone, this page gets you Track on your own Cloudflare account, at a workers.dev
 address, deployed from the command line, with you signed in as its first account and a workspace

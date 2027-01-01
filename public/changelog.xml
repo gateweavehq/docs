@@ -42,6 +42,13 @@
 		<summary type="text">No database migration and no new setting.</summary>
 	</entry>
 	<entry>
+		<id>https://github.com/gateweavehq/agents/releases/tag/v0.49.11</id>
+		<title>Gateweave Agents 0.49.11</title>
+		<updated>2027-01-01T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.49.11"/>
+		<summary type="text">No database migration and no new setting.</summary>
+	</entry>
+	<entry>
 		<id>https://github.com/gateweavehq/agents/releases/tag/v0.49.10</id>
 		<title>Gateweave Agents 0.49.10</title>
 		<updated>2027-01-01T00:00:00Z</updated>
@@ -70,11 +77,18 @@
 		<summary type="text">The memory index of a workspace is rebuilt once, by itself. No new setting.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/agents/releases/tag/v0.49.6</id>
-		<title>Gateweave Agents 0.49.6</title>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.24.14</id>
+		<title>Gateweave ID 0.24.14</title>
 		<updated>2027-01-01T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/agents/releases/tag/v0.49.6"/>
-		<summary type="text">Migration 0022 only adds two tables and a column, and runs with the deploy. The version before still works on it. No new setting.</summary>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.24.14"/>
+		<summary type="text">No database migration and no new setting.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/id/releases/tag/v0.24.13</id>
+		<title>Gateweave ID 0.24.13</title>
+		<updated>2027-01-01T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.24.13"/>
+		<summary type="text">No database migration and no new setting.</summary>
 	</entry>
 	<entry>
 		<id>https://github.com/gateweavehq/id/releases/tag/v0.24.12</id>
@@ -98,17 +112,10 @@
 		<summary type="text">No database migration and no new setting.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.24.9</id>
-		<title>Gateweave ID 0.24.9</title>
+		<id>https://github.com/gateweavehq/mail/releases/tag/v0.13.18</id>
+		<title>Gateweave Mail 0.13.18</title>
 		<updated>2027-01-01T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.24.9"/>
-		<summary type="text">No database migration and no new setting.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/id/releases/tag/v0.24.8</id>
-		<title>Gateweave ID 0.24.8</title>
-		<updated>2027-01-01T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/id/releases/tag/v0.24.8"/>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.13.18"/>
 		<summary type="text">No database migration and no new setting.</summary>
 	</entry>
 	<entry>
@@ -140,10 +147,17 @@
 		<summary type="text">No database migration and no new setting.</summary>
 	</entry>
 	<entry>
-		<id>https://github.com/gateweavehq/mail/releases/tag/v0.13.13</id>
-		<title>Gateweave Mail 0.13.13</title>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.19.18</id>
+		<title>Gateweave Guard 0.19.18</title>
 		<updated>2027-01-01T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/mail/releases/tag/v0.13.13"/>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.19.18"/>
+		<summary type="text">No database migration and no new setting.</summary>
+	</entry>
+	<entry>
+		<id>https://github.com/gateweavehq/guard/releases/tag/v0.19.17</id>
+		<title>Gateweave Guard 0.19.17</title>
+		<updated>2027-01-01T00:00:00Z</updated>
+		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.19.17"/>
 		<summary type="text">No database migration and no new setting.</summary>
 	</entry>
 	<entry>
@@ -165,20 +179,6 @@
 		<title>Gateweave Guard 0.19.14</title>
 		<updated>2027-01-01T00:00:00Z</updated>
 		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.19.14"/>
-		<summary type="text">No database migration and no new setting.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.19.13</id>
-		<title>Gateweave Guard 0.19.13</title>
-		<updated>2027-01-01T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.19.13"/>
-		<summary type="text">No database migration and no new setting.</summary>
-	</entry>
-	<entry>
-		<id>https://github.com/gateweavehq/guard/releases/tag/v0.19.12</id>
-		<title>Gateweave Guard 0.19.12</title>
-		<updated>2027-01-01T00:00:00Z</updated>
-		<link rel="alternate" type="text/html" href="https://github.com/gateweavehq/guard/releases/tag/v0.19.12"/>
 		<summary type="text">No database migration and no new setting.</summary>
 	</entry>
 </feed>

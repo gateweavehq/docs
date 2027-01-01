@@ -1,5 +1,6 @@
 ---
 title: "Self-hosting Track"
+description: "Track runs on your own Cloudflare account as one Worker, with a D1 database for accounts and the list of workspaces, a Durable Object for each workspace, and"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Track"

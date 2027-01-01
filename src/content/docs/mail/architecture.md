@@ -1,12 +1,13 @@
 ---
 title: "Mail architecture"
+description: "How Gateweave Mail is built today, and the shape it is planned to take. This file changes with the code."
 editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Mail"
   title: "Architecture"
-  version: "v0.13.17"
+  version: "v0.13.18"
   updatedAt: "2027-01-01T10:49:32Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.13.17/docs/architecture.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.18/docs/architecture.md"
   markdownUrl: "/markdown/mail/architecture.md"
 ---
 How Gateweave Mail is built today, and the shape it is planned to take. This file changes with

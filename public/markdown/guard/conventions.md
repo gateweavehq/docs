@@ -1,4 +1,4 @@
-# Conventions
+# Guard conventions
 
 ## Where code goes
 

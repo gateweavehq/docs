@@ -1,12 +1,13 @@
 ---
-title: "Conventions"
+title: "ID conventions"
+description: "There is no sync engine and no per-workspace Durable Object: identity data is relational, read at sign-in and written rarely, so it lives in D1. The Durable"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/conventions.md"
 source:
   product: "Gateweave ID"
   title: "Conventions"
-  version: "v0.24.12"
+  version: "v0.24.14"
   updatedAt: "2026-12-31T11:46:17Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/conventions.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.14/docs/conventions.md"
   markdownUrl: "/markdown/id/conventions.md"
 ---
 ## Where code goes

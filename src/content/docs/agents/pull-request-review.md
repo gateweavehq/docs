@@ -1,12 +1,13 @@
 ---
 title: "Pull request review"
+description: "Gateweave can review pull requests that your workspace's agents open. The reviewer is a second reader, never the approval: a person still decides whether the"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/pull-request-review.md"
 source:
   product: "Gateweave Agents"
   title: "Pull request review"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2026-11-29T00:16:49Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/pull-request-review.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/pull-request-review.md"
   markdownUrl: "/markdown/agents/pull-request-review.md"
 ---
 Gateweave can review pull requests that your workspace's agents open. The reviewer is **a second

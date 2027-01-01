@@ -1,12 +1,13 @@
 ---
-title: "Conventions"
+title: "Guard conventions"
+description: "packages/scan talks to Cloudflare, GitHub and OSV with nothing but fetch, so it is tested in Node against recorded answers. Keep Worker bindings, D1 and"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/conventions.md"
 source:
   product: "Gateweave Guard"
   title: "Conventions"
-  version: "v0.19.16"
+  version: "v0.19.18"
   updatedAt: "2026-12-31T11:38:34Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/docs/conventions.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.18/docs/conventions.md"
   markdownUrl: "/markdown/guard/conventions.md"
 ---
 ## Where code goes

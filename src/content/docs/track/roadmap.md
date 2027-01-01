@@ -1,5 +1,6 @@
 ---
 title: "Track roadmap"
+description: "Where Gateweave Track is going, in order. Dates are deliberately absent; each phase ships when its \"done when\" holds. For the wider Gateweave product family,"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/roadmap.md"
 source:
   product: "Gateweave Track"

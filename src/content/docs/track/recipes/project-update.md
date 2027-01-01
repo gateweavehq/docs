@@ -1,5 +1,6 @@
 ---
 title: "Write a project's weekly update from the board"
+description: "An AI agent reads a project's last week from the board, compares it with the previous update, and posts a new update with a health."
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/project-update.md"
 source:
   product: "Gateweave Track"

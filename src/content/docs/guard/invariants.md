@@ -1,12 +1,13 @@
 ---
-title: "Invariants"
+title: "Guard invariants"
+description: "These are load-bearing. Breaking one breaks users' data or security, usually silently."
 editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/invariants.md"
 source:
   product: "Gateweave Guard"
   title: "Invariants"
-  version: "v0.19.16"
+  version: "v0.19.18"
   updatedAt: "2026-12-31T18:50:54Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/docs/invariants.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.18/docs/invariants.md"
   markdownUrl: "/markdown/guard/invariants.md"
 ---
 These are load-bearing. Breaking one breaks users' data or security, usually silently.
