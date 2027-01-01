@@ -30,8 +30,8 @@ const TITLE_SIZES = [76, 68, 60, 52, 44];
 const DESCRIPTION_SIZES = [36, 32, 28];
 
 const FONT_FILES = [
-	"./node_modules/@fontsource/inter/files/inter-latin-700-normal.woff",
-	"./node_modules/@fontsource/inter/files/inter-latin-400-normal.woff",
+	"./node_modules/@fontsource/inter/files/inter-latin-700-normal.woff2",
+	"./node_modules/@fontsource/inter/files/inter-latin-400-normal.woff2",
 ];
 
 type Measurer = { kit: CanvasKit; fonts: FontMgr };
