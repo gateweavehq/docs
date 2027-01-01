@@ -347,6 +347,8 @@ export function titleFor(
 			break;
 	}
 	if (!shared.has(title)) return title;
+	// "Working with Bun" reads as a sentence: the product goes behind it.
+	if (/^\p{Lu}\p{Ll}+ing /u.test(title)) return `${title} in ${short}`;
 	const lowered = /^[A-Z]{2}/.test(title)
 		? title
 		: title.replace(/^\p{Lu}/u, (letter) => letter.toLowerCase());

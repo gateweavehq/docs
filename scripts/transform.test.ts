@@ -429,7 +429,7 @@ describe("titleFor", () => {
 	it("puts the product in front of any title two products share", () => {
 		const shared = new Set(["Invariants", "Working with Bun", "MCP reference", "Conventions"]);
 		expect(titleFor("Invariants", trackProduct, shared)).toBe("Track invariants");
-		expect(titleFor("Working with Bun", trackProduct, shared)).toBe("Track working with Bun");
+		expect(titleFor("Working with Bun", trackProduct, shared)).toBe("Working with Bun in Track");
 		expect(titleFor("MCP reference", trackProduct, shared)).toBe("Track MCP reference");
 		expect(titleFor("Conventions", trackProduct, shared)).toBe("Track conventions");
 	});

@@ -1,5 +1,5 @@
 ---
-title: "Guard working with Bun"
+title: "Working with Bun in Guard"
 description: "Bun 1.5 installs Guard's packages and runs its scripts. Node.js stays on PATH, because the scripts themselves run on it: Vite, Vitest, Wrangler and the files"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/bun.md"
 source:

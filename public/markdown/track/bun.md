@@ -1,4 +1,4 @@
-# Track working with Bun
+# Working with Bun in Track
 
 Bun 1.5 installs Track's packages and runs its scripts. Node.js stays on PATH, because the scripts
 themselves run on it: Vite, Vitest, Wrangler, Playwright and the files in `scripts/`. The deployed

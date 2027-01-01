@@ -1,5 +1,5 @@
 ---
-title: "Backup working with Bun"
+title: "Working with Bun in Backup"
 description: "Bun 1.5 installs Backup's packages and runs its scripts. Node.js stays on PATH, because the scripts themselves run on it: Vitest, Wrangler, esbuild, the"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/bun.md"
 source:

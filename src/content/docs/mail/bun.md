@@ -1,5 +1,5 @@
 ---
-title: "Mail working with Bun"
+title: "Working with Bun in Mail"
 description: "Bun 1.5 installs Mail's packages and runs its scripts. Node.js stays on PATH, because the scripts themselves run on it: Vite, Vitest, Wrangler and the files in"
 editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/bun.md"
 source:
