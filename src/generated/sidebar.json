@@ -187,12 +187,24 @@
 						"slug": "agents/design/value-provenance"
 					},
 					{
+						"label": "Development notes",
+						"slug": "agents/development"
+					},
+					{
 						"label": "Shop assistant answers: test cases",
 						"slug": "agents/evaluations/shop-assistant"
 					},
 					{
+						"label": "Invariants",
+						"slug": "agents/invariants"
+					},
+					{
 						"label": "Pull request review",
 						"slug": "agents/pull-request-review"
+					},
+					{
+						"label": "Workspace export",
+						"slug": "agents/workspace-export"
 					}
 				]
 			},
@@ -267,6 +279,14 @@
 					{
 						"label": "Self-hosting",
 						"slug": "id/self-hosting"
+					},
+					{
+						"label": "Conventions",
+						"slug": "id/conventions"
+					},
+					{
+						"label": "Invariants",
+						"slug": "id/invariants"
 					}
 				]
 			},
@@ -324,6 +344,14 @@
 					{
 						"label": "Working with Bun",
 						"slug": "mail/bun"
+					},
+					{
+						"label": "Development",
+						"slug": "mail/development"
+					},
+					{
+						"label": "Invariants",
+						"slug": "mail/invariants"
 					}
 				]
 			},
@@ -377,6 +405,14 @@
 					{
 						"label": "Working with Bun",
 						"slug": "guard/bun"
+					},
+					{
+						"label": "Conventions",
+						"slug": "guard/conventions"
+					},
+					{
+						"label": "Invariants",
+						"slug": "guard/invariants"
 					},
 					{
 						"label": "Webhooks",

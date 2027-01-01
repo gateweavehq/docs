@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/bun.md"
 source:
   product: "Gateweave Mail"
   title: "Working with Bun"
-  version: "v0.13.0"
+  version: "v0.13.17"
   updatedAt: "2026-12-31T05:49:48Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.13.0/docs/bun.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.17/docs/bun.md"
   markdownUrl: "/markdown/mail/bun.md"
 ---
 Bun 1.5 installs Mail's packages and runs its scripts. Node.js stays on PATH, because the scripts

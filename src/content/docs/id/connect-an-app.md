@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/connect-an-app.md"
 source:
   product: "Gateweave ID"
   title: "Connect an app"
-  version: "v0.21.0"
-  updatedAt: "2026-11-15T04:28:01Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.21.0/docs/connect-an-app.md"
+  version: "v0.24.12"
+  updatedAt: "2027-01-01T08:02:00Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/connect-an-app.md"
   markdownUrl: "/markdown/id/connect-an-app.md"
 ---
 Your own app can sign people in with Gateweave ID. It works with any library that speaks OpenID Connect,
@@ -209,7 +209,8 @@ Under **Apps** you can:
 - **Replace the secret.** The old one stops working at once, so your app cannot refresh or sign anyone in
   until it has the new one. People stay signed in, and tokens already issued keep working until they
   expire.
-- **Delete** it. Everyone is signed out of it at once, and this cannot be undone. Deleting a workspace
+- **Delete** it. Nobody can sign in to it through ID any more, and this cannot be undone. Anyone
+  already signed in to the app stays signed in until the app ends that session. Deleting a workspace
   deletes its apps.
 
 Each of these is in the activity of whoever did it.

@@ -88,7 +88,7 @@ file unless you want them, and close what it opened.
 
 ## Deploy from the command line
 
-Requirements: [Node.js](https://nodejs.org) 24 (22+ works) and
+Requirements: [Node.js](https://nodejs.org) 26, the version in `.node-version` (22+ works) and
 [Bun](https://bun.com/docs/installation) 1.5. The [quickstart](/mail/quickstart/) takes these
 steps one at a time, up to a first address.
 
@@ -163,8 +163,9 @@ so the queries a request makes one after another don't each cross an ocean: set
 
 Each message goes into the R2 bucket as it arrived, one object per message, and each mailbox's
 Durable Object holds the index of its messages. A mailbox holds up to 1 GiB, which
-`MAILBOX_BYTES` changes; past that, a sender is told to try again later, and an owner or admin can
-delete messages to make room. Removing a mailbox, or deleting its workspace, removes its mail at
+`MAILBOX_BYTES` changes; past that, a sender is told to try again later. Mail in the Trash still
+counts, so to make room, messages are moved to the Trash and an owner or admin deletes them for
+good; the Trash is also emptied of mail older than 30 days. Removing a mailbox, or deleting its workspace, removes its mail at
 once. The database keeps a record of each removal, and a daily run removes the mail again an hour
 or more later, for a removal that stopped part way, then forgets the record. Mail only touches its
 own mailboxes' objects, so the bucket can hold other things too. Deleting an account leaves mail
@@ -270,8 +271,8 @@ because `wrangler.jsonc` sets `keep_vars`.
 | `SIGN_UP_ALLOW`            | Closes sign-up to all but these addresses and `@domain`s. Unset: anyone may sign up. See [below](#closing-sign-up).                                 |
 | `SIGN_UP_REQUEST_URL`      | An `https` address where people can ask for an account, linked from the sign-in page while sign-up is closed.                                       |
 | `EMAIL_FROM`               | Turns on email (invitations, password reset), such as `Gateweave Mail <mail@example.com>`.                                                          |
-| `MAILBOX_BYTES`            | How many bytes one mailbox may hold, as a whole number. Unset: 1 GiB.                                                                               |
-| `SEND_PER_DAY`             | How many messages one workspace may send from its mailboxes a day, as a whole number. Unset: 200.                                                   |
+| `MAILBOX_BYTES`            | How many bytes one mailbox may hold, as a whole number; `0` takes no mail. Unset: 1 GiB.                                                            |
+| `SEND_PER_DAY`             | How many messages one workspace may send from its mailboxes a day, as a whole number; `0` sends none. Unset: 200.                                   |
 | `DIRECT_DELIVERY`          | `off` sends mail to this deployment's own addresses through Email Service or Resend too. Unset: straight there.                                     |
 | `SECRETS_KEY`              | Encrypts mail in R2, workspaces' keys and webhook secrets: 32 random bytes, base64. See [Where mail is kept](#where-mail-is-kept).                  |
 | `SECRETS_KEY_PREVIOUS`     | The previous `SECRETS_KEY`, which only opens what it encrypted. See [Where mail is kept](#where-mail-is-kept).                                      |
@@ -329,7 +330,8 @@ have its mail wait for a person instead: all of it, or what goes to anyone a lis
 Mail whose every recipient is an address of the agent's own workspace never waits. After upgrading,
 an agent set to send on its own (`never`) is refused if any To or Cc is outside the workspace,
 its allowed list and the senders of mail still in mailboxes it can read. A reply can follow the
-Reply-To of proved mail. A pending check of an older sender or a failed DNS lookup for a
+Reply-To of proved mail, and goes to all the recipients of sent mail that a person wrote, or
+approved for that agent. A pending check of an older sender or a failed DNS lookup for a
 workspace recipient returns a temporary 503. Retry the same draft. After three failed reads of
 an original, that message can no longer establish a sender. Target refusals appear in the
 agent's activity and use none of its daily budget.
@@ -337,7 +339,8 @@ agent's activity and use none of its daily budget.
 In Settings > Agents, add a specific address or `@domain` to its allowed list. Enter exact
 hosts such as `hooks.example.com` in the separate webhook host list. Mail adds the hosts of
 existing agent webhooks when that agent's settings are opened or a webhook is first checked.
-Each list holds up to 100 entries.
+Each list holds up to 100 entries. A webhook whose host is taken off the list stays, and what it
+has yet to deliver fails, saying so. The same holds once the key that made it has expired.
 
 An owner or admin can select **Allow any recipient and
 webhook host** to turn off both target checks for that agent. A sender can still ask an agent to

@@ -8,6 +8,353 @@ read its entry before updating a self-hosted copy.
 Each version's [GitHub release](https://github.com/gateweavehq/mail/releases) carries the same
 notes. Publishing a release deploys it.
 
+## [0.13.17] - 2027-01-01
+
+Mail works from a phone, with the keyboard alone and with a screen reader.
+
+### Fixed
+
+- **The keyboard's place is visible** on the rows of threads, messages and agents' mail, and the sidebar can be skipped.
+- **Closing a dialog** gives the focus back to what opened it, a menu's button included, or to the section's heading when that
+  is gone.
+- **The phone's menu** takes the focus, closes with Escape and gives the focus back.
+- **What becomes of an approved message** is read out.
+- **What is wrong with a field** is said with the field. Errors that belong to no field stay longer and can be closed.
+- **Fields have larger letters on a phone**, so that it no longer zooms in on them.
+
+All in [#261](https://github.com/gateweavehq/mail/pull/261).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.13.16] - 2027-01-01
+
+Work that stops half-way is finished or shown.
+
+### Fixed
+
+- **Delivery events kept during an outage** are handed back when their replay stops, and the next run takes them again. They
+  count from the day they came, so an address removed from the suppression list since then stays off it.
+- **The agent log** says "sent" only for mail that went. Mail that was refused, or that did not go at once, is named as such.
+- **A Resend webhook** that could not be stored is removed from your Resend account again.
+- **A deleted workspace's webhooks** are removed also when emptying them failed the first time: the daily run finishes it.
+- **Threads that become one** keep what each person had read.
+
+All in [#258](https://github.com/gateweavehq/mail/pull/258) and [#259](https://github.com/gateweavehq/mail/pull/259).
+
+### If you run your own
+
+- Two database migrations (0041 and 0042). They only add; the deploy applies them. No new setting.
+
+## [0.13.15] - 2027-01-01
+
+Agents, keys and members can do what they were given, and the pages say what that is.
+
+### Changed
+
+- **An agent's reply to its own sent mail** keeps that mail's recipients only when a person approved it. Otherwise they are
+  checked against the agent's current policy.
+- **A workspace** can have 1,000 people, with its agents on top, and says so when it is full.
+
+### Fixed
+
+- **The consent page** says whom a connected agent can write to, and where to add more.
+- **The Members page** and removing an owner work in a workspace with more than 100 members.
+- **A person's send** counts toward the day before the suppression list is checked.
+- **A key for one job** is told whom to ask, and a request with an agent's key is decided by that key alone.
+- **An agent's reply** is refused while its thread has mail in the Trash, and the answer says why.
+
+All in [#256](https://github.com/gateweavehq/mail/pull/256).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.13.14] - 2027-01-01
+
+Notices reach owners and admins once, and while they are true.
+
+### Added
+
+- **The sidebar shows how many messages wait for approval** in each mailbox.
+
+### Fixed
+
+- **Notices about your own account or workspace** have a sending allowance of their own. One that could go to
+  nobody does not count as told.
+- **A failing webhook** is told again at most once a day, and at once after its address or secret changed. One whose secret
+  can no longer be read says so, with what to do.
+- **Mail through Resend that stopped.** When Resend switched the receiving webhook off or deleted it, owners and admins
+  are told once.
+- **A domain that another workspace proved** is told once to the owners and admins of the workspace that had it.
+
+All in [#253](https://github.com/gateweavehq/mail/pull/253).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.13.13] - 2027-01-01
+
+Deleting and removing say what goes before the press, and the Trash keeps what came back.
+
+### Fixed
+
+- **Mail that was not sent.** "Move to Trash" never deletes it. It says why and points to Discard or Reject. An owner or
+  admin can delete it for good after a question, and never while it is being sent.
+- **Empty trash** deletes what the page listed. Mail put in the Trash or restored since then stays.
+- **Removing** a person, an agent, a key or a sign-in, and changing who may use a mailbox, say what ends with it: webhooks,
+  addresses and the activity log.
+- **A send without a clear answer.** Discarding it says that it may already have arrived.
+
+All in [#251](https://github.com/gateweavehq/mail/pull/251).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.13.12] - 2027-01-01
+
+Webhooks and daily limits follow the settings as they are now.
+
+### Fixed
+
+- **Agents' webhooks.** A webhook whose host was taken off the agent's list, or whose key has expired, gets nothing more.
+  It stays in the list, and each delivery says why it failed.
+- **Daily limits.** Lowering or raising an agent's number of messages a day counts what was already written.
+- **First steps.** The first pages say what to do next.
+
+All in [#248](https://github.com/gateweavehq/mail/pull/248) and [#249](https://github.com/gateweavehq/mail/pull/249).
+
+### If you run your own
+
+- `SEND_PER_DAY=0` now sends nothing and `MAILBOX_BYTES=0` takes no mail. Both used to mean the default.
+- No database migration and no new setting.
+
+## [0.13.11] - 2027-01-01
+
+Mail that could not be handed over is seen, and confirming an address now takes a press.
+
+### Added
+
+- **Leave a mailbox out of an import**, so that one over the limit no longer holds back the others.
+
+### Fixed
+
+- **Confirming an address.** The link in a verification mail opens a page, and the address is confirmed there by a press,
+  in the account's own session or with its password. Links already sent keep working. Resetting the password of an account
+  whose address was never confirmed also removes its other sign-ins and what apps were granted.
+- **Lost mail is seen.** The Domains page says when Resend's webhook is off or gone. `/health/jobs` shows a received message
+  Mail had to give up on, and account mail the email service refuses for our sender; a single refused recipient is not shown there.
+- **Signing out** starts a new page, so nothing an earlier account had loaded shows to the next one.
+- **Access stays as it was last set.** Saving an older page no longer brings back a person, a send limit or a recipient list
+  that someone else changed since. What you typed stays.
+- **Invitations and approvals** count only while whoever gave them may still give them. An app approval by someone who is no
+  longer an admin stops working until an admin approves the app again. Webhooks show who added them.
+- **Imports** show the server's reason when they are refused, and long file names keep their ending.
+- **Pages** no longer fail for everyone after a visitor left while the first one loaded.
+- **Texts.** A full mailbox says what really frees space.
+
+All in [#239](https://github.com/gateweavehq/mail/pull/239), [#240](https://github.com/gateweavehq/mail/pull/240), [#241](https://github.com/gateweavehq/mail/pull/241),
+[#242](https://github.com/gateweavehq/mail/pull/242), [#243](https://github.com/gateweavehq/mail/pull/243), [#244](https://github.com/gateweavehq/mail/pull/244),
+[#245](https://github.com/gateweavehq/mail/pull/245) and [#247](https://github.com/gateweavehq/mail/pull/247).
+
+### If you run your own
+
+- No database migration and no new setting. A webhook object gains a column by itself.
+
+## [0.13.10] - 2027-01-01
+
+Search finds names and words in any script, and addresses keep their letters.
+
+### Fixed
+
+- **Search.** "Işık" is found by `isik`, "Straße" by `strasse` and "Łódź" by `lodz`. Chinese, Japanese and Thai mail is
+  found by any part of a word. Each mailbox prepares its older mail for this in the background, newest first. Until then
+  search finds that mail as before.
+- **Workspace addresses.** "Işık Yazılım" suggested `is-k-yaz-l-m` and "Đặng" `ang`. Turkish, Vietnamese, German and
+  Nordic letters now become Latin ones, and the form says when a name has none. Existing addresses do not change.
+- **Order by name.** Mailboxes and agents that begin with Ç, İ, Ö or Ş no longer come after Z.
+- **Initials** take a whole character, not half an emoji.
+
+All in [#234](https://github.com/gateweavehq/mail/pull/234), [#235](https://github.com/gateweavehq/mail/pull/235),
+[#236](https://github.com/gateweavehq/mail/pull/236) and [#237](https://github.com/gateweavehq/mail/pull/237).
+
+### If you run your own
+
+- No database migration and no new setting. Each mailbox builds its new search index by itself.
+
+## [0.13.9] - 2027-01-01
+
+The job health now tells the truth in more cases, and dates say which day and hour they mean.
+
+### Fixed
+
+- **Job health.** A daily step whose mailbox removals or deletes at Resend failed shows as failed. A mailbox step shows
+  after three failures in a row, and now also when it cannot read a broken archive. Single webhook secrets that cannot
+  be opened are still only in the log. A mail without a Message-ID is counted once.
+- **Removals.** Mailboxes whose removal failed before keep a place in each daily run, so many new ones cannot hold them
+  back.
+- **Unused Resend webhooks** are first taken out of use and then deleted at Resend. A refused delete is tried again the next
+  day.
+- **Dates.** Ends and limits name the day, the hour and, outside this year, the year. An agent's limit of messages a day now
+  explains itself: all of them can go at once, and they refill evenly over 24 hours.
+
+All in [#231](https://github.com/gateweavehq/mail/pull/231) and [#232](https://github.com/gateweavehq/mail/pull/232).
+
+### If you run your own
+
+- Migration `0040` runs with the deploy and only adds. The version before still works on it. No new setting.
+
+## [0.13.8] - 2027-01-01
+
+Mail's background work no longer stops at the first failure, and you can watch it from outside.
+
+### Added
+
+- **`GET /health/jobs`** says when the daily run last ended and whether it worked, and shows for an hour when incoming mail
+  could not be stored: names, ages and states, nothing else. It answers 200 when all is well and 503 otherwise, so any
+  monitor can watch it.
+- **Notices to owners and admins.** One mail a day while a mailbox turns mail away because it is full, and one when a
+  webhook has failed every try of a delivery.
+
+### Fixed
+
+- **The daily run.** One step that failed stopped the ones after it. Now every step has its turn, and the run is shown as
+  failed.
+- **Delivery reports.** A report that could not be handled was lost after its last try, so an address that bounced could be
+  written to again. Such reports are now kept for 30 days without the mail's content and run again each night. The Domains
+  page says how many wait.
+- **Members.** Somebody who accepted two invitations could be a member twice, and removing the member left the second
+  membership in place. A person is now a member once.
+
+All in [#228](https://github.com/gateweavehq/mail/pull/228) and [#229](https://github.com/gateweavehq/mail/pull/229).
+
+### If you run your own
+
+- Migrations `0038` and `0039` run with the deploy. If your database holds two memberships of one person, the one with the
+  most rights stays, what belonged to the other moves to it, and the other is deleted.
+- No new setting.
+
+## [0.13.7] - 2027-01-01
+
+One press makes one: invitations, messages and webhooks.
+
+### Fixed
+
+- **Invitations.** Two sent at once to one address made two invitations and two mails. There is now one open invitation
+  for an address, and one that ran out makes way for a new one.
+- **A message sent again after a lost answer.** The same message under the same draft id is still sent once. If its
+  content changed in between, the answer is now a clear `409` instead of the result of the first message. After an unclear
+  answer the `mail` command names the draft id, so that the same message can be sent again safely.
+- **Webhooks.** Adding the webhook that is already there, with the same URL, events and mailboxes, is now refused with
+  `409` and names the one you have. Its secret can be renewed there.
+
+All in [#226](https://github.com/gateweavehq/mail/pull/226).
+
+### If you run your own
+
+- Migration `0037_one-pending-invitation.sql` runs with the deploy. If your database holds two open invitations for one
+  address, the one that lasts longest stays and the others are marked canceled.
+- No new setting.
+
+## [0.13.6] - 2026-12-31
+
+Buttons say so when the connection drops, and an AI tool's expired access is deleted.
+
+### Fixed
+
+- **A request without an answer.** When a sign-in, account or member request got no answer, for example without a
+  connection, the button stayed busy and the page said nothing. It now says so and can be pressed again. A sign-out that
+  failed no longer looks like one that worked, and no longer clears waiting invitations.
+  ([#223](https://github.com/gateweavehq/mail/pull/223))
+- **Expired access of AI tools.** Tokens stayed in the database after they had expired. The daily run now deletes them,
+  as the privacy page says. ([#224](https://github.com/gateweavehq/mail/pull/224))
+
+### If you run your own
+
+- One migration, `0036_prune-expired-tokens.sql`. It only adds three indexes.
+
+## [0.13.5] - 2026-12-31
+
+An early click on the import page no longer puts file names into the web address.
+
+### Fixed
+
+- **Import before the page is ready.** A click on "Open archive" before the page's script had loaded sent the form the
+  browser's own way, and the names of the chosen files landed in the web address. Their contents were never sent. The
+  button now waits. ([#221](https://github.com/gateweavehq/mail/pull/221))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.13.4] - 2026-12-31
+
+Short dates name their year when it is not this one.
+
+### Fixed
+
+- **Dates from another year.** Lists showed "Dec 31" for a message of last year as they do for one of this year. The
+  year now stands with it. ([#218](https://github.com/gateweavehq/mail/pull/218))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.13.3] - 2026-12-31
+
+A visitor who leaves early can no longer cause errors for others.
+
+### Fixed
+
+- **Errors after a cancelled page.** When someone left while the server was still setting up, sign-in, stored secrets,
+  message ids and the check of a domain's DNS records could fail for later requests of the same server instance.
+  ([#215](https://github.com/gateweavehq/mail/pull/215), [#216](https://github.com/gateweavehq/mail/pull/216))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.13.2] - 2026-12-31
+
+Mail that waited no longer goes out from an address the workspace has lost, and invitation emails are counted as they
+are sent.
+
+### Fixed
+
+- **Mail that goes later checks its sender again.** A message that waited for approval or for another try is stopped
+  when its address is no longer the mailbox's own on a proved domain. The text stays, and the message says why.
+- **A message that may have gone is never called "not sent".** When an earlier try got no clear answer, a later try
+  that is stopped keeps saying that it is uncertain.
+- **Invitation emails.** Each email counts towards its sender's 100 a day, also when an invitation is sent again. More
+  invitations still work as links. ([#213](https://github.com/gateweavehq/mail/pull/213))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.13.1] - 2026-12-31
+
+Messages about invitations and undelivered mail now say what really happened.
+
+### Fixed
+
+- **Inviting someone again with another role** now uses the new role. The earlier invitation ends, and its link stops
+  working. ([#211](https://github.com/gateweavehq/mail/pull/211))
+- **Held mail says why it is held**, also when its writer left or is a paused agent.
+- **Mail that Mail itself could not store** is shown as failed, not as bounced.
+- **A mailbox no longer says it is full** after mail was deleted for good.
+- **Removing a domain or an address** no longer promises to refuse mail where the provider cannot do that.
+- **The webhook page** gives the right time for retries: about 17 hours.
+- **An HTML message** is now served with the same permissions header as every other page.
+  ([#209](https://github.com/gateweavehq/mail/pull/209))
+
+### If you run your own
+
+- No migration.
+
 ## [0.13.0] - 2026-12-31
 
 Moving your mail out of an old Agentic Inbox takes one guided command, and a person keeps to one

@@ -21,7 +21,7 @@ sending are in [self-hosting.md](/mail/self-hosting/).
   in the dashboard, under R2 Object Storage, because Mail keeps each message there: until then the
   deploy fails when it makes the bucket.
 - [Git](https://git-scm.com/downloads).
-- [Node.js](https://nodejs.org) 24, the version in `.node-version`, and
+- [Node.js](https://nodejs.org) 26, the version in `.node-version`, and
   [Bun](https://bun.com/docs/installation) 1.5. Both are needed: Bun installs the packages, and
   Wrangler runs on Node.
 - A browser, for signing in to Cloudflare and for Mail itself.
@@ -269,7 +269,7 @@ sending are in [self-hosting.md](/mail/self-hosting/).
 
    The workspace opens on its own address, `/acme`, with its name as the heading and a section
    titled **No mailboxes yet**, which says that a mailbox gets its mail through addresses on a domain
-   this workspace has proved. A sidebar with **Mailboxes** and **Settings** is beside it.
+   this workspace has proved. A sidebar with **Mail** and **Settings** is beside it.
 
    </details>
 
@@ -340,7 +340,7 @@ sending are in [self-hosting.md](/mail/self-hosting/).
 
     </details>
 
-13. Choose **Mailboxes** in the sidebar. On the **Support** card, under **New address**, type
+13. Choose **Settings** in the sidebar, then the **Mailboxes** tab. On the **Support** card, under **New address**, type
     `hello`, leave **At** on your domain and **How long** on "For good", and choose **Add address**.
 
     <details>

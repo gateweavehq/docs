@@ -7,6 +7,347 @@ Notable changes to Gateweave ID, newest first. The format follows
 Each version's [GitHub release](https://github.com/gateweavehq/id/releases) carries the same notes.
 Publishing a release deploys it to Gateweave Cloud.
 
+## [0.24.12] - 2027-01-01
+
+ID works with the keyboard alone and with a screen reader, and its Turkish is complete where something stops you.
+
+### Added
+
+- **The refusal pages, the page that asks whether an app may use your account, and the server owner's settings** are shown in Turkish to people who use ID in Turkish. What the server answers there is too.
+
+### Fixed
+
+- **The focus** stays on a button that waits for an answer, and moves to what is new on the page where a keyboard or a screen reader expects it.
+- **A page that could not be loaded and a wrong address** are shown in your language.
+- **The new account form** says when a password is too long, instead of cutting it.
+
+All in [#316](https://github.com/gateweavehq/id/pull/316) and [#317](https://github.com/gateweavehq/id/pull/317).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.24.11] - 2027-01-01
+
+Account work that stops half-way is finished in one step, or shown.
+
+### Fixed
+
+- **An account made from the owner's invitation**, or by claiming a new server, is written together with its password. A
+  stop between the two no longer leaves an account without one and the invitation used up.
+- **Signing out and a new password** end an app's access and refresh tokens together.
+- **Changing an address** ends the apps' tokens from other browsers in the same step, and the old mailbox is told first.
+- **A whole-account sign-out** whose apps cannot be read counts as a lost one on `/health/jobs`.
+
+All in [#313](https://github.com/gateweavehq/id/pull/313).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.24.10] - 2027-01-01
+
+Machine tokens name their workspace, and a second authenticator cannot be set up over the first.
+
+### Added
+
+- **A machine token** carries the id of its workspace, and the architecture notes say what an API checks.
+
+### Fixed
+
+- **A machine client** cannot ask for the scopes that are for people. One saved with them before still gets its token,
+  without them.
+- **Setting up an authenticator** is refused while one is already on. A setup that was cut off can be finished.
+
+All in [#310](https://github.com/gateweavehq/id/pull/310).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.24.9] - 2027-01-01
+
+Notices about your own account always have room to go out.
+
+### Fixed
+
+- **A changed password or address, spent password tries and a deleted account** are told apart from the emails that others
+  can start for an address, so those never use up what a notice needs.
+
+All in [#308](https://github.com/gateweavehq/id/pull/308).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.24.8] - 2027-01-01
+
+Deleting a workspace names what goes, and changing your address keeps this browser signed in to its apps.
+
+### Fixed
+
+- **Deleting a workspace** names its apps, groups and machine clients with their number, and says that nobody can sign in
+  to its apps again.
+- **Changing your address** ends the other sessions' access to apps and keeps this browser's.
+- **Two-factor sign-in.** Turning it on or off says that some apps may ask you to sign in again.
+
+All in [#306](https://github.com/gateweavehq/id/pull/306).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.24.7] - 2027-01-01
+
+An invitation opens closed sign-up only while its sender may still invite, and new people are told what they need.
+
+### Fixed
+
+- **Invitations and closed sign-up.** A pending invitation lets its address make an account only while whoever sent it is
+  still an owner or admin of that workspace.
+- **First steps.** Forms that make an account say the password length before the press, and going back to use another
+  address keeps the name. A workspace on a server without apps says why there are none.
+- **Deleting an app** says what it ends: nobody can sign in through ID any more, and the app ends its own sessions.
+
+All in [#303](https://github.com/gateweavehq/id/pull/303) and [#304](https://github.com/gateweavehq/id/pull/304).
+
+### If you run your own
+
+- One database migration, `0028_inviter_still_may.sql`. It replaces a trigger and changes no row.
+- The quickstart now makes the second queue, `gateweave-id-logouts-dead`, before the first deploy.
+
+## [0.24.6] - 2027-01-01
+
+Signing out everywhere reaches your apps too, and invitations survive a change of account.
+
+### Added
+
+- **Copy an invitation's link.** Each open invitation has a button for it, for those who may invite.
+
+### Fixed
+
+- **Leaving reaches apps.** A new password, a reset and "Sign out of everything" also end what apps may renew, except for the
+  browser that stays signed in. Apps are told about it also when their token has expired.
+- **Invitations** count only while whoever sent them may still invite, and can still be declined. Opened in another account, the
+  page offers to switch and comes back to the invitation.
+- **When a service fails.** A refused invitation email no longer reads as sent, and a Turnstile check that is not working says so
+  and does not blame the person. `/health/jobs` shows both.
+- **Security notices** name the server and link the page where the password is reset.
+- **Signing out** starts a new page, so nothing an earlier account had loaded shows to the next one.
+- **Pages** no longer fail for everyone after a visitor left while the first one loaded.
+- **Texts** say which apps hear about a sign-out and that a missed one is tried again for about 26 hours.
+
+All in [#296](https://github.com/gateweavehq/id/pull/296), [#297](https://github.com/gateweavehq/id/pull/297), [#298](https://github.com/gateweavehq/id/pull/298),
+[#299](https://github.com/gateweavehq/id/pull/299), [#300](https://github.com/gateweavehq/id/pull/300) and [#301](https://github.com/gateweavehq/id/pull/301).
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.24.5] - 2027-01-01
+
+Names in any script keep their letters, and a code can be pasted with a space in it.
+
+### Fixed
+
+- **Workspace addresses.** "Đặng" gave `ang` and "Straße" `stra-e`. Vietnamese, German and Nordic letters now become
+  Latin ones. A name without any Latin letter or digit gives no address, and the form says what it needs. Existing
+  addresses do not change.
+- **Group names.** Two Thai or Hindi names that differ only in a vowel or tone mark counted as one, so the second was
+  refused. They are now two names. Stored names are not rewritten.
+- **Sign-up list.** The search finds "Özge" however it is typed, with or without the accents and capitals.
+- **Codes.** A code pasted as "123 456" lost its last digit. The fields now take out spaces and hyphens first.
+- **Order by name.** Groups that begin with Ç, İ, Ö or Ş no longer come after Z.
+- **Invitations.** The workspace page and the server page name the hour an invitation ends, in the reader's time zone.
+
+All in [#292](https://github.com/gateweavehq/id/pull/292), [#293](https://github.com/gateweavehq/id/pull/293) and
+[#294](https://github.com/gateweavehq/id/pull/294).
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.24.4] - 2027-01-01
+
+The job health now also tells of logouts that an app refuses and of mail that cannot be sent at all.
+
+### Fixed
+
+- **Refused logouts.** An app that answers "too many requests", a timeout or a server error gets its logout again. Any other
+  refusal is counted, where it used to pass as delivered. One app that refuses is its own matter; when several answer the same way
+  within a day, `logout-delivery` shows as failed.
+- **Lost logouts.** One that could not be signed goes to the queue, which signs it afresh. One that cannot be handed on is
+  counted as lost.
+- **Codes by mail.** An `EMAIL_FROM` that holds no address shows as failed at once. A single old failure stops counting after
+  a day.
+
+All in [#290](https://github.com/gateweavehq/id/pull/290).
+
+### If you run your own
+
+- Migration `0027` only adds a table and runs with the deploy. The version before still works on it. No new setting.
+
+## [0.24.3] - 2027-01-01
+
+A logout that an app never answered is no longer lost without a trace, and you can watch the background jobs from outside.
+
+### Added
+
+- **`GET /health/jobs`** says for each background job when it last ran and whether it worked: names, ages and states, nothing
+  else. It answers 200 when all are well and 503 otherwise, so any monitor can watch it.
+
+### Fixed
+
+- **Logouts.** One that fails every retry now goes to a second queue and is counted, where it used to vanish. Retries wait at
+  least a minute, so a short outage of an app no longer uses them up.
+- **Codes by mail.** A code mail that could not be sent now shows in the job health. An address that the mail service
+  refuses by itself does not count as a fault.
+
+All in [#288](https://github.com/gateweavehq/id/pull/288).
+
+### If you run your own
+
+- **Create the second queue before you update**, or the deploy stops and names it:
+  `bun run wrangler queues create gateweave-id-logouts-dead`. Use your own queue's name with `-dead` on the end.
+- Migration `0026` only adds two tables and runs with the deploy. The version before still works on it. No new setting.
+
+## [0.24.2] - 2027-01-01
+
+One press makes one, also when two requests arrive at the same moment or an answer is lost.
+
+### Fixed
+
+- **First password.** Two first passwords set at once left one that silently did not work. The second is now told that a
+  password is already set.
+- **Two-factor.** Turning it on twice at once kept two secrets, and only one of them worked.
+- **Invitations.** Two at once to one address sent two mails. There is now one open invitation for an address, and one that
+  ran out makes way for a new one.
+- **Apps and machine clients.** A form sent again after a lost answer adds nothing and says so, without the secret. The
+  limit of 20 in a workspace holds for two requests at once too.
+
+All in [#286](https://github.com/gateweavehq/id/pull/286).
+
+### If you run your own
+
+- Migration `0025` runs with the deploy. If your database already holds such twins, the first password, GitHub link and
+  authenticator stay, which are the ones sign-in reads, and the later ones are deleted. Of two open invitations the one that
+  lasts longest stays, and the others are marked canceled.
+- No new setting.
+
+## [0.24.1] - 2026-12-31
+
+Pages say so when a request cannot be sent, and a sign-out that failed no longer looks like one that worked.
+
+### Fixed
+
+- **Sign-out.** On the account, invitation and "no access" pages, a sign-out that was refused or got no answer now says so
+  and stays on the page. The session was still open before, too, but the page did not say it.
+- **Sign-up list.** Without a connection, "Add" stayed disabled for good and removing said nothing. Both now say it.
+- **Workspace page.** It says so when it could not read the workspace again after a change.
+
+All in [#284](https://github.com/gateweavehq/id/pull/284).
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.24.0] - 2026-12-31
+
+The workspace pages speak Turkish, and used sign-in assertions of apps no longer stay for good.
+
+### Added
+
+- **Workspace pages in Turkish.** Members, invitations, roles, two-factor rules, apps and groups, with the answers the
+  server gives there. English is unchanged word for word. ([#282](https://github.com/gateweavehq/id/pull/282))
+
+### Fixed
+
+- **Used client assertions.** An app that signs in with a private key leaves a row that refuses a second use. The daily
+  run now deletes it a minute after the assertion's own end, when it would be refused as expired anyway.
+  ([#281](https://github.com/gateweavehq/id/pull/281))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.23.0] - 2026-12-31
+
+The account page speaks Turkish.
+
+### Added
+
+- **Turkish account page.** Profile, password, passkeys, two-factor sign-in, sessions, apps, activity, changing the
+  address and deleting the account are shown in Turkish to people who use ID in Turkish. What an app was allowed to see
+  and the workspace pages stay in English for now. ([#279](https://github.com/gateweavehq/id/pull/279))
+
+### Changed
+
+- **Mails and pages name a button the same way**, and the links to the terms and the privacy page are translated.
+  ([#275](https://github.com/gateweavehq/id/pull/275))
+
+### Fixed
+
+- **Sign-in addresses.** A return address whose `..` parts lead to another host is refused where it is first read. The
+  router already stopped it. ([#277](https://github.com/gateweavehq/id/pull/277))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.22.1] - 2026-12-31
+
+Names of workspaces and apps no longer turn into links.
+
+### Changed
+
+- **Names.** A new workspace or app name that holds a web address, such as `www.name.tld` or `name.tld`, is refused.
+  Names with an ordinary dot, such as "Dr. Smith" or "Node.js", still pass. An app that already has such a name can
+  still be changed. ([#273](https://github.com/gateweavehq/id/pull/273))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.22.0] - 2026-12-31
+
+Mails and sign-in pages now speak Turkish to people whose browser does.
+
+### Added
+
+- **Turkish mails.** Sign-up codes, password resets, invitations, and mails about a changed password or address, too
+  many password tries and a deleted account come in Turkish when the request was made in Turkish. Without a known
+  language they stay English. ([#270](https://github.com/gateweavehq/id/pull/270),
+  [#271](https://github.com/gateweavehq/id/pull/271))
+- **Turkish pages.** Choosing a password, joining, invitations and both two-factor pages follow the browser's
+  language.
+
+### Known limits
+
+- The account page, the workspace pages and the legal footer are still in English.
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.21.1] - 2026-12-31
+
+Messages on the sign-in, invitation and security pages now say what is true at that moment.
+
+### Fixed
+
+- **Sign-up and password reset** no longer promise a mail that the send limit may have held back.
+  ([#268](https://github.com/gateweavehq/id/pull/268))
+- **A lost connection is said** on the reset, welcome, join and server pages, with what to check before trying again.
+- **A passkey or code past the limit** gives the real reason, not that it was wrong.
+- **An invitation whose mail failed** is shown as made but not sent.
+- **Turning off two-factor** explains why it is not possible with a passkey and a password sign-in.
+
+### If you run your own
+
+- No migration.
+- A production release stops when a Turnstile key is missing.
+  ([#266](https://github.com/gateweavehq/id/pull/266))
+
 ## [0.21.0] - 2026-12-31
 
 ### Added

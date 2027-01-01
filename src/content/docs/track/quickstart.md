@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Track"
   title: "Quickstart"
-  version: "v0.65.0"
-  updatedAt: "2026-12-25T03:23:39Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.65.0/docs/quickstart.md"
+  version: "v0.67.6"
+  updatedAt: "2027-01-01T07:29:52Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.6/docs/quickstart.md"
   markdownUrl: "/markdown/track/quickstart.md"
 ---
 From a fresh clone, this page gets you Track on your own Cloudflare account, at a workers.dev
@@ -24,7 +24,7 @@ This is the shortest path: no custom domain, no sign-in provider and no email. T
   password sign-in; [self-hosting.md](/track/self-hosting/) has the numbers. R2 must be turned on once in
   the dashboard, under R2 Object Storage, because Track keeps attached files there.
 - [Git](https://git-scm.com/downloads).
-- [Node.js](https://nodejs.org) 24, the version in `.node-version`, and [Bun](https://bun.com/docs/installation) 1.5. Bun installs the packages; Node runs Wrangler and Vite.
+- [Node.js](https://nodejs.org) 26, the version in `.node-version`, and [Bun](https://bun.com/docs/installation) 1.5. Bun installs the packages; Node runs Wrangler and Vite.
 - A browser, for signing in to Cloudflare and for Track itself.
 
 ## For AI agents

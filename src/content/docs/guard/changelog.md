@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Guard"
   title: "Changelog"
-  version: "v0.19.0"
-  updatedAt: "2026-12-31T10:07:43Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.0/CHANGELOG.md"
+  version: "v0.19.16"
+  updatedAt: "2027-01-01T12:34:18Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/CHANGELOG.md"
   markdownUrl: "/markdown/guard/changelog.md"
 ---
 Notable changes to Gateweave Guard, newest first. The format follows
@@ -18,6 +18,300 @@ Each version's [GitHub release](https://github.com/gateweavehq/guard/releases) c
 notes. Publishing a release deploys it.
 
 ## [Unreleased]
+
+## [0.19.16] - 2027-01-01
+
+Guard works from a phone, with the keyboard alone and with a screen reader, and its findings name the day they are about.
+
+### Fixed
+
+- **A button that waits for an answer** keeps the keyboard's focus, and a closed dialog gives it back.
+- **The phone's menu** holds the focus, and the navigation can be skipped.
+- **A role stepped through with the arrow keys** is saved on leaving the list, not at each step.
+- **What is wrong with a form** is said with its fields, and fields no longer make a phone zoom in.
+- **A traffic finding** names its day instead of "yesterday". Findings already stored keep their text.
+- **The Traffic page** shows the names of countries rather than their codes.
+- **An alert** with more findings than it lists says "And 2 more".
+
+All in [#243](https://github.com/gateweavehq/guard/pull/243) and [#244](https://github.com/gateweavehq/guard/pull/244).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.19.15] - 2027-01-01
+
+Work that stops half-way is finished, and a finding says when its name or its issue is gone.
+
+### Fixed
+
+- **Filing in Track that was cut off** no longer shows "Filing in Track…" for good: the buttons come back, and Guard looks for
+  the issue in Track before it files one.
+- **A scan that lost its turn**, for example because the token was replaced meanwhile, writes no outcome any more.
+- **A webhook that could not be sent at all** stays waiting for up to seven days and does not count as your receiver failing.
+- **A source left behind in Track** after connecting failed is named on the Track settings page.
+- **A name that is in no zone of your Cloudflare account any more** is shown at low severity and says so. It comes back as it
+  was once the zone is there again.
+- **An issue that was deleted in Track** is no longer linked. Guard tells you, and you can file the finding again.
+
+All in [#239](https://github.com/gateweavehq/guard/pull/239), [#240](https://github.com/gateweavehq/guard/pull/240) and
+[#241](https://github.com/gateweavehq/guard/pull/241).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.19.14] - 2027-01-01
+
+Asking for a fix and giving a role do what the page says.
+
+### Fixed
+
+- **A fix request** on a finding is refused once the finding is dismissed or resolved, and when its issue is not in the
+  Track workspace connected now.
+- **A member has one role.** A role change and an invitation take one at a time. Roles already stored stay as they are.
+
+All in [#237](https://github.com/gateweavehq/guard/pull/237).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.19.13] - 2027-01-01
+
+A notice counts as given only when it went, and is given only while it is true.
+
+### Fixed
+
+- **Alerts, summaries and notices** have a sending allowance of their own, apart from sign-in emails. One that could not go
+  is sent by a later run.
+- **Webhook calls** that are tried again name only findings that are still open.
+- **The email that calls were given up** waits until an owner has a verified address.
+- **An account change** read through two connections of a workspace is emailed once.
+
+All in [#234](https://github.com/gateweavehq/guard/pull/234).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.19.12] - 2027-01-01
+
+Signing out, removing and deleting say what they end.
+
+### Fixed
+
+- **Signing out everywhere** also ends the access of connected assistants. Ending one session does not.
+- **The webhook.** A new secret and removing the address ask first. Removing says how many waiting calls are dropped.
+- **A leaked credential** is reported again when its connection is removed and added again.
+- **Deleting your account** on an open server says who runs the server.
+
+All in [#232](https://github.com/gateweavehq/guard/pull/232).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.19.11] - 2027-01-01
+
+Signing out leaves nothing behind, and a new workspace says who does the next step.
+
+### Fixed
+
+- **Signing out** opens the sign-in page as a new document, so nothing of the last person stays on a shared computer.
+- **First steps.** A member who cannot connect an account is told to ask an owner or admin. The confirmation link can be
+  sent again, and the password length is said before the press. The guides name Node 26.
+- **Notifications.** An account whose address is not verified is told that no mail is sent to it, and can verify it there.
+
+All in [#228](https://github.com/gateweavehq/guard/pull/228), [#229](https://github.com/gateweavehq/guard/pull/229) and [#230](https://github.com/gateweavehq/guard/pull/230).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.19.10] - 2027-01-01
+
+Findings stay right when Cloudflare answers short, and confirming an address now takes a press.
+
+### Fixed
+
+- **Confirming an address.** The link in a verification mail opens a page, and the address is confirmed there by a press,
+  in the account's own session or with its password. Links already sent keep working. Resetting the password of an account
+  whose address was never confirmed also removes its other sign-ins and what apps were granted.
+- **Findings** no longer count as resolved when Cloudflare lists no zone, as after a lost token permission. The connection
+  says what may be missing.
+- **Scans.** A request to Cloudflare ends after 30 seconds. Scans and Monday summaries stay inside the Worker's limits with
+  many connections, and go on in the next hour.
+- **Track issues.** When the answer to filing one was lost, the next click looks for it before it makes another.
+- **Invitations** count only while whoever sent them may still invite. A new password also ends connected assistants.
+- **Pages** no longer fail for everyone after a visitor left while the first one loaded.
+- **Texts.** The consent page and the guides name everything an assistant can read and the optional Cloudflare permission.
+
+All in [#221](https://github.com/gateweavehq/guard/pull/221), [#222](https://github.com/gateweavehq/guard/pull/222), [#223](https://github.com/gateweavehq/guard/pull/223),
+[#224](https://github.com/gateweavehq/guard/pull/224), [#225](https://github.com/gateweavehq/guard/pull/225) and
+[#226](https://github.com/gateweavehq/guard/pull/226).
+
+### If you run your own
+
+- Migration `0028` runs with the deploy and only adds an index. No new setting.
+
+## [0.19.9] - 2027-01-01
+
+Dates now say exactly which day they mean.
+
+### Fixed
+
+- **Expiry days.** A certificate that ends 36 hours from now read "in 2 days" when that was tomorrow. Days are now counted
+  by the calendar, in your time zone.
+- **The year.** A date outside this year now shows its year, so "first seen Jan 1, last seen Jan 1" can no longer hide a
+  year between them.
+- **The Monday summary** says that its traffic week is seven days in UTC.
+
+All in [#219](https://github.com/gateweavehq/guard/pull/219).
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.19.8] - 2027-01-01
+
+A scheduled job now shows as failed when Guard itself could not do its work, and no longer because of one customer's setting.
+
+### Fixed
+
+- **Scans, credential impacts, reports and webhooks** fail in `GET /health/jobs` when a stored token will not open, a result
+  cannot be written or nothing at all could be scanned. They used to read "ok" after such a night.
+- **Other people's faults stay theirs.** A revoked token, a webhook receiver that answers badly or an address the mail service
+  refuses no longer fails a job. The workspace still sees it.
+- **A failure stays visible** until the same work went well. A run with nothing to do does not clear it.
+- **Credential impacts** are read every hour again, where a feed due just after the hour was read every second hour.
+- A wrong `BETTER_AUTH_URL` no longer stops the jobs after it.
+
+All in [#217](https://github.com/gateweavehq/guard/pull/217).
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.19.7] - 2027-01-01
+
+An alert that no mail server takes is no longer lost, and you can watch the scheduled jobs from outside.
+
+### Added
+
+- **`GET /health/jobs`** says for each scheduled job when it last ran and whether it worked: names, ages and states, nothing
+  else. It answers 200 when all are well and 503 otherwise, so any monitor can watch it.
+- **Webhooks.** When Guard gives up on a webhook after a day, the workspace's owners get one mail about it.
+
+### Fixed
+
+- **Alerts.** A mail that was refused for every recipient was not sent again. It now goes out the next hour, together with
+  whatever else waits. One that reached somebody is not sent twice.
+- **Scans.** The hourly run scans as many due connections as fit, and a scan that never finished no longer holds up the
+  others.
+- **Scheduled jobs.** A failure in one workspace or one table no longer stops the rest.
+
+All in [#215](https://github.com/gateweavehq/guard/pull/215).
+
+### If you run your own
+
+- Migration `0027` only adds to the database and runs with the deploy. The version before still works on it. No new setting.
+
+## [0.19.6] - 2027-01-01
+
+One press makes one invitation and one membership, also when two requests arrive at the same moment.
+
+### Fixed
+
+- **Invitations.** Two at once to one address sent two mails. There is now one open invitation for an address, and one that
+  ran out makes way for a new one.
+- **Members.** Somebody who accepted two invitations could be a member twice, and removing the member left the second
+  membership in place. A person is now a member once.
+
+All in [#213](https://github.com/gateweavehq/guard/pull/213).
+
+### If you run your own
+
+- Migration `0026` runs with the deploy. If your database already holds such twins, the membership with the most rights
+  stays and the other is deleted. Of two open invitations the one that lasts longest stays, and the others are marked
+  canceled.
+- No new setting.
+
+## [0.19.5] - 2026-12-31
+
+A search in the server settings says so when it gets no answer.
+
+### Fixed
+
+- **Server settings.** A search that got no answer, for example without a connection, showed nothing. The page now says
+  that it did not work. ([#211](https://github.com/gateweavehq/guard/pull/211))
+
+## [0.19.4] - 2026-12-31
+
+Daily traffic counts now go after 90 days even when a Cloudflare connection can no longer be read.
+
+### Fixed
+
+- **Old traffic counts.** Counts older than 90 days were deleted only after a read that worked. A connection with a
+  revoked token kept them until somebody removed it. The daily run now deletes them for every connection.
+  ([#209](https://github.com/gateweavehq/guard/pull/209))
+- **Hourly alerts read less.** The search for newly raised findings uses an index of open findings instead of reading
+  all of them. ([#209](https://github.com/gateweavehq/guard/pull/209))
+
+### If you run your own
+
+- One migration, `0025`, which only adds an index. No new setting.
+
+## [0.19.3] - 2026-12-31
+
+A visitor who leaves early can no longer cause errors for others.
+
+### Fixed
+
+- **Errors after a cancelled page.** When someone left while the server was still setting up, sign-in and stored secrets
+  could fail for later requests of the same server instance.
+  ([#205](https://github.com/gateweavehq/guard/pull/205), [#206](https://github.com/gateweavehq/guard/pull/206))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.19.2] - 2026-12-31
+
+Names in invitation emails no longer turn into links.
+
+### Changed
+
+- **Names.** A new or changed account or workspace name that holds a web address is refused, with a sentence that says
+  so. Names stored earlier stay, and are written in emails without a link.
+
+### Fixed
+
+- **Invitation emails.** Each email counts towards its sender's 100 a day, also when an invitation is sent again. More
+  invitations still work as links. ([#203](https://github.com/gateweavehq/guard/pull/203))
+
+### If you run your own
+
+- No migration and no new setting.
+
+## [0.19.1] - 2026-12-31
+
+Guard now says when something was not checked, and no longer calls old findings new.
+
+### Fixed
+
+- **"Everything is in order" is said only when everything was checked.** The Findings page and the Monday summary name
+  the connections that could not be read. ([#200](https://github.com/gateweavehq/guard/pull/200))
+- **A finding that became critical or high later** is now mailed.
+- **After a long series of failed scans**, new findings are mailed again.
+  ([#201](https://github.com/gateweavehq/guard/pull/201))
+- **A finding that came back** can be filed as an issue again.
+- **Unsubscribing from alerts** also stops mails about account changes and credential incidents. The page now says so.
+- **Traffic and Account changes** say how far they have read, not that nothing happened.
+
+### If you run your own
+
+- No migration.
 
 ## [0.19.0] - 2026-12-31
 

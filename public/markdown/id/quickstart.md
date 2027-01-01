@@ -14,7 +14,7 @@ nothing here needs a passkey. The rest is in [self-hosting.md](/id/self-hosting/
 - A Cloudflare account on the Workers Paid plan. The Free plan gives a request 10 ms of CPU, and checking
   a password takes about 100 ms; [self-hosting.md](/id/self-hosting/) has the numbers.
 - [Git](https://git-scm.com/downloads).
-- [Node.js](https://nodejs.org) 24, the version in `.node-version`, and [Bun](https://bun.sh/docs/installation) 1.5.0.
+- [Node.js](https://nodejs.org) 26, the version in `.node-version`, and [Bun](https://bun.sh/docs/installation) 1.5.0.
 - A browser, for signing in to Cloudflare and for claiming the server.
 - Somewhere safe to keep two values, such as a password manager. Steps 7 and 10 make them.
 
@@ -110,13 +110,15 @@ continue at step 5; the provider setup and first app registration in steps 6 to 
    cannot ask which.
 
    The Worker, the database and the queue are called `gateweave-id`, `gateweave-id` and
-   `gateweave-id-logouts`, from `name`, `database_name` and the two `queue` lines at the top of
-   `wrangler.jsonc`, before `"env"`. To use other names, change all four in one pass before this
-   step. Leave the names under `env`: those are Gateweave's own deployments, and `gateweave-id`
-   appears there too, so a find-and-replace over the whole file would change them. The Worker's name
-   is also the first part of its address.
+   `gateweave-id-logouts`, and a second queue, `gateweave-id-logouts-dead`, keeps the sign-outs that
+   failed every retry. The names come from `name`, `database_name`, and every `queue` and
+   `dead_letter_queue` line at the top of `wrangler.jsonc`, before `"env"`. To use other names,
+   change all of them in one pass before this step, keeping `-dead` on the end of the second queue.
+   Leave the names under `env`: those are Gateweave's own deployments, and `gateweave-id` appears
+   there too, so a find-and-replace over the whole file would change them. The Worker's name is also
+   the first part of its address.
 
-   **Choose unused names for all three resources before you deploy.** Check the Worker, D1 and
+   **Choose unused names for all of these before you deploy.** Check the Worker, D1 and
    Queue lists in the selected Cloudflare account. Deploying to an existing Worker can replace
    its code. If a D1 database already has the configured `database_name`, the deploy reuses it
    and applies pending ID migrations before checking the Worker name. For a fresh installation,
@@ -126,6 +128,15 @@ continue at step 5; the provider setup and first app registration in steps 6 to 
    checkout. Keep its Worker name, database name and binding ID (if set), and queue name together.
    To retry a partial deployment from this guide, use the same checkout and names after you
    confirm that the resources under those names came from your earlier attempt.
+
+   The deploy does not make the second queue, and stops without it. Create it once, before the
+   first deploy (with your own name if you changed it):
+
+   ```sh
+   bun run wrangler queues create gateweave-id-logouts-dead
+   ```
+
+   Then deploy:
 
    ```sh
    bun run deploy

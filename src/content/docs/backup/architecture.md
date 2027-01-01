@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Architecture"
   version: "main"
-  updatedAt: "2026-12-26T07:26:08Z"
+  updatedAt: "2027-01-01T09:58:45Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/architecture.md"
   markdownUrl: "/markdown/backup/architecture.md"
 ---
@@ -107,14 +107,15 @@ is at this section's end.
   metadata, and stops short of half a megabyte, since a step's answer is kept and has a limit; the
   next goes on from the last key or R2's cursor. An object the newest snapshot holds with the same
   etag, size and upload time keeps that snapshot's file and isn't read: R2 never changes an object,
-  only replaces it, so those three tell a new one. The rest are read 100 objects or 256 MB to a
+  only replaces it, so those three tell a new one. A chunk such a file points to is looked for in the vault first, and an object that lost one is read again. The rest are read 100 objects or 256 MB to a
   step, streamed into chunks, each at `files/<key>`, and the commit adds `bucket.json`, which lists
   every object with its metadata. One deleted after it was listed is left out. A newest snapshot
   that doesn't open is no help, so then every object is read again.
 - **A namespace makes one snapshot too.** A step lists 200 keys with their expirations, then the
   next page starts from KV's cursor. Values are streamed five keys to a step. KV has no version or
   point-in-time read, so every run reads all values and copies a changing namespace as KV answers.
-  Steps seal their results before Workflows persists them. Each value uses a file named for the hash
+  Steps seal their results before Workflows persists them, as a bucket's listing and reading
+  steps do. Each value uses a file named for the hash
   of its key. The commit adds `kv.json` with the original keys, expirations and metadata. A key deleted
   after it was listed is left out.
 - **Cloudflare Workflows** run each backup, one source after another: start, lock, back up, record,
@@ -142,7 +143,8 @@ is at this section's end.
   nothing else ran, so it went.
 - **Retention:** the newest snapshot, then 7 daily, 4 weekly and 12 monthly by default. Pruning
   forgets manifests first, then deletes the chunks nothing points to. The snapshot a run just made
-  always stays.
+  always stays, and so does the newest that holds something: a snapshot with nothing in it, where an
+  earlier one had something, is never made.
 - **Restore tests.** A run restores the snapshot it made when the source's last passed test is
   `RESTORE_TEST_DAYS` old (30 by default) or it has none, so a failed one is tried again the next
   night. A Durable Object, one per source, reads every file back and checks it, makes the dump's
@@ -175,22 +177,39 @@ is at this section's end.
   the backup, like a failed restore test, and the `copy` table says why.
 - **Alerts.** A run in which a backup, a restore test or a copy failed ends with an alert, and so does
   one that asks for it (`"alert": true`). The Worker's own cron checks each morning, six hours after
-  the nightly run, that every source's newest backup started in the last 26 hours and hasn't been
-  going for over 5, and alerts if not: that catches the runs that never got far enough to send their
-  own. If `SOURCES` itself can't be read, the run and the morning check alert that setting instead;
+  the nightly run, that every source's newest backup didn't fail, started in the last 26 hours and
+  hasn't been going for over 5, and that one succeeded in the last 26 hours, and alerts if not: that
+  catches the runs that never got far enough to send their own. A failed run is left to its own alert,
+  and a lateness is alerted once, not every day it lasts. A
+  source that has never run isn't late before its first turn: the catalog keeps when it was first
+  seen. If
+  the catalog itself can't be read, the check sends a plain alert straight to the destinations,
+  without keeping it, and fails. Each destination is tried on its own, so neither a failing one nor a
+  wrong setting of one holds back the other. A source with one object, file or key that can't be
+  backed up still gets a snapshot of the rest, marked partial ([format.md](/backup/format/#manifests)),
+  and fails. What the check can't do is notice that it stopped itself: something outside asks the
+  `JobHealth` entrypoint for that ([deploy.md](/backup/deploy/#watching-it-from-outside)). Its
+  If `SOURCES` itself can't be read, the run and the morning check alert that setting instead;
   the check still retries earlier alerts before its cron fails. An alert goes by email through
   Email Service's binding, as text and as an HTML card with no
   images or links to load, and to a webhook signed as Standard
   Webhooks signs one, whichever are set up. It is written to the catalog under its key
-  (`run:<instance>` or `late:<day>`) before it is sent and marked when it has gone, so a retried step
-  doesn't send it twice. One that can't be sent stays there with why, the run ends as it would have,
-  and the morning check tries it again for three days. Its text names sources, snapshots and steps,
+  (`run:<instance>`, or `late:` and what is late since when) before it is sent. With no destination set
+  up it stays unsent. The check sends at most ten at a time, and only those still so: it drops an
+  older late alert, a run's failures that a later run put right or told of anew, and all but the
+  newest of the run alerts that tell of no failure (`sent_to` is then `superseded`). Each destination is noted right after it got
+  the alert, so a retry sends only to the others, and the alert is marked gone once all have it. A
+  sender claims it for a minute first, so a run and the morning check can't both send it; a claim
+  that was cut off runs out and the next try takes it over. A destination can still get it twice if
+  it got it and the note of that was lost, or if one send outlived the claim. One that can't be sent
+  stays there with why, the run ends as it would have, and the morning check tries it again every day
+  until it goes. Its text names sources, snapshots and steps,
   never data, like the catalog's errors. Opening a Track issue can come through the webhook. When
   `TRACK_EVENTS_URL` and `TRACK_EVENTS_KEY` are set, the same failures also go to Track as source
   events: one signal per source and kind (`backup-failed`, `restore-test-failed`, `backup-late`),
   cleared by the next success. The catalog's `track_signal` table holds what is queued or sent, and
   the events quote no rows, secrets or answers from Track.
-- **Not built:** a page that shows the catalog, so the Worker answers no requests and
+- **Not built:** a page that shows the catalog, so the Worker has no public address and
   the catalog is read with Wrangler; an MCP server for agents to list and check backups; and a
   Deploy to Cloudflare button, since the Worker's configuration is in `apps/worker` and names its
   sources by hand. [deploy.md](/backup/deploy/#what-it-cant-do-yet) has the limits of what is built.

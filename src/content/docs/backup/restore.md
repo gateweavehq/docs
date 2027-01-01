@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Restoring"
   version: "main"
-  updatedAt: "2026-12-26T07:26:08Z"
+  updatedAt: "2027-01-01T06:21:26Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/restore.md"
   markdownUrl: "/markdown/backup/restore.md"
 ---
@@ -110,6 +110,9 @@ tool. `--as files` writes the files the snapshot holds, as they were backed up (
 
 ## Restore an app's Durable Objects
 
+A partial snapshot lacks objects that couldn't be backed up when it was made; its manifest lists
+them under `missing` ([format.md](/backup/format/#manifests)). Restore those from an earlier snapshot.
+
 A snapshot of an app's Durable Objects holds a database per object. `show` lists them, and
 `--object <name>` shows one's tables. `restore` writes `<object>.sql` for each object, or
 `<object>.sqlite` with `--as sqlite`; `--object` restores only the one it names:
@@ -161,9 +164,11 @@ back so far stay, each one whole, and the same restore run again puts back the r
 The S3 API keeps custom metadata names in lower case, R2 included: a name such as `uploadedBy`
 comes back as `uploadedby`, and the CLI says so. Check what your app does with a name that lost
 its capitals. Gateweave Track reads its `uploadedBy` only to tell a retried upload from someone
-else's, so its restored files work as before. Metadata no header can carry, such as a name outside
-ASCII, stops the restore before anything is sent; an object over 4.995 GiB, more than one upload
-takes at R2, does too.
+else's, so its restored files work as before. A `Content-Disposition` whose file name isn't ASCII
+goes in its standard form, a plain `filename` and the real one in `filename*` (RFC 6266), and the
+CLI lists each such key. Other metadata no header can carry, such as a custom name outside ASCII,
+stops the restore before anything is sent; an object over 4.995 GiB, more than one upload takes at
+R2, does too.
 
 **Into a folder.** `--to <folder>` writes `bucket.json`, and each object at `files/<key>`.
 `--prefix` works here too.
@@ -172,8 +177,15 @@ takes at R2, does too.
 node gateweave-backup.mjs restore s3://my-backup/shop-files latest --to ./restore
 ```
 
-A key that can't be a path in a folder, such as one with `..` or `//` in it, stops the restore and
-says so.
+Some keys can't be a file's name: one with `..` or `//` in it, one ending in `/`, one that another
+key has as a folder (`a` beside `a/b`), a part over 255 bytes, or, on a disk that ignores case, the
+second of two keys that differ only in case. Such an object goes to `renamed/<SHA-256 of
+files/<key>>`, and the CLI lists each with its reason. A restore test warns when a bucket has keys
+of this kind that any disk would refuse.
+
+If the restore stops half way, the files it wrote are whole and checked, and they stay. Run the same
+command again: it leaves those and writes the rest. A file there with other bytes stops it before it
+writes anything.
 
 ## Restore a KV namespace's keys
 
@@ -288,7 +300,8 @@ The CLI says what went wrong and names the object, never what is in it:
 - **… could not be opened: the key is wrong, or the object was changed**: an object was damaged
   or changed. Try an older snapshot; `check --all` shows which ones are whole.
 - **… is missing**: a chunk is gone, so its snapshot can't be restored whole.
-- **… is there already**: the folder has a file of that name. Pick an empty folder.
+- **… is there already**: the folder has a file of that name with other contents. Pick an empty
+  folder. A database restore (`sql`, `sqlite`) takes no file of its name at all.
 
 A file is written as `<name>.partial-<random>` and gets its name only once it is whole. If the CLI
 is killed outright, such a file can stay behind: delete it and restore again.

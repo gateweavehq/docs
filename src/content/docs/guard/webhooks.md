@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/webhooks.md"
 source:
   product: "Gateweave Guard"
   title: "Webhooks"
-  version: "v0.19.0"
-  updatedAt: "2026-12-31T09:36:15Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.0/docs/webhooks.md"
+  version: "v0.19.16"
+  updatedAt: "2026-12-31T15:43:59Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/docs/webhooks.md"
   markdownUrl: "/markdown/guard/webhooks.md"
 ---
 Guard can call an address of yours when a scan finds new critical or high findings, so that an agent
@@ -42,6 +42,8 @@ within 10 seconds, and do the work afterwards.
 
 One call names at most 100 findings; more follow in the next. A test has `"type": "webhook.test"` and
 no findings. `url` is left out when the server has no `BETTER_AUTH_URL`.
+
+What the first scan of a new connection finds was already there, so it is not sent as new.
 
 A call that does not get a 2xx answer is tried again after 1, 2, 4 and 8 hours and once more a day
 after the first try, with the same `webhook-id` and body. Then Guard gives up and the page says so.

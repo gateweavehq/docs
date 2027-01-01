@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave ID"
   title: "Self-hosting"
-  version: "v0.21.0"
-  updatedAt: "2026-12-30T12:16:27Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.21.0/docs/self-hosting.md"
+  version: "v0.24.12"
+  updatedAt: "2027-01-01T07:12:26Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/self-hosting.md"
   markdownUrl: "/markdown/id/self-hosting.md"
 ---
 Gateweave ID runs on your own Cloudflare account as one Worker, with a D1 database for accounts, a Durable
@@ -59,7 +59,7 @@ close what it opened.
 
 ## Deploy from the command line
 
-Requirements: Node.js 24 (22+ works) and Bun 1.5.0.
+Requirements: Node.js 26 (22+ works) and Bun 1.5.0.
 
 ```sh
 git clone https://github.com/gateweavehq/id.git
@@ -71,10 +71,30 @@ bun run deploy
 
 `bun run wrangler` runs the Wrangler version ID pins, from the repository root. The Worker, its database and its
 queue are named `gateweave-id`, `gateweave-id` and `gateweave-id-logouts`. To use other names, change `name`,
-`database_name` and both `queue` lines at the top of `wrangler.jsonc` before the first deploy.
+`database_name` and every queue name at the top of `wrangler.jsonc` before the first deploy.
 
 The first deploy creates the database and the queue, generates `BETTER_AUTH_SECRET` (it is never shown), then
 applies the migrations. Every later `bun run deploy` builds, applies new migrations, and only then deploys.
+
+### The dead-letter queue
+
+A queued logout that fails every retry goes to a second queue, which the Worker reads too. Neither Wrangler nor
+the button's form makes it, so create it once, before the first deploy, and before updating a server from a
+release that had no such queue:
+
+```sh
+bun run wrangler queues create gateweave-id-logouts-dead
+```
+
+Without it the deploy stops and names the missing queue. Its name is the first queue's with `-dead` on the end,
+which is how the Worker tells the two apart.
+
+## Watching the jobs
+
+`GET /health/jobs` is public and says whether ID's background jobs are well: the cron steps, lost logouts, the
+mails that carry a code or an invitation, and whether Turnstile could be asked. It answers 200 or 503 with names, ages in minutes and `ok`, `late` or `failed`, and holds
+no counts, addresses or error text. Point an uptime monitor at it. [Job health](/id/architecture/#job-health) has
+what each one means.
 
 ## Where the database lives
 
@@ -99,7 +119,8 @@ Cloudflare can keep data inside the EU, the US or FedRAMP data centers. Each par
 
 - **The database**: `bun run wrangler d1 create gateweave-id --jurisdiction eu`, before the first deploy, then use it as
   above. A database's jurisdiction can't change once it exists.
-- **The logout queue**: `bun run wrangler queues create gateweave-id-logouts --jurisdiction eu`, before the first deploy.
+- **The logout queues**: `bun run wrangler queues create gateweave-id-logouts --jurisdiction eu`, and the same for
+  `gateweave-id-logouts-dead`, before the first deploy.
 - **Rate limits**: set `DURABLE_OBJECT_JURISDICTION` to `eu`. Their counts, kept under hashed addresses, start again
   there.
 
@@ -270,7 +291,7 @@ Add `--client-auth client_secret_post` if the app's library sends its secret in 
 `--no-pkce` if it cannot do PKCE, in which case the app has to send a nonce and check it.
 
 Add `--backchannel-logout-uri` if the app has one, and signing out of ID then ends the session there. An app that
-is down when that happens gets it again for about 20 hours.
+is down when that happens gets it again for about 26 hours.
 
 If the app is a Worker too, give each a
 [Custom Domain](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/#worker-to-worker-communication).

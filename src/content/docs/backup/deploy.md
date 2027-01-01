@@ -5,7 +5,7 @@ source:
   product: "Gateweave Backup"
   title: "Deploying the Worker"
   version: "main"
-  updatedAt: "2026-12-26T07:26:08Z"
+  updatedAt: "2027-01-01T09:19:30Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/deploy.md"
   markdownUrl: "/markdown/backup/deploy.md"
 ---
@@ -47,12 +47,23 @@ the Workflow's `name` to yours, and put the `database_id` that `d1 create` print
 bun run wrangler d1 migrations apply my-backup --remote
 ```
 
-Lock the bucket, so that nothing can delete or overwrite a backup for 30 days: not a mistake, not a
-bad deploy, and not someone who gets hold of a token.
+Lock the bucket. The first rule keeps every object for 30 days **from its own upload**; the second
+keeps each source's `config.json`, without which its repository doesn't open, for good (here for a
+source named `shop`: add one per source, after its first run).
 
 ```sh
 bun run wrangler r2 bucket lock add my-backup keep-30-days "" --retention-days 30
+bun run wrangler r2 bucket lock add my-backup keep-config-shop shop/config.json --retention-indefinite
 ```
+
+This does not keep every recent backup whole. A snapshot reuses chunks that earlier runs uploaded,
+and a chunk older than 30 days is no longer locked: whoever holds a token that may delete, or a bad
+deploy, can remove it, and the snapshots that use it no longer restore. Anyone who may change the
+lock rules can also remove them. For a backup that survives that, set up
+[a copy outside Cloudflare](#a-copy-outside-cloudflare).
+
+A run that finds `snapshots/` or `data/` in a source's folder but no `config.json` fails instead of
+starting a new repository over them.
 
 Retention still runs under a lock. What it would delete before the lock allows is left for a later
 run, and the catalog counts it as held. Only the store's explicit lock refusal counts that way: a
@@ -201,7 +212,8 @@ bun run wrangler secret put ALERT_TO
 signed as [Standard Webhooks](https://www.standardwebhooks.com) signs one, so its libraries check
 it. Set two secrets: `ALERT_WEBHOOK_URL`, an https address, and `ALERT_WEBHOOK_SECRET`, at least 24
 random bytes in base64 (`whsec_` in front or not). `webhook-id` is the same each time an alert is
-sent, so the receiver can drop a second copy.
+sent, so the receiver can drop a second copy. Give the address that answers itself: a redirect isn't
+followed, and the alert counts as not sent.
 
 A setting that is there but wrong stops alerts, not backups, and the catalog says which. To check
 that alerts arrive, add `"alert": true` to a run, which sends one even if nothing failed:
@@ -212,17 +224,20 @@ bun run wrangler d1 execute my-backup --remote \
   --command "SELECT key, subject, sent_to, sent_at, error FROM alert ORDER BY made_at DESC LIMIT 5"
 ```
 
-`sent_to` lists where it went; it is empty when nothing is set up. An alert that couldn't go keeps
-its `error`, and the daily check sends it again for three days.
+`sent_to` lists where it went. An alert that couldn't go keeps its `error`, and the daily check sends
+it again every day until it goes. One that stopped being so before it reached anyone is not sent, and
+shows `superseded`.
 
-With neither email nor a webhook set up, alerts are kept but go nowhere. Each run then warns, in a
-step called `alerts: nowhere to send` (`wrangler workflows instances describe my-backup latest`)
-and in its log, and so does the daily check. It is a warning: the backups still run.
+With neither email nor a webhook set up, alerts are kept unsent. Each run then warns, in a step
+called `alerts: nowhere to send` (`wrangler workflows instances describe my-backup latest`) and in
+its log, so does the daily check, and `/health/jobs` shows `morning-check` as failed. The backups
+still run. Once a destination is set up, the next daily check sends what is still so.
 
 ### Reporting into Track
 
 Backup can also report into Track's sources and signals: one signal per source and kind for a
-failed backup, a failed restore test and a late backup, cleared by the next success. Connect a
+failed backup, a failed restore test and a late backup, cleared by the next success. The daily check
+also clears those of a source that is no longer in `SOURCES`. Connect a
 `backup` source in Track, put its events endpoint in `TRACK_EVENTS_URL` in `wrangler.jsonc`, and
 its key into the `TRACK_EVENTS_KEY` secret:
 
@@ -231,9 +246,46 @@ bun run wrangler secret put TRACK_EVENTS_KEY   # the source key, gws_...
 ```
 
 Both are optional together: unset, nothing is queued or sent. A wrong pair is ignored rather than
-stopping backups. Events name the source and step and quote no backed-up row, Track answer or key;
+stopping backups, the log warns about it, and `/health/jobs` shows `morning-check` as failed. Events name the source and step and quote no backed-up row, Track answer or key;
 the key goes only in the Authorization header. One that couldn't go is kept in the catalog's
 `track_signal` table and tried again by the daily check.
+
+## Watching it from outside
+
+The daily check runs in this Worker, so it can't tell anyone that the Worker or its cron stopped.
+The `JobHealth` entrypoint answers `GET /health/jobs` from the catalog for a Worker in the same
+account that has a service binding to it:
+
+```jsonc
+"services": [{ "binding": "BACKUP_HEALTH", "service": "gateweave-backup", "entrypoint": "JobHealth" }]
+```
+
+```json
+{ "ok": false, "jobs": [{ "name": "nightly-backup", "ageMinutes": 1840, "state": "late" }] }
+```
+
+It answers 200 when every job is `ok` and 503 otherwise, cached for at most 60 seconds, and an
+empty list when the catalog or `SOURCES` can't be read. It names jobs only, never a source.
+
+| Job              | `failed`                                                         | `late`                                           |
+| ---------------- | ---------------------------------------------------------------- | ------------------------------------------------ |
+| `nightly-backup` | A source's newest run, or its newest copy, failed                | A source has had no successful run for 26 hours  |
+| `morning-check`  | The check threw, an alert didn't or couldn't go, or Track failed | It hasn't run for 25 hours                       |
+| `restore-test`   | A source's newest restore test failed                            | No pass for twice `RESTORE_TEST_DAYS` and 15 min |
+
+`ageMinutes` is the time since the run, the check or the passed test that is furthest back. A new
+deployment and a new source aren't late before their first turn: what never ran counts from when
+the Worker first saw it.
+
+## A source that became empty
+
+When a database has no tables, or an app, bucket or namespace no objects, and an earlier snapshot of
+it held some, the source fails and no snapshot is made: a wiped or wrongly bound source looks just
+like this. The earlier snapshots stay. If you emptied it on purpose, give the source a new `name` in
+`SOURCES`, which starts a new repository beside the old one, or remove it from the list.
+
+A source that holds under a tenth of the rows or objects it held is backed up, and the run's alert
+says so.
 
 ## Retention
 

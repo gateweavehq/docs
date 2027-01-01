@@ -6,7 +6,7 @@ source:
   product: "Gateweave Backup"
   title: "Back up Cloudflare D1, Durable Objects, R2 and KV, encrypted"
   version: "main"
-  updatedAt: "2026-12-31T04:38:21Z"
+  updatedAt: "2027-01-01T08:34:49Z"
   url: "https://github.com/gateweavehq/backup/blob/main/README.md"
   markdownUrl: "/markdown/backup/index.md"
 ---
@@ -15,8 +15,9 @@ nothing else: no Durable Objects, no R2, no KV, nothing older, nothing outside y
 Backup is a Worker in your own account that backs up all four every night into an R2 bucket, sealed
 before it leaves with a key only you hold.
 
-Backups are kept under a retention policy you choose, not a plan's fixed window, and a scheduled
-restore test proves each snapshot loads. A copy can go to S3-compatible storage outside Cloudflare,
+Backups are kept under a retention policy you choose, not a plan's fixed window. A scheduled
+restore test proves that a recent snapshot loads, every 30 days by default, and the restore CLI's
+`check --all` tests every snapshot. A copy can go to S3-compatible storage outside Cloudflare,
 and a restore needs only the key, the bucket's objects and one file for Node.js: no Gateweave service,
 and no Worker.
 
@@ -118,7 +119,7 @@ catalog's `database_name` and the Workflow's `name` to `my-backup`, add the cata
 ```sh
 # 3. The catalog's tables, a lock on the bucket, the key, and the Worker.
 bun run wrangler d1 migrations apply my-backup --remote
-bun run wrangler r2 bucket lock add my-backup keep-30-days "" --retention-days 30
+bun run wrangler r2 bucket lock add my-backup keep-30-days "" --retention-days 30  # per object, from its upload: see docs/deploy.md
 bun run wrangler secret put BACKUP_KEY
 bun run wrangler deploy
 
@@ -131,6 +132,10 @@ bun run wrangler secret put ALERT_WEBHOOK_SECRET
 bun run wrangler workflows trigger my-backup '{"sources":["shop"],"test":true,"alert":true}'
 bun run wrangler d1 execute my-backup --remote \
   --command "SELECT source, status, snapshot, row_count, error FROM run ORDER BY started_at DESC LIMIT 5"
+
+# The restore test has a row of its own: a run can say ok above and its test failed.
+bun run wrangler d1 execute my-backup --remote \
+  --command "SELECT source, snapshot, status, row_count, error FROM restore_test ORDER BY tested_at DESC LIMIT 5"
 ```
 
 For alerts by email instead, or as well, [docs/deploy.md](/backup/deploy/#alerts) has the binding,

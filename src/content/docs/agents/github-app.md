@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/github-app.md"
 source:
   product: "Gateweave Agents"
   title: "Connecting GitHub"
-  version: "v0.47.0"
-  updatedAt: "2026-12-25T08:23:56Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.47.0/docs/github-app.md"
+  version: "v0.49.10"
+  updatedAt: "2027-01-01T10:43:29Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/github-app.md"
   markdownUrl: "/markdown/agents/github-app.md"
 ---
 Gateweave Agents reads the agent configuration in each repository, and applies setups by pull
@@ -35,6 +35,9 @@ read a default branch again when it changes), **Repository** (renames and defaul
 reviewed head that Gateweave recorded as missing evidence) and **Merge group** (to write the same
 status on the exact commit a merge queue would merge). Draft restoration runs when GitHub delivers
 the event. GitHub sends installation events to every app without a subscription.
+
+Continuing a pull request after a failed check is not active: the app asks for no checks permission
+or event, and turns are switched off ([architecture](/agents/architecture/#failed-checks)).
 
 An app created before setups could be applied has only read access. Add the write
 permissions and the **Pull request** event on its settings page; each account that installed it
@@ -176,6 +179,10 @@ merges it.
   the pull request says so.
 - **Applying again** while the pull request is open gives it a new commit, unless someone else
   pushed to its branch: then it is left alone until it is merged or closed.
+- **An apply that failed half way** is taken up again: a setup has one branch name in each
+  repository, and a pull request already open from it is used rather than a second one opened. A
+  branch of that name holding other work is left alone: with an open pull request the answer says
+  to delete or rename it, and without one another name is taken.
 - **A pull request's state** (open, merged or closed) comes from the **Pull request** webhook, and
   is checked again on GitHub whenever the setup is applied there, so a missed delivery is caught
   up.

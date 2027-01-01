@@ -17,7 +17,7 @@ This is the shortest path: no custom domain, no sign-in provider and no email. T
 - A Cloudflare account on the Workers Paid plan. The Free plan gives a request too little CPU for a
   password sign-in; [self-hosting.md](/guard/self-hosting/) has the details.
 - [Git](https://git-scm.com/downloads).
-- [Node.js](https://nodejs.org) 24, the version in `.node-version`, and [Bun](https://bun.com/docs/installation) 1.5.
+- [Node.js](https://nodejs.org) 26, the version in `.node-version`, and [Bun](https://bun.com/docs/installation) 1.5.
   Both are needed: Bun installs the packages, and Wrangler runs on Node.
 - A browser, for signing in to Cloudflare and for Guard itself.
 
@@ -311,7 +311,7 @@ This is the shortest path: no custom domain, no sign-in provider and no email. T
 
 10. Make a read-only token in the Cloudflare dashboard. Choose **Connect a Cloudflare account**: the
     form links to the page where an account API token is made. In Cloudflare, create an account
-    API token from a custom one, give it these three permissions, and nothing more:
+    API token from a custom one, give it these three permissions:
     - Account › Security Center Insights › Read
     - Zone › Security Center Insights › Read
     - Zone › Analytics › Read
@@ -323,12 +323,15 @@ This is the shortest path: no custom domain, no sign-in provider and no email. T
 
     Without the second permission Cloudflare leaves out every insight about the account's domains,
     and without the third Guard cannot count what the WAF and bots did to each zone (the Traffic
-    page). Guard only reads. Three more read permissions are optional, all on all zones, for the
+    page). With read permissions Guard only reads. Three more read permissions are optional, all on all zones, for the
     Protection page: Zone › WAF › Read, Zone › Bot Management › Read and Zone › Zone Settings ›
     Read. Without one, Protection says which is missing and the rest works. One more is optional
     for the account, Account › Account API Tokens › Read, for findings about its API tokens that
     never expire or are no longer used, and one on all zones, Zone › DNS › Read, for zones whose
-    DNSSEC is off or half set up.
+    DNSSEC is off or half set up. One more is optional for the account, Account › Audit Logs ›
+    Read, to show what changed in it. Also optional: Account › Security Center Insights › Edit
+    instead of Read lets "Scan now" start Cloudflare's own scan. It also lets the token archive
+    findings and turn Cloudflare's automatic scans on or off; Guard does neither.
 
     <details>
     <summary>Expected output</summary>

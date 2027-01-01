@@ -11,8 +11,9 @@ One Worker (`apps/web`), the same shape as Gateweave Track, Gateweave Agents and
   functions are the API: each one checks the session and, for workspace data, the caller's
   membership before doing anything.
 - **Better Auth** owns accounts, sessions, workspaces (its organizations), members, roles and
-  invitations, stored in **D1**. There is one Better Auth instance per isolate, built on first
-  use, because workerd forbids I/O in global scope. It can also sign people in through an OpenID
+  invitations, stored in **D1**. Each isolate keeps one Better Auth instance, built on first
+  use, because workerd forbids I/O in global scope, and kept once its setup has finished. It can
+  also sign people in through an OpenID
   Connect provider, and through GitHub: see "Signing in through a provider" below.
 - **Rate limits** on sign-in, password reset, invitations and email are counted in a
   `RateLimiter` Durable Object per client address or recipient, so they hold across isolates and
@@ -64,7 +65,10 @@ Findings screens, and the schemas both agree on are in `apps/web/src/lib/connect
   token's own permissions, so a call that needs it is the only proof). The zone permission can't be
   proved this way: a token without it is accepted, and Cloudflare then answers with the account's
   own insights only, leaving out those of its zones (measured on 2026-11-14: 29 of an account's 111
-  active insights, and none of its 4 critical ones). So the form asks for the permissions in words.
+  active insights, and none of its 4 critical ones). So the form asks for the permissions in words,
+  and a scan that is sent no insight about any zone, resolved and dismissed ones included, keeps the
+  open findings about zones: the connection says `zones_unseen`, until a zone is named again or the
+  findings are dismissed.
   The zone permission for Analytics is proved: the check also lists the account's zones and, when
   one is active, asks it a small real GraphQL question (`probeTraffic`), and a refusal there names
   Zone › Analytics › Read. GitHub: `getRepository`, then
@@ -121,7 +125,10 @@ Findings screens, and the schemas both agree on are in `apps/web/src/lib/connect
   which can only point at `dash.cloudflare.com`, or the advisory on osv.dev. Removing a connection
   deletes its token, findings and scans at once, by foreign-key cascade.
 - **Scans without a Queue.** The hourly Cron Trigger (`0 * * * *`) scans the connections whose
-  `next_scan_at` has passed, oldest first, at most 10 a run, one after another, and then sets
+  `next_scan_at` has passed, oldest first, one after another, until it has taken 40, run for five
+  minutes or asked D1 700 queries (an invocation has 1,000, and what is sent after the scans needs
+  its share), and logs how many waited. A connection whose last scan never finished goes behind the
+  others, and while there is one the run sends what waits before it scans. Each scan sets
   the next scan a day ahead (an hour ahead after a failure that passes with time). "Scan now" runs
   the scan inside the request, for admins, at most once in five minutes per connection (the
   `RateLimiter`), and for a Cloudflare account waits up to a minute for Cloudflare's own scan first
@@ -130,8 +137,8 @@ Findings screens, and the schemas both agree on are in `apps/web/src/lib/connect
   dies lets go by itself after ten minutes. There is no Queue because a self-hoster then gets no
   extra resource to create and pay for, and a scan is a few seconds and a handful of subrequests
   (one for Cloudflare; a few for GitHub plus OSV's batched lookups), which one Worker invocation
-  carries. A Queue would be needed when scans stop fitting: more than 240 connections on one
-  deployment (10 an hour), a repository whose scan outruns an invocation's CPU or subrequest limits,
+  carries. A Queue would be needed when scans stop fitting: more than 960 connections on one
+  deployment (40 an hour at most, fewer when large), a repository whose scan outruns an invocation's CPU or subrequest limits,
   or scans that must not wait for the hour. Each scan would then be a message, with retries and
   backoff for the failures that pass with time, and the claim in D1 would stay as it is.
 - **The first scan runs when the token is connected,** in that request, so the page has something
@@ -214,7 +221,8 @@ Cloudflare), `apps/web/src/server/connections/traffic.ts` (what a scan reads, ju
   count, and for a rule its description, source and whether it is partial) and `traffic_zone` (the
   zones a connection last saw: id, name, plan, the first and last day of the contiguous run of days read, last failure). Both cascade from the
   workspace and from the connection, so removing a connection removes its traffic, and a zone that
-  leaves the account takes its counts with it. A scan deletes the connection's days older than 90.
+  leaves the account takes its counts with it. A scan deletes the connection's days older than 90, and the
+  daily run deletes every such day, so they go even when a connection can no longer be read.
   Guard asks only for `ruleId description source action sampleInterval datetime` of an event, and
   never for an address, a user agent, a path, a query, a ray id or an ASN;
   `packages/scan/test/traffic.test.ts` and `apps/web/test/traffic.test.ts` fail if a query names one,
@@ -286,6 +294,14 @@ asked longest ago first. A scan of 100 names with an address makes 300 requests 
   and goes does not open and close its issue in Track on every scan.
 - **The name does not answer** (no address, or no connection on either): open at low severity.
 - **A timeout, a server error or a refusal** changes nothing. An uncertain check closes nothing.
+- **The name is in no zone of the account** (GRD-49): Cloudflare's insights can go on naming a zone
+  that left the account long ago. When the scan listed the account's zones whole, and the name
+  belongs to none of them in any status, the finding is shown at low severity with the note "This
+  name is not in a zone of this account any more." It is not closed, and it comes back to its own
+  severity once the zone is in the account again. A listing that failed, or named no zone at all (a
+  token may list none), changes nothing; a
+  dismissed finding, or one the site check closed, stays as it is. Only these three kinds get the
+  note: other insights about such names are not judged in this step.
 
 ### Changes
 
@@ -479,14 +495,17 @@ Findings reach people three ways, and the first needs nothing set up.
   `raised_at` is after their `notified_at`; a connection's first good scan sets `notified_at` as it
   writes them, since what was already there is no alert. A workspace gets at most one such email an
   hour (a row in `notification_log` is claimed first, in one statement, so two runs cannot both send)
-  and findings raised in between wait for the next. A finding is settled when its email is claimed,
-  so a send that fails is not retried: one alert twice is worse than none, and the page and the
-  digest still show it. Findings raised more than 7 days ago and never told (email was off) are
+  and findings raised in between wait for the next. A finding is settled when its email is claimed:
+  one alert twice is worse than none. Only when Email Service refused it for every recipient is the
+  claim given back, and the next hour sends one email with what waits. The weekly summary is the
+  same. Findings raised more than 7 days ago and never told (email was off) are
   dropped from alerts. It goes to owners and admins by default and to members only when they turn it
   on.
 - **A weekly summary.** The first hourly run on Monday from 08:00 UTC sends it, once per workspace
   per ISO week, so a missed 08:00 run is made up by the next hour's: `notification_log` is keyed by workspace, kind and week (`2026-W47`), and the row is claimed
-  before anything is sent, so a retried or repeated run finds the week taken. It says what is open
+  before anything is sent, so a retried or repeated run finds the week taken; a summary that could
+  not be made gives its claim back. One run makes at most 20, since each costs about ten of the
+  invocation's D1 queries, and the next hour's run goes on with the rest. It says what is open
   by severity, what was raised and resolved in the last seven days, the newest findings, and the
   last seven complete UTC days of WAF traffic as stopped (`block`, `connectionClose`) and challenged
   totals, left out when no zone has been read that far. A workspace with no connection is skipped.
@@ -509,13 +528,19 @@ token or its hint, an address, a lockfile's path or anything read from a request
 `BETTER_AUTH_URL`: the hourly run has no request to take the address from, so without it the email
 has no button and no unsubscribe link, and says where to change the setting instead.
 
+**Job heartbeats.** Each scheduled job writes when it ran and whether it worked to `job_run`
+(`server/jobs.ts`). `GET /health/jobs` is public and answers with each job's name, the age of its
+last run in minutes and `ok`, `late` (twice its interval and 15 minutes; for scans also when a due
+connection has waited that long) or `failed`: 200 when all are ok, 503 otherwise.
+
 **The webhook.** An owner or admin can give a workspace one address, on the Notifications page, for
 Guard to call about new critical and high findings ([webhooks.md](/guard/webhooks/) has what it sends).
 It is off until then. The hourly run does it after the scans and the emails (`server/webhooks`), so
 a scan never waits for a receiver. A call and the mark on its findings (`finding.hooked_at`) are one
 batch, so a finding goes into one call; findings raised before the address was added are never sent,
 and credential incidents are not sent at all. A call that does not arrive is tried again after 1, 2,
-4 and 8 hours and a day after the first try, then given up, and the page says so. The signing secret
+4 and 8 hours and a day after the first try, then given up; the page says so, and the workspace's
+owners are emailed once until a call arrives again. The signing secret
 is sealed like a connection's token (place `webhook:<workspace id>`) and resealed with the others.
 The address must be public https, asked when it is saved and before each call; redirects are not
 followed, and the receiver's answer is never read beyond its status.
@@ -663,7 +688,10 @@ see whether it is set up, and the key's last four characters only owners and adm
 - **One issue per finding.** The finding is claimed in D1 with one conditional update (`track_state`
   `filing`, taking a row that is unclaimed, or whose claim is older than two minutes, and is open)
   before Track is called, and let go if Track fails, by the same claimant's time, so a slow claim
-  that was taken over cannot release the new one. The result is `filed`, with the issue's key and
+  that was taken over cannot release the new one. When Track was asked to make the issue and did not
+  confirm it, the finding keeps the time of that try (`track_filed_at` without a state), and the
+  next click looks for the issue with `search_issues`, by the finding's link and title, before it
+  makes one. The result is `filed`, with the issue's key and
   address (an address on another origin than Track's is replaced by the one Guard builds), or
   `proposed` when Track kept what was asked as a proposal because an admin set the agent to
   propose: the page says "Proposed in Track, waiting for a person" and files nothing again.
@@ -721,6 +749,9 @@ client and signs in in the browser. There is no key to copy.
   person's refresh tokens, access tokens and consent for the app in one D1 batch. Someone else's
   grant to the same app stays, and an app the person never allowed answers the same "not found" as
   one that does not exist. Better Auth's own routes for this stay closed.
+- **Some ends of a session end every grant:** a password reset, a password change, and a logout
+  from the sign-in provider that names no single session (`endAllGrants`). Signing out of one
+  browser, and a provider logout that names one session, leave assistants connected.
 - **A grant is checked on every call.** An access token is a signed JWT that is good for an hour
   whatever happens in D1, so after verifying it `/mcp` reads `oauth_consent` for the token's
   person and app and requires the `guard` scope. That read runs together with the rate limit, not
@@ -917,7 +948,8 @@ owned here now.
   owner closes sign-up on the Server page.
 - **Closed means an address needs a way in.** The first account of a deployment with none; an
   address on the list, or at a domain on it; an address with a pending, unexpired invitation to a
-  workspace, from any workspace's admin; or, where the owner trusts the provider, an account made
+  workspace, from a sender who may still send it (`invitation-sender.ts`, which accepting an
+  invitation asks too); or, where the owner trusts the provider, an account made
   through it. GitHub is never trusted that way. People who already have an account sign in as ever.
 - **The list holds an address, lowercased, or a domain written with a leading `@`.** A domain
   covers addresses at exactly that domain, which is the part after the last `@`, and not its
@@ -931,8 +963,9 @@ owned here now.
   an invitation. `mayMakeAccount` is the one function that decides. A `before` hook on
   `/sign-up/email` asks first, so that "that address is taken" does not tell a stranger which
   addresses have an account.
-- **The database refuses the rest.** The trigger `user_needs_a_way_in` has the same rule for a path
-  that forgets to ask, and a missing `deployment` row counts as closed. Whether an account comes
+- **The database refuses the rest.** The trigger `user_needs_a_way_in` holds the rule, bar the
+  invitation's sender, for a path that forgets to ask, and a missing `deployment` row counts as
+  closed. Whether an account comes
   from the provider is known only when its sign-in is linked, which is after the row is written,
   so the hook writes a pass for the address in `sign_up_pass`, good for a minute, and only where
   the owner trusts the provider. With trust on, the trigger lets an insert through only while an
@@ -1007,6 +1040,26 @@ someone with a password through without it.
 - **D1 goes in one batch:** the user is deleted and the invitations addressed to them are taken.
   Foreign keys take the sessions, sign-ins, memberships and the invitations they sent. A trigger's
   refusal leaves everything in place.
+
+### Confirming an address
+
+With email on, a new account is sent a link that confirms its address
+(`apps/web/src/server/auth/confirm-address.ts`). Accepting an invitation asks for a confirmed
+address, so what confirms one is kept narrow.
+
+- **Opening the link changes nothing.** It leads to `/verify-email`, with the token after the `#`,
+  which no request carries. Mail scanners open links too, so only a press counts. Better Auth's own
+  `GET /api/auth/verify-email` would confirm and sign in, so a hook sends it to the same page, which
+  is also where links sent before the page existed end up.
+- **The button confirms, with a second proof.** `POST /api/auth/confirm-address` takes the token
+  from someone signed in to that very account, or with its password, at the sign-in form's three
+  tries per 10 seconds. It makes no session: someone who was signed out goes on to sign in.
+- **Changing addresses is off** (`user.changeEmail`). Better Auth uses the same endpoint for it, and
+  the page takes no such link. Turning it on needs a page for it first.
+- **A reset by mail takes the account over.** It replaces the password and ends every session. When
+  the address was never confirmed, it also removes sign-ins through a provider and what apps were
+  granted (`reset-unconfirmed.ts`). Workspaces stay as they are, with their members. On a
+  confirmed account a reset leaves the provider and the apps in place.
 
 ### Changing a name or password
 

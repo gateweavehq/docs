@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Track"
   title: "Self-hosting"
-  version: "v0.65.0"
-  updatedAt: "2026-12-31T06:50:34Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.65.0/docs/self-hosting.md"
+  version: "v0.67.6"
+  updatedAt: "2027-01-01T07:29:52Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.6/docs/self-hosting.md"
   markdownUrl: "/markdown/track/self-hosting.md"
 ---
 Track runs on your own Cloudflare account as one Worker, with a D1 database for accounts and the
@@ -64,7 +64,7 @@ file unless you want them, and close what it opened.
 
 ## Deploy from the command line
 
-Requirements: Node.js 24 (22+ works) and [Bun](https://bun.com/docs/installation) 1.5.
+Requirements: Node.js 26, the version in `.node-version` (22+ works) and [Bun](https://bun.com/docs/installation) 1.5.
 
 [Quickstart](/track/quickstart/) walks through this to a first issue, one step at a time.
 

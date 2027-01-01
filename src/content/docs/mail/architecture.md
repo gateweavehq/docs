@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Mail"
   title: "Architecture"
-  version: "v0.13.0"
-  updatedAt: "2026-12-25T11:49:33Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.13.0/docs/architecture.md"
+  version: "v0.13.17"
+  updatedAt: "2027-01-01T10:49:32Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.17/docs/architecture.md"
   markdownUrl: "/markdown/mail/architecture.md"
 ---
 How Gateweave Mail is built today, and the shape it is planned to take. This file changes with
@@ -20,8 +20,9 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
   functions are the API: each one checks the session and, for workspace data, the caller's
   membership before doing anything.
 - **Better Auth** owns accounts, sessions, workspaces (its organizations), members, roles and
-  invitations, stored in **D1**. There is one Better Auth instance per isolate, built on first
-  use, because workerd forbids I/O in global scope. It can also sign people in through an OpenID
+  invitations, stored in **D1**. Each isolate keeps one Better Auth instance, built on first
+  use, because workerd forbids I/O in global scope, and kept once its setup has finished. It can
+  also sign people in through an OpenID
   Connect provider, and through GitHub: see "Signing in through a provider" below.
 - **Rate limits** on sign-in, password reset, invitations and email are counted in a
   `RateLimiter` Durable Object per client address or recipient, so they hold across isolates and
@@ -38,6 +39,31 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
   stay, with the address and browser a session holds, and invitations with the address they were
   sent to. Suppressions that have ended go then too, and removed ones after 15 days, and an
   agent's log after 90 days.
+- **What runs on its own keeps a record.** Each step of the daily run, and each table of its
+  prune, runs on its own: one that fails stops none after it, and the run then ends as failed.
+  The last run of each job, with the names of the steps that failed, is kept in `job_run`; the
+  daily row starts as run when migration 0040 is applied, so a server whose cron never runs turns
+  late. `GET /health/jobs` answers from it, public, read only and cached a minute:
+  `{"ok":…,"jobs":[{"name","ageMinutes","state"}]}` with `ok`, `late` (past the job's interval
+  plus an hour, or no row) or `failed`, 200 when all are ok and 503 otherwise, 503 with no jobs
+  when the database can't be read. Names and ages only, so a monitor outside can watch it. Beside
+  `daily` it always has `delivery-events`, failed while three or more events that could not be
+  read, or whose tries ran out, were kept in the last day and the newest of them in the last hour:
+  a new event format shows within the hour, one odd event never. And `alarms`, failed while a step
+  of a mailbox's or a webhooks object's alarm has failed on our side three times in a row, until
+  it works again (`alarm_failure`, no name shown; a receiver that refuses is its owner's matter).
+  `inbound` shows, failed, for an hour when more than one message could not be stored, through
+  Email Routing or Resend; each message counts once, by a hash of its id, or without one of a few
+  headers and its size (`inbound_failure`). For 25 hours, `mail-send` shows, failed, once Email
+  Service refused account mail for more than the one address, until a mail leaves again, and
+  `resend-given-up` once Mail answered Resend as done without storing a message; its id at Resend
+  is noted beside it (`alarm_failure`, under those two names). The daily run also asks Resend
+  whether each webhook a domain uses is still on (`resend-webhooks`). The
+  reseal steps fail when something was due and none of it opened, or no sealer could be made. A delivery event the queue gives up on, or can't read, is kept without the
+  mail's content (`kept_delivery_event`), counted for owners and admins on the Domains page, and
+  run again each night; running one twice changes nothing twice. Owners and admins are mailed
+  once a day while a mailbox turns mail away because it is full, and once when a webhook fails
+  all its tries, not again until it has taken a delivery (`notice`).
 - **Headers** go on every answer (`apps/web/src/server/security-headers.ts`): `nosniff`, a referrer
   rule and, over HTTPS, `Strict-Transport-Security`. A page also gets `X-Frame-Options`,
   `Cache-Control: private, no-store` and a Content-Security-Policy with a nonce made for that
@@ -79,7 +105,9 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
   keeps its id and signing secret, sealed as the key is, in `resend_inbound`. When the last one
   stops, the row notes since when (`unused_since`) and the webhook stays fourteen days
   (`UNUSED_WEBHOOK_DAYS`), as Resend still tells of mail sent before, a complaint days later among
-  it; then the daily run removes it, unless a domain uses Resend again. Sending doesn't wait for
+  it; then the daily run removes it, unless a domain uses Resend again. It is out of use before
+  Resend is asked to delete it (`dropping_webhook_id`), which is tried each day until it is gone,
+  so a domain that chooses Resend meanwhile gets a new one. Sending doesn't wait for
   it: with a sending-only key a domain still sends, and Mail says it can't learn what became of
   the mail, or, when the webhook is made, that it can't check it. Putting in a new key, choosing
   Resend again, or "Check the webhook" on the Domains page makes it again when Resend no longer has
@@ -216,7 +244,8 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
     unread counts leave it out, opening, answering or downloading it is the same 404 as for mail
     that is gone, and it confirms no From. A thread holding mail in the Trash keeps its row, so a
     restored message goes back into it, and a draft waiting for approval in it is shown but not
-    sent until the mail is restored or the draft rejected. Mail not sent yet never goes in the
+    sent until the mail is restored or the draft rejected. An agent's reply that needs no approval
+    is refused there too, with a 409. Mail not sent yet never goes in the
     Trash: an owner or admin deletes it for good, as before, so that it can't go out from there.
     The alarm deletes for good what has been in the Trash 30 days (`TRASH_MS`), except what came
     in already trashed with an import (`trashed_from_import`), which only an owner empties.
@@ -307,7 +336,8 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
     message goes, after reading and cleaning it; mail a provider already took is out of reach.
     What it wrote that waits to be tried again goes to a person instead: the mailbox's alarm asks
     D1 which of the writers of what is due are paused, or no longer members, as an agent deleted
-    while paused takes its pause with it, and holds their mail for approval (`message.held`).
+    while paused takes its pause with it, and holds their mail for approval (`message.held`),
+    keeping why (`mail:held_left` or `mail:held_paused`) for the page to say.
     Mail a person approved is theirs and goes on. When D1 doesn't answer, the alarm puts all of it
     off a minute rather than send what a paused agent wrote. Mail already held stays held, and
     people may still approve or reject it. Its own webhooks hear nothing while it is paused, and a
@@ -580,6 +610,9 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
     - **Its own zone.** The Worker runs with `global_fetch_strictly_public`, so a webhook to a host
       on Mail's own zone goes in through Cloudflare, past that host's security settings and to
       whatever Worker serves it, as anyone's request would, never straight to the origin.
+    - **A deleted workspace's webhooks go**, with their addresses and secrets. The Worker empties
+      the object at once. The deletion also leaves a row (`webhooks_removal`, written by a trigger),
+      which the daily run finishes if that call failed.
   - **The `Audience` object and templates** (`server/audience/`, `lib/templates.ts`,
     `lib/template-reader.ts`). Each workspace has one `Audience` Durable Object, named by its id as
     the `Webhooks` object is, for what a workspace keeps to write mail with apart from its
@@ -680,8 +713,13 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
     written in them. Each word is quoted, so what FTS5 would read as syntax (`OR`, `NEAR`,
     `column:`, `*`) is only text, and control characters part words, as FTS5 would end a quoted
     word at a NUL. At most 10 words of the first 200 characters count. The tokenizer
-    (`unicode61`) takes a run of Chinese or Japanese characters as one word, so a search finds such
-    text by the start of a run only; a trigram index would find any part, at a larger size.
+    (`unicode61`) takes a run of Chinese, Japanese or Thai characters as one word and leaves
+    letters such as `ı`, `ß` and `ł` as they are, so version 2 of the table takes text with such
+    runs parted into words and those letters folded, in its entries and in the query alike. The
+    alarm brings mail from before version 2 into it, 20 messages at a time once no new mail waits.
+    Until a message is in it, search finds it through the first table. One whose mail can't be read
+    any more stays there and is tried again after an hour and then once a day; that doesn't show as
+    a failing step at `/health/jobs`, while failing to index new mail does.
     The object's alarm indexes messages a second after they are stored, 20 at a time and the
     newest first, so a delivery never waits for its mail to be parsed and new mail is found soon
     even while older mail waits, as after an upgrade. It reads a message's first 2 MiB from R2 and
@@ -825,11 +863,12 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
       address, an allowed address or domain, or the From address of mail still held in a mailbox the
       agent can read, whether or not DMARC passed. A stranger who writes to that mailbox becomes
       someone the agent may answer. Under `never`, a restricted agent keeps the original To and Cc
-      only when the mailbox records the original as `sent` and its writer is this agent or a person
-      in the workspace. Every other send state, including a missing status, uses the usual target check. Even after the
-      policy tightens, the agent can reply to recipients it previously sent to. A person or the
-      policy allowed that send, and a reply continues the thread. For mail another agent sent,
-      each recipient must pass the usual target check. A mailbox indexes each incoming From. For older
+      only when the mailbox records the original as `sent` and a person chose its recipients: a
+      person in the workspace wrote it, or this agent did and a person approved it. Every other
+      send state, including a missing status, uses the usual target check. So does a reply to mail
+      this agent sent on its own, as its policy may have tightened since, and one to mail another
+      agent sent: an unknown Cc is dropped and an unknown To refuses the reply.
+      A mailbox indexes each incoming From. For older
       mail it checks a matching entry against the original header, since the old listing could
       shorten an address or omit a second From. After three checks that find the original missing
       or unreadable, including a seal naming an unknown key when keys are configured, the mailbox
@@ -940,7 +979,7 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
       by then `bounced`. A mailbox that is full, or a store that failed, waits on the busy waits
       (`mail:direct_full`, `mail:direct_unavailable`); a mailbox keeps a message once, so trying
       again gives no one a second copy, and the alarm tries a stale `sending` one again too.
-      When the waits run out, those still without it are `bounced` and the message is `sent`. A
+      When the waits run out, those still without it are `failed` and the message is `sent`. A
       message some recipients have can't be discarded; deleting it records it as `sent`, and the
       others as `failed`. A try writes its decision and its outcome only while the row is still
       its own (`attempted_at`), so one the alarm gave up on changes nothing when it ends. The
@@ -1047,9 +1086,9 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
       can't be, those events come again, and recording them twice changes nothing.
 
       The outbox checks the list before it stores anything: on a send, after the draft's id is
-      looked up, so a send already made still answers; on an approval; and on Send again. A
-      person's send is checked before anything is counted; an agent's after its own day counts it,
-      so a key can't learn who is on the list for free. It refuses with 409, naming the addresses,
+      looked up, so a send already made still answers; on an approval; and on Send again. A send is
+      checked once it is counted, a person's by the workspace's day and an agent's by its own, so
+      nobody learns who is on the list for free. It refuses with 409, naming the addresses,
       with the reasons only for owners and admins, and the page keeps the draft as it was. A
       message that waits to be tried again (`waiting`) is checked again by its object, which stops
       it as `refused` with `mail:suppressed`. Only owners and admins see the list, in Settings ›
@@ -1104,7 +1143,13 @@ One Worker (`apps/web`), the same shape as Gateweave Track and Gateweave Agents:
 Workspaces are Better Auth organizations. Members have a role: `owner`, `admin` or `member`.
 What only owners and admins may do is decided with `isAdminRole` (`apps/web/src/lib/roles.ts`),
 never by comparing a role with `member`. Every server function that touches a workspace starts at
-`currentMember`, and a non-member gets the same "not found" as a missing workspace.
+`currentMember`, and a non-member gets the same "not found" as a missing workspace. So does a
+request with an agent's key, whatever cookies come with it.
+
+A workspace can have 1,000 people (`MAX_PEOPLE_PER_WORKSPACE` in `auth/people.ts`) beside its
+50 agents. Inviting someone past that, counting pending invitations, is refused before any email
+goes, and so is accepting. Better Auth's own limits count agents too and read 100 rows at a time,
+so they are set above both, and `databaseAdapter` splits a list longer than D1 binds.
 
 Two triggers on `member` (`apps/web/migrations/0001_owner_triggers.sql`) make sure a workspace
 keeps an owner however a row comes to change, because the plugin and the account deletion endpoint
@@ -1119,6 +1164,18 @@ id, and clears only the matching handoff when the invitation is answered. An ord
 signing out everywhere or deleting the account clears every handoff; the invite page's
 account-switch sign-out keeps them so the invited person can come back. Links in the older shape,
 `/invite/:id`, still open until their invitations expire.
+
+### When someone is no longer an admin
+
+- **An invitation counts only while its sender may still send it** (`invitation-sender.ts`):
+  still an owner, or an admin where the invitation is not for an owner. Removing a member, their
+  leaving and a role change end their pending invitations, and accepting, the invitation page and
+  sign-up ask again.
+- **An MCP approval counts only while whoever gave it is an owner or admin** of the agent's
+  workspace (`approverStillAdmin`, asked on every call and on every token). The agents page names
+  them and says when the approval has ended.
+- **A workspace webhook stays and keeps sending.** The page names who added it, where that was
+  recorded, and says when they are no longer an admin.
 
 ### Signing in through a provider
 
@@ -1230,6 +1287,26 @@ someone with a password through without it.
 
 When mailboxes exist, they will need their own rule here for what happens to a deleted person's
 mail. That is not decided yet.
+
+### Confirming an address
+
+With email on, a new account is sent a link that confirms its address
+(`apps/web/src/server/auth/confirm-address.ts`). Accepting an invitation asks for a confirmed
+address, so what confirms one is kept narrow.
+
+- **Opening the link changes nothing.** It leads to `/verify-email`, with the token after the `#`,
+  which no request carries. Mail scanners open links too, so only a press counts. Better Auth's own
+  `GET /api/auth/verify-email` would confirm and sign in, so a hook sends it to the same page, which
+  is also where links sent before the page existed end up.
+- **The button confirms, with a second proof.** `POST /api/auth/confirm-address` takes the token
+  from someone signed in to that very account, or with its password, at the sign-in form's three
+  tries per 10 seconds. It makes no session: someone who was signed out goes on to sign in.
+- **Changing addresses is off** (`user.changeEmail`). Better Auth uses the same endpoint for it, and
+  the page takes no such link. Turning it on needs a page for it first.
+- **A reset by mail takes the account over.** It replaces the password and ends every session. When
+  the address was never confirmed, it also removes sign-ins through a provider and what apps were
+  granted (`reset-unconfirmed.ts`). Workspaces stay as they are, with their members and agents. On a
+  confirmed account a reset leaves the provider and the apps in place.
 
 ### Changing a name or password
 

@@ -147,7 +147,8 @@ Every tool, with what it takes, returns and needs, is on the [MCP reference](/tr
 
 An agent that works on its own, such as a triage bot, should not act as you. An admin creates
 an agent member for it under Settings, Agents: it joins the workspace under its own name, can do
-what members do, and connects with a key instead of signing in:
+what members do except create or change projects and approve issues, and connects with a key
+instead of signing in:
 
 ```sh
 claude mcp add --transport http track https://track.gateweave.com/mcp \
@@ -165,17 +166,17 @@ an issue assigned, answered 26 seconds later, and a pull request open after 3 mi
 
 ## Scripts
 
-| Command             | What it does                                             |
-| ------------------- | -------------------------------------------------------- |
-| `bun run dev`       | Run the app locally with Workers, D1 and Durable Objects |
-| `bun run dev:seed`  | Fill the running app with a sample workspace             |
-| `bun run doctor`    | Check the local toolchain and setup                      |
-| `bun run check`     | Lint and format check (Oxlint and Biome)                 |
-| `bun run format`    | Apply formatting and safe lint fixes                     |
-| `bun run typecheck` | Type-check every package                                 |
-| `bun run test`      | Run the test suites                                      |
-| `bun run build`     | Production build                                         |
-| `bun run verify`    | Everything CI runs: check, typecheck, test and build     |
+| Command             | What it does                                                                                                                                                                                                          |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `bun run dev`       | Run the app locally with Workers, D1 and Durable Objects                                                                                                                                                              |
+| `bun run dev:seed`  | Fill the running app with a sample workspace                                                                                                                                                                          |
+| `bun run doctor`    | Check the local toolchain and setup                                                                                                                                                                                   |
+| `bun run check`     | Lint and format check (Oxlint and Biome)                                                                                                                                                                              |
+| `bun run format`    | Apply formatting and safe lint fixes                                                                                                                                                                                  |
+| `bun run typecheck` | Type-check every package                                                                                                                                                                                              |
+| `bun run test`      | Run the test suites                                                                                                                                                                                                   |
+| `bun run build`     | Production build                                                                                                                                                                                                      |
+| `bun run verify`    | Check, typecheck, test and build. CI also runs the dependency audit, `test:bun`, the browser tests (`test:e2e`), the performance budgets (`test:perf`), the migration check against the base branch and a Windows run |
 
 ## Deploying
 
@@ -223,17 +224,17 @@ Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.c
 
 ## Contributing
 
-Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/track/blob/v0.65.0/CONTRIBUTING.md) and our
-[Code of Conduct](https://github.com/gateweavehq/track/blob/v0.65.0/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
-[AGENTS.md](https://github.com/gateweavehq/track/blob/v0.65.0/AGENTS.md). Questions and ideas go to [GitHub Discussions](https://github.com/gateweavehq/track/discussions).
-Report security issues privately, as described in [SECURITY.md](https://github.com/gateweavehq/track/blob/v0.65.0/SECURITY.md).
+Contributions are welcome. See [CONTRIBUTING.md](https://github.com/gateweavehq/track/blob/v0.67.6/CONTRIBUTING.md) and our
+[Code of Conduct](https://github.com/gateweavehq/track/blob/v0.67.6/CODE_OF_CONDUCT.md). If you work with an AI coding agent, point it at
+[AGENTS.md](https://github.com/gateweavehq/track/blob/v0.67.6/AGENTS.md). Questions and ideas go to [GitHub Discussions](https://github.com/gateweavehq/track/discussions).
+Report security issues privately, as described in [SECURITY.md](https://github.com/gateweavehq/track/blob/v0.67.6/SECURITY.md).
 
 ## License
 
 Copyright © 2026 Yiğit Tanrıverdi.
 
-Gateweave Track is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/track/blob/v0.65.0/LICENSE). You can
+Gateweave Track is licensed under the [GNU Affero General Public License v3.0](https://github.com/gateweavehq/track/blob/v0.67.6/LICENSE). You can
 self-host, use and modify Track freely. If you run a modified version as a network service, you must
 make your changes available to its users under the same license.
 
-Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/track/blob/v0.65.0/CLA.md).
+Contributions are accepted under the [Contributor License Agreement](https://github.com/gateweavehq/track/blob/v0.67.6/CLA.md).

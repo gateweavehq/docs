@@ -17,7 +17,7 @@ MCP client and sign in. See [docs/self-hosting.md](/guard/self-hosting/).
 
 ## Getting started
 
-Requirements: [Node.js](https://nodejs.org) 24 (22+ works) and
+Requirements: [Node.js](https://nodejs.org) 26, the version in `.node-version` (22+ works) and
 [Bun](https://bun.com/docs/installation) 1.5. Bun installs the packages and starts the scripts, which
 run on Node.
 
@@ -44,7 +44,7 @@ your own Cloudflare account instead, see [docs/self-hosting.md](/guard/self-host
 | `bun run build`     | Production build                                         |
 | `bun run verify`    | Everything CI runs: check, typecheck, test and build     |
 
-To contribute, see [CONTRIBUTING.md](https://github.com/gateweavehq/guard/blob/v0.19.0/CONTRIBUTING.md). Report security problems privately, as
-[SECURITY.md](https://github.com/gateweavehq/guard/blob/v0.19.0/SECURITY.md) describes.
+To contribute, see [CONTRIBUTING.md](https://github.com/gateweavehq/guard/blob/v0.19.16/CONTRIBUTING.md). Report security problems privately, as
+[SECURITY.md](https://github.com/gateweavehq/guard/blob/v0.19.16/SECURITY.md) describes.
 
 Licensed under the GNU Affero General Public License v3.0 only.

@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/bun.md"
 source:
   product: "Gateweave Guard"
   title: "Working with Bun"
-  version: "v0.19.0"
+  version: "v0.19.16"
   updatedAt: "2026-12-31T05:39:07Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.0/docs/bun.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/docs/bun.md"
   markdownUrl: "/markdown/guard/bun.md"
 ---
 Bun 1.5 installs Guard's packages and runs its scripts. Node.js stays on PATH, because the scripts

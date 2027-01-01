@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/architecture.md"
 source:
   product: "Gateweave Agents"
   title: "Architecture"
-  version: "v0.47.0"
-  updatedAt: "2026-12-31T09:15:42Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.47.0/docs/architecture.md"
+  version: "v0.49.10"
+  updatedAt: "2027-01-01T10:43:29Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/architecture.md"
   markdownUrl: "/markdown/agents/architecture.md"
 ---
 How Gateweave Agents is built today. [spec.md](/agents/spec/) describes where it is going; this file
@@ -20,8 +20,9 @@ The UI, the API and auth ship as one Worker (`apps/web`), the same shape as Gate
   functions are the API: each one checks the session and, for workspace data, the caller's
   membership before doing anything.
 - **Better Auth** owns accounts, sessions, workspaces (its organizations), members, roles and
-  invitations, stored in **D1**. There is one Better Auth instance per isolate, built on first
-  use, because workerd forbids I/O in global scope. It can also sign people in through an OpenID
+  invitations, stored in **D1**. Each isolate keeps one Better Auth instance, built on first
+  use, because workerd forbids I/O in global scope, and kept once its setup has finished. It can
+  also sign people in through an OpenID
   Connect provider: see "Signing in through a provider" below.
 - **A read of D1 that fails is sent again**, up to three times in all
   (`apps/web/src/server/db/retry-reads.ts`), before a page or a session check is told. D1 can fail
@@ -86,6 +87,29 @@ The UI, the API and auth ship as one Worker (`apps/web`), the same shape as Gate
   verification only when something looks it up, so those nobody comes back for would otherwise
   stay, with the address and browser a session holds, and invitations with the address they were
   sent to. OAuth refresh tokens, access tokens and client assertions past their time go too, since they name the person an agent acts as, and so do audit log entries older than a year. External MCP calls and reads of code over MCP (`code_mcp_audit`, AGT-324) are kept thirty days; a run deletes at most 50 batches of code reads and logs what is left. Gateweave Cloud's privacy policy states these periods, so a change here is a change to it.
+- **A job that stops is seen from outside.** Each step of the daily cron and of a registry's alarm
+  has its own catch, so one that fails holds up no other, and a failed step of an alarm runs again
+  after five minutes, whatever else wakes the alarm sooner. A step goes on past an item that fails, and then fails itself. An answer
+  from outside that is marked and tried again is no failure, nor is a schedule that could not be
+  admitted, which its trigger shows, and a workspace that did not forget a
+  person is one only a day after the account went. `GET /health/jobs` is public and answers
+  `{"ok", "jobs": [{"name", "ageMinutes", "state"}]}`, with `503` unless every job is `ok`: the cron's
+  steps from D1's `job_run`, a daily one late after its interval and an hour (the demo's after twice
+  ten minutes and 15), one `account-mail` entry, `failed` for a day after Email Service refused a
+  message unless one has gone out since (a delivery that one address refused does not count; a
+  suppressed address does, as it may be the sender's), and one
+  `registry-alarms` entry, `failed` while any workspace has a note in
+  `alarm_note`. A registry notes a step from its second failure in a row and takes the note away
+  when the step works; a note nothing renews for eight days is dropped. A step fails when it throws,
+  and also when it went through its items and none worked for a reason of the server's: every run
+  that was started threw, a Track key could not be opened, or GitHub or Devin took none of the
+  server's own credentials. One repository's, receiver's or installation's refusal stays theirs,
+  and a refusal the runtime answers is no failure. The daily run also fails `moves` for a workspace
+  that has waited for more than seven days, and `workspace-deletions` for a deletion that still
+  fails a day on.
+  Names and ages only. A Track report that is never delivered is kept thirty days and shown on its
+  run and trigger, and a GitHub delivery that fails goes to the workspace's audit log, to be
+  redelivered by hand: nothing redelivers it.
 - **Headers** go on every answer (`apps/web/src/server/security-headers.ts`): `nosniff`, a referrer
   rule and, over HTTPS, `Strict-Transport-Security`. A page also gets `X-Frame-Options`,
   `Cache-Control: private, no-store` and a Content-Security-Policy with a nonce made for that
@@ -479,6 +503,26 @@ is read, from the user table, so someone who deleted their account reads as "Del
 Entries go with the workspace (they reference it), after a year (the daily cron), and an invited
 address goes when the person it was sent to deletes their account (see above).
 
+### Confirming an address
+
+With email on, a new account is sent a link that confirms its address
+(`apps/web/src/server/auth/confirm-address.ts`). Accepting an invitation asks for a confirmed
+address, so what confirms one is kept narrow.
+
+- **Opening the link changes nothing.** It leads to `/verify-email`, with the token after the `#`,
+  which no request carries. Mail scanners open links too, so only a press counts. Better Auth's own
+  `GET /api/auth/verify-email` would confirm and sign in, so a hook sends it to the same page, which
+  is also where links sent before the page existed end up.
+- **The button confirms, with a second proof.** `POST /api/auth/confirm-address` takes the token
+  from someone signed in to that very account, or with its password, at the sign-in form's three
+  tries per 10 seconds. It makes no session: someone who was signed out goes on to sign in.
+- **Changing addresses is off** (`user.changeEmail`). Better Auth uses the same endpoint for it, and
+  the page takes no such link. Turning it on needs a page for it first.
+- **A reset by mail takes the account over.** It replaces the password and ends every session. When
+  the address was never confirmed, it also removes sign-ins through a provider and what apps were
+  granted (`reset-unconfirmed.ts`). Workspaces stay as they are, with their members. On a
+  confirmed account a reset leaves the provider and the apps in place.
+
 ### Changing a name or password
 
 People change both on `/settings/account`, through Better Auth's `/update-user` and
@@ -593,10 +637,19 @@ are `gitlab_connections` rows in the registry (`gitlab/connections.ts`).
   registry keeps sealed. GitLab sends it in `X-Gitlab-Token`. The gateway
   (`apps/web/src/server/gitlab.ts`) turns away unknown workspaces, and the registry compares the
   token in constant time before reading the event; a mismatch gets the same 404 as a missing
-  connection. A push to the default branch queues a scan.
-- **Not yet.** Setups are applied by pull request, and sandboxes check out through the GitHub
-  App, so both offer GitHub repositories only and say so for GitLab ones. Merge requests come
-  next.
+  connection. A push to the default branch queues a scan, and a merge request event follows the
+  state of a merge request that applies a setup.
+- **Setups go in as merge requests** (AGT-327). GitLab has no call that moves a branch to a
+  commit made on its own, so the writer (`RegistryGitLab.writerFor`) commits straight onto the
+  branch with the Commits API and never sends `force`: a new branch starts at the default
+  branch's head, and an open merge request gets a commit on top (`apply-branch.ts`). The branch's
+  name is the same for one setup and repository, so an attempt that failed half way is picked up
+  again, its branch and merge request reused; a branch of that name holding anything else is left
+  alone. The merge request is numbered by its iid and removes its branch once merged. Writing
+  needs the `api` scope and the Developer role; a read-only token still scans, and applying with
+  it is refused in words that say so.
+- **Not yet.** Sandboxes check out through the GitHub App, so they offer GitHub repositories
+  only and say so for GitLab ones.
 
 ## Format adapters
 
@@ -750,8 +803,10 @@ and admins apply them, and [github-app.md](/agents/github-app/#applying-a-setup)
 
 - **The default branch is never written.** The registry reads its head, plans the files with
   `planApply` from `packages/adapters`, commits them on top of that head with a tree based on the
-  head's (so no other file changes), and points a new `gateweave/<setup>-<id>` branch at the
-  commit. Files go into the tree as content, so a commit is two requests however many files it
+  head's (so no other file changes), and points a `gateweave/<setup>-<id>` branch at the
+  commit. The id is the same for a setup and repository, so an apply that failed half way is
+  taken up again: its branch and any open pull request are reused, and a branch that holds
+  other work is never written. Files go into the tree as content, so a commit is two requests however many files it
   changes. Shared configuration files are merged, not replaced, and their text comes from the
   registry's blobs when the last scan kept it. Any other file is compared by Git blob id and never
   downloaded.
@@ -954,7 +1009,7 @@ with no repository and its own id as its key, and a row in `agent_definitions` b
 - **A turn reads one snapshot** (`agentSnapshot`): the model and the pinned instructions' text, in
   one synchronous read, so a turn never mixes two versions of an agent.
 - **Removing an agent** marks it removed, as scans do, so its id stays known to whatever names
-  it later, such as runs.
+  it later, such as runs. Its triggers are deleted in the same write, as a deleted team's are.
 
 ## Environment sets
 
@@ -1821,7 +1876,8 @@ the CLI's requests, which answer a transient `503` that the CLI retries.
   straight to the provider.
 - **A reply can hold parts of our own** (WEB-328): a code block in the language `gateweave-ui` with
   one `{ component, props }`. The page draws it from the catalog in `packages/ui`, and only what a
-  chat may show: `Plan`, `Task`, `Figures` and `Choices`. Anything else, from an unknown name to an
+  chat may show: `Plan`, `Task`, `Figures`, `Table`, `Bars` and `Choices`. While a reply arrives,
+  a block that has not closed yet shows as a placeholder. Anything else, from an unknown name to an
   extra key, stays the code block it is. Only the text of an agent's own reply is drawn so
   (`<Markdown parts>`): a trigger's message, a person's, a tool's result and a wiki page keep the
   block as code. No part acts: a choice puts its text into the message box,
@@ -1964,7 +2020,8 @@ conversation's Durable Object keeps its trace (`packages/runtime/src/trace.ts`).
   seconds then four times longer each time; a refused key or another 4xx is not. Each try's
   outcome is recorded against the settings it used, and exporting never fails a run.
 - **The deployment gets a copy.** When a deployment binds a Workers Analytics Engine dataset as
-  `USAGE`, `finishRun` writes one event for each run it closes (`packages/registry/src/usage.ts`),
+  `USAGE`, one event is written for each run as it closes, by `finishRun` or by the expiry of a
+  run that never reported, whose later report adds none (`packages/registry/src/usage.ts`),
   indexed by workspace, with the run's agent, model, tokens, cost, sandbox time and how many of its
   calls the target rule would have refused (counts only, never the destination). Writing it never
   fails the run, and without the binding nothing is written. It lets whoever runs the server see
@@ -2181,7 +2238,7 @@ many runs it may start a day.
   its URL answers `404` and its secret is never shown. The registry keeps each one's next time
   (`triggers.next_run_at`, null while paused) and sets its alarm for the earliest, together with
   the label scans and the oldest running run's timeout. When the alarm fires, each due schedule is
-  admitted in one write as a delivery
+  admitted, in a write of its own, as a delivery
   with the id `schedule:<due time>`, under the same limits as a webhook's, and its next time is
   taken from then on. A schedule that fell behind, as when nothing woke the registry, runs once
   rather than once for each time it missed. The run starts in its own conversation, as a
@@ -2955,3 +3012,24 @@ smoke tests (`apps/web/smoke`) open a sandbox on the live demo after each deploy
 `cloud` environment of `wrangler.jsonc`, then the public demo, the `demo` environment
 (`.github/workflows/deploy.yml`). D1 migrations are applied before the new code goes live. After
 the demo's deploy, the smoke tests (`bun run test:smoke`) open a sandbox there from outside.
+
+## Failed checks
+
+Switched off: a deployment starts turns only with `CHECK_CONTINUATION` set to exactly `on`, and no
+installation sends `check_suite` yet, since the app asks for neither the event nor `checks: read`.
+
+An owner or admin can allow a repository and name the checks that count. A signed, failed suite on a
+head that an agent's run left is queued as a receipt. The registry's alarm reads the pull request and
+the suite from GitHub, then asks again what it knows itself: the opt-in's revision, the connection,
+the owning conversation and the oracle review of that head. With turns off, a receipt that passes
+ends as `not_enabled`.
+
+With turns on, the runtime takes one turn in the owning conversation, and
+`RegistryDO.beginCheckTurn` begins it in one write with the receipt's mapping to the run and the
+count against the pull request's cap, under the same pause, budget, key and sandbox rules as other
+automatic turns. A busy conversation is tried again for a day. The message names the failed checks
+and quotes their title and summary, at most 2,000 characters each, marked as text from outside.
+Settled receipts are removed after 30 days; the cap's count stays. The run keeps the failed checks'
+names and the pull request, so the Runs page and the run say that a failed check started it after
+the receipt is gone. Owners and admins set the opt-in on the repository's page, where every member
+sees it; while turns are off, the page says that nothing is started.

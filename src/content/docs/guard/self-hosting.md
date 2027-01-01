@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Guard"
   title: "Self-hosting"
-  version: "v0.19.0"
-  updatedAt: "2026-12-31T06:51:24Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.0/docs/self-hosting.md"
+  version: "v0.19.16"
+  updatedAt: "2027-01-01T08:02:00Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/docs/self-hosting.md"
   markdownUrl: "/markdown/guard/self-hosting.md"
 ---
 Gateweave Guard runs on your own Cloudflare account as one Worker. It is early: today it has
@@ -65,7 +65,7 @@ updates that were tested together. Delete the file unless you want them, and clo
 
 The [quickstart](/guard/quickstart/) walks this path from a fresh clone to a connected Cloudflare account.
 
-Requirements: [Node.js](https://nodejs.org) 24 (22+ works) and
+Requirements: [Node.js](https://nodejs.org) 26, the version in `.node-version` (22+ works) and
 [Bun](https://bun.com/docs/installation) 1.5.
 
 ```sh
@@ -172,8 +172,9 @@ that names the app. Settings, AI assistant, shows the address with a copy button
 assistants you allowed, each with a Take back button that ends its access at once.
 
 The assistant acts as the person who allowed it, in every workspace they belong to, and can do what
-the Findings and Traffic pages let that person do: read findings, and for an owner or admin dismiss
-one and start a scan. What it reads goes to the assistant, so connect only ones you trust. It never
+the Connections, Findings, Traffic and Protection pages let that person do: list the connected
+accounts and repositories, read findings, traffic and each zone's protection settings and rules,
+and for an owner or admin dismiss a finding and start a scan. What it reads goes to the assistant, so connect only ones you trust. It never
 sees a connection's token. There are no keys for jobs with no browser yet. The tools and what each
 needs are in [mcp.md](/guard/mcp/); for how it is built, see "MCP" in [architecture.md](/guard/architecture/).
 
@@ -251,9 +252,10 @@ address; keep it if you run both under one domain.
 
 **Scans** run from two Cron Triggers in `wrangler.jsonc`, both inherited by every environment: the
 daily one (`29 3 * * *`) clears what is past its time and seals tokens again after a key change, and
-the hourly one (`0 * * * *`) scans the connections whose day has passed, oldest first, at most 10 an
-hour, one after another, and then sends the emails described under [Email](#email). A deployment
-with more than 240 connections falls behind its day; see "Scans without a Queue" in
+the hourly one (`0 * * * *`) scans the connections whose day has passed, oldest first, one after
+another, at most 40 an hour and fewer when they are large, and then sends the emails described under
+[Email](#email). A deployment with more than 960 connections, or fewer large ones, falls behind its
+day; see "Scans without a Queue" in
 [architecture.md](/guard/architecture/). Remove the hourly trigger and nothing scans except "Scan now",
 and no alert or summary goes out.
 
@@ -269,7 +271,11 @@ Mode) and Zone › Zone Settings › Read (Under Attack mode). Without one, Prot
 and the rest still works. One more is optional for the account: Account › Account API Tokens › Read,
 for findings about its API tokens that never expire or are no longer used; Guard keeps only their
 ids and dates. And one on all zones: Zone › DNS › Read, for zones whose DNSSEC is off or half set
-up; Guard keeps only each zone's DNSSEC state and when it changed. A scan costs Cloudflare five more
+up; Guard keeps only each zone's DNSSEC state and when it changed. One more is optional for the
+account: Account › Audit Logs › Read, to show what changed in it. Also optional, and the only one
+that is not a read permission: Account › Security Center Insights › Edit instead of Read lets "Scan
+now" start Cloudflare's own scan. It also lets the token archive findings and turn Cloudflare's
+automatic scans on or off; Guard does neither. A scan costs Cloudflare five more
 requests a zone for Protection, and one for DNSSEC; on Workers Paid
 (10,000 subrequests an invocation) that is no limit for an account of a few hundred zones, but on the
 Free plan's 50 only a few zones fit. Guard never reads or stores a rule's expression, which can hold
@@ -321,6 +327,11 @@ an address or anything from a request, and each carries a one-click unsubscribe 
 `List-Unsubscribe` headers. Set `BETTER_AUTH_URL` for the links: the scheduled run has no request
 to learn the address from, and without it the emails have no button and no unsubscribe link. The
 sender and the domain are the ones above; nothing else needs setting up.
+
+Guard sends these only to a verified address. The Notifications page offers to verify one.
+
+A third email has no switch. When calls to a workspace's webhook address are given up, its owners are
+told once, and not again until a call arrives ([webhooks.md](/guard/webhooks/)).
 
 If someone forgets a password on a server with no email, you hold the database and can make them a
 reset link, from the repository root. Find their `id` in this list. Don't paste an address someone

@@ -75,6 +75,9 @@ want, because signing in with only a mailbox would skip the password and two-fac
 - **Codes per address are capped** before a code is stored, because each new code resets the attempts.
   That holds the guesses against one address to about one chance in 33,000 a day, however many clients
   ask.
+- **Notices about a person's own account have a cap of their own.** A changed password or address, a change
+  that was asked for, spent password tries and a deleted account never share it with the emails anyone else
+  can start for an address.
 
 The first password goes through `/account/first-password`, which needs a session from the last day.
 Setting a password outlasts a stolen cookie, so an old session cannot do it.
@@ -112,12 +115,12 @@ their team should not find later that anyone could make an account there, and ap
 may trust whoever has one.
 
 One row in `deployment` says who the owner is and whether sign-up is open. `apps/web/src/server/auth/deployment.ts`
-asks it, and the triggers in `0014_deployment_hold.sql`, `0015_workspace_way_in.sql` and
-`0018_sign_up_allow_way_in.sql` hold it.
+asks it, and the triggers in `0014_deployment_hold.sql`, `0015_workspace_way_in.sql`,
+`0018_sign_up_allow_way_in.sql` and `0028_inviter_still_may.sql` hold it.
 
 - **Closed means an address needs a way in:** a place on the owner's list, an invitation from the owner, or a
-  pending one from a workspace the owner runs, as its owner or an admin. Neither invitation lasts past its
-  expiry, and an owner's goes with the account it made.
+  pending one from a workspace the owner runs, as its owner or an admin, whose sender may still invite
+  there. Neither invitation lasts past its expiry, and an owner's goes with the account it made.
 - **The owner's list is a way in that does not run out.** `sign_up_allow` holds addresses, lowercased, and
   domains written with a leading `@`. A domain covers addresses at exactly that domain: `@example.com` lets in
   `ada@example.com`, and not `ada@mail.example.com` or `ada@notexample.com`. Unlike an invitation, an entry is
@@ -321,6 +324,10 @@ Better Auth's two-factor plugin does the TOTP. ID differs from what it does by d
   `RateLimiter` holds each person's code for two minutes, and it is claimed before it is checked, because
   checking first would let two requests with one code both through. A wrong code claimed this way harms
   nothing: it gets the same answer as any wrong code, and a repeat of it costs no attempt.
+- **A code from a session only confirms a new authenticator.** Once two-factor is on,
+  `/two-factor/verify-totp` with a session is refused with 403. A sign-in's code is entered without one,
+  and showing a factor inside a session is `/account/confirm-factor/totp`, which counts tries per person
+  and takes each code once.
 - **No device is remembered.** The plugin offers 30 days without a code, which is a password alone for 30
   days.
 - **Nothing goes by email.** A mailbox already resets a password, so one mailbox would be both factors.
@@ -436,8 +443,13 @@ above proves it, and the invitation is waiting.
   left for a sign-up code or a password reset by inviting it.
 - **It lasts 7 days.** Asking again replaces it, and the old link stops working. The cron deletes expired
   ones, since an address in one may have nothing to do with this deployment.
-- **It outlives the person who sent it** leaving the workspace, until someone withdraws it or it expires.
-  They may have gone for reasons that have nothing to do with it, and admins can see and withdraw it.
+- **It counts only while the person who sent it may still invite there**, as an owner or admin. Once they
+  leave the workspace or lose that role, it is no longer offered, and taking it answers that it no longer
+  counts and to ask an owner or admin there for a new one. Declining it still works. Admins can see and
+  withdraw it as before.
+- **The page does not claim that the email went.** It is sent after the answer, so the page cannot know. Each
+  open invitation has its link to copy, for those who may invite. It is the link the email carries, and no
+  use to anyone who has not proven the address.
 - **On a deployment that sends no email, an invitation waits to be found.** It is under Workspaces for
   someone once they have an account with that address, and the page tells whoever made it to say so
   themselves. See "Who owns a deployment" for how someone gets an account there.
@@ -579,7 +591,9 @@ to do about it, where someone who does not belong is told nothing.
 - **A refresh lasts as long as the session behind it, where the rule is on.** A session that has ended
   cannot say how it was made, and the provider clears it from the token. So in a workspace with the rule on,
   signing out of ID, or a session running out after its seven days, ends what `offline_access` gave, and the
-  app sends the person back to sign in. Off, a refresh token outlives the session as before. Keeping the
+  app sends the person back to sign in. Off, a refresh token outlives the session as before, with three
+  exceptions that hold either way: a changed password, a reset and "Sign out of everything" revoke the
+  account's OAuth tokens except those of a session still signed in, as an address change does. Keeping the
   method on the token itself would lift this, and is not done.
 - **What is already held is not taken away.** Turning the rule on deletes nothing: an access token from
   before it runs out within the hour, and a refresh token from a sign-in with one factor, or from a session
@@ -949,10 +963,18 @@ authenticate its next token request.
 The provider checks the assertion's signature against the registered public keys, its issuer, subject,
 audience and expiry, and spends each `jti` once. A token request must name exactly one audience linked
 to the client, so a token never stands for every API the client may call. Its scopes are the requested
-subset of the client's `client_credentials` scopes; asking for more is refused. Because the token acts
+subset of the client's `client_credentials` scopes; asking for more is refused. A machine client cannot
+have `openid`, `profile`, `email` or `offline_access`, and a token carries none of them even where a client
+was saved with one. Because the token acts
 for no person, the pairwise-subject rule for user access tokens does not apply. It is a JWT for that
 one audience and lives at most 15 minutes (`m2mAccessTokenExpiresIn` says 900 seconds, as do the
 resource rows this endpoint makes).
+
+**An API checks whose machine is asking.** An audience is a name the workspace chose, and ID does not check
+who runs the API behind it, so the audience alone does not say who a token came from. Each machine token has
+a `workspace_id` claim. An API that accepts these tokens checks it against the workspace it serves, besides
+the signature, issuer, audience, expiry and scopes. It can check `client_id` as well, to accept only the
+machine clients it knows.
 
 ### Groups
 
@@ -1055,16 +1077,34 @@ has to look at each again, drop what upstream has fixed, and move the rest.
 
 - **One try, of five seconds.** Track once took longer than that on production, for a reason its logs do not
   show, and whoever had signed out of ID stayed signed in to it. An app now gets three tries, two seconds
-  apart, when the answer is a failure of the app's (5xx) or no answer at all, and all of them fit in the 30
-  seconds Workers give work after a response. That is the recoverable case the specification allows sending
-  again for (section 2.5). A 4xx would only repeat. The token is the same each time, and a person already
+  apart, when the answer is a failure of the app's (5xx), a timeout or rate limit (408, 429) or no answer at
+  all, and all of them fit in the 30 seconds Workers give work after a response. That is the recoverable case
+  the specification allows sending again for (section 2.5). Any other answer that is not a success would only
+  repeat, so it is counted as refused ("Job health"). The token is the same each time, and a person already
   signed out counts as a success (section 2.7). An app down for longer than that is handed on (below).
 - **`backchannelLogoutUndelivered`,** an option of ours, which the provider calls when all three tries of
-  a logout failed that way, with the app's client id, the `sub` and the session's id.
+  a logout failed that way, or it could not sign the token, with the app's client id, the `sub` and the
+  session's id. The queue signs a new token for each try.
+- **`backchannelLogoutRefused` and `backchannelLogoutLost`,** two more of ours: the first hears the client id
+  and status of a refusal, and the second of a logout that cannot be handed on, because the plan's query or
+  an app's `sub` failed.
 - **`sessionId` for `customTokenResponseFields`.** The hook is told the code's session and nothing of a
   refresh token's, and a workspace that requires two-factor sign-in goes by the session behind either. One
   line passes what the provider already has. Without it the hook gets no session, which refuses everyone
   in such a workspace and nobody else, and `test/require-two-factor.test.ts` fails.
+
+## Signed out as a whole
+
+A logout that names a session (`sid`) means that one session ended: one browser signed out, or a
+session was taken back. An app ends what hangs on that session, and nothing else of the person's.
+After a password reset, a password change, "Sign out of everything" (not "the other browsers") and
+an account deletion, ID also sends each app the person used, and that takes back-channel logouts, one
+logout with `sub` and no `sid` (Back-Channel Logout 1.0, section 2.4). An app then ends all of the
+person's sessions, and what keeps acting for them without a browser, such as a connected assistant.
+The same app may get both kinds for one event; the second changes nothing. "Used" means ID holds a
+consent or a token of theirs for the app when they are signed out, so an app whose rows the nightly
+cleanup has already removed is not told. It goes straight to the queue below, so a deployment without
+the binding does not send it.
 
 ## Logouts an app missed
 
@@ -1076,7 +1116,8 @@ minute per run. A refused row does not block younger rows. The row is removed on
 accepts the message. A row can also remain when the
 Queue accepts it but D1 cannot remove it; a later duplicate is safe because an app already signed out
 answers successfully. If D1 cannot store the row, ID still tries the
-Queue; failure of both systems is logged but cannot be recovered automatically. Every firing of the
+Queue; failure of both systems cannot be recovered automatically, and is logged and counted as lost if D1
+takes the count. Every firing of the
 cron, the five-minute one included, deletes outbox rows older than 24 hours, near the Queue's own
 retry horizon, so session identifiers are not held past that if the Queue or its binding remains
 unavailable. With the daily run alone, a row written just after it would stay for nearly two days.
@@ -1085,14 +1126,67 @@ keep them, and the retry skips rows past
 that age rather than give them a fresh retry window on the Queue. A failed prune does not hold back
 the retries of the same firing either; its error is raised after them.
 The message holds who and which session, not the token: a logout token lives two minutes and apps refuse
-old ones, so each try signs a new one with the same `iss`, `aud`, `sub` and `sid` and a new `jti`. The
-queue tries again after a minute, then twice as long each time up to six hours, for about 20 hours. A 4xx
-ends it, as it would only repeat, and so does an app that was deleted or no longer takes logouts. Then
+old ones, so each try signs a new one with the same `iss`, `aud`, `sub` and `sid`, where it names one,
+and a new `jti`. The
+queue tries again after a minute, then twice as long each time up to six hours, for about 26 hours. A refusal
+(any answer that is not a success, a 5xx, 408 or 429) is counted and ends it, as it would only repeat, and so
+does an app that was deleted or no longer takes logouts. Then
 the person's session in that app is left to run out. Normal delivery retries use the Queue, since the
 daily cron is too slow. Retrying from D1 every five minutes adds 288 indexed reads of an empty table
 per day, where Queue-only delivery had avoided a frequent cron for a rare failure; this cost keeps
 rejected handoffs recoverable. A deployment without
-the binding keeps the old behaviour, a warning in the log.
+the binding cannot try again: it logs a warning and counts the logout as lost.
+
+Each message of a batch stands alone. One that throws, as when D1 is away for a moment, waits as long as a try
+the app missed, and the rest go on: an error left to the Queue would try the whole batch again at once, and a
+short fault would use up every retry. After twelve tries it is given up and counted as lost, whichever way they
+failed: with the longest pause, six hours, that is at most three days, and a message older than the queue's
+retention (four days unless set) is deleted without reaching the dead-letter queue. While even the count cannot be
+written, the message is tried again at least hourly until its twenty retries are over, and then goes to the
+dead-letter queue. Its consumer writes it to `logout_dead` and counts it in one batch, once however often it is
+delivered, and the row is deleted after 24 hours, as the outbox's rows are. A logout given up after its tries, deleted from the outbox or dead-lettered is counted as
+lost.
+
+## Job health
+
+`GET /health/jobs` lets a monitor outside see that the background work is done, without an account. It answers
+`{"ok":…,"jobs":[{"name":…,"ageMinutes":…,"state":"ok"|"late"|"failed"}]}`, 200 when every job is ok and 503
+otherwise, also with an empty list when D1 cannot be read. It may be cached for a minute. The `job_run` table
+holds a row for each job, with no address and no error text.
+
+| Job               | `failed`                               | `late`                      |
+| ----------------- | -------------------------------------- | --------------------------- |
+| `logout-cleanup`  | The five-minute prune threw            | Not run for 25 minutes      |
+| `logout-handoff`  | A row could not be handed to the Queue | Not run for 25 minutes      |
+| `daily-cleanup`   | The daily prune threw                  | Not run for 48 h 15 minutes |
+| `logout-delivery` | A logout was lost in the last 24 hours | Never                       |
+| `code-mail`       | The last mail with a code was not sent | Never                       |
+| `invitation-mail` | The last invitation was not sent       | Never                       |
+| `turnstile`       | The last check could not be made       | Never                       |
+
+A job is late after twice its interval and 15 minutes. The migration counts the cron jobs as just run, so a new
+deployment is not late before their turn. `logout-delivery`, `code-mail` and `invitation-mail` are
+listed only once something has happened to them, and `turnstile` only once it has failed. A failed run that cannot be written is tried once more, as it would otherwise read as the
+last run's ok.
+
+**Refused logouts.** Each is logged and counted per app and status in `logout_refusal`. One app that refuses
+is that app's own fault, such as a wrong logout address, and changes no job. Two or more apps answering with
+the same status within 24 hours point at ID (its token, its key or its issuer), so the later ones are counted
+as lost and `logout-delivery` fails. A deployment with one app that takes logouts therefore sees such a fault
+only in the log and the count.
+
+`code-mail` covers sign-up codes, password reset links and the code for a change of address,
+and goes only by what the email service accepted, not by what arrived. An address it refuses by itself, such as one
+that bounced, changes nothing. A failure older than 24 hours no longer shows, since a mail is sent only when
+someone asks: a lasting outage shows again with the next one. With `EMAIL_FROM` set to something that is no
+address, email is off and both mail jobs are failed. `invitation-mail` goes by the same rules, for the invitations to
+a workspace and to the server.
+
+`turnstile` is failed when Siteverify refuses the secret, answers with a fault of its own or does not answer. The
+guarded forms then let nobody through and say that the check is not working. The log has the reason, and the
+answer of `/health/jobs` does not. A refused token changes nothing, and the next check that gets a verdict makes
+it ok. Like the mails, it is asked only when someone fills in a form, so a failure older than 24 hours no longer
+shows.
 
 ## Products as clients
 

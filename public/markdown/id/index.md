@@ -39,7 +39,7 @@ that run on Cloudflare, next to [Gateweave Track](https://github.com/gateweavehq
   reset a password, and see an account page with its recent activity.
 - **First-party apps.** Tokens for apps that a deployment registers itself. Gateweave's own products
   sign in through it, next to their own sign-in. When someone signs out of ID, an app that gave a
-  back-channel logout address is told, and a logout it missed is tried again from a queue for about 20
+  back-channel logout address is told, and a logout it missed is tried again from a queue for about 26
   hours.
 - **Workspaces.** People can make workspaces, invite each other and
   [connect their own apps](/id/connect-an-app/), which only that workspace's members can use. Groups
@@ -79,7 +79,7 @@ with the callback URL `http://localhost:4730/api/auth/callback/github`, then unc
 `GITHUB_CLIENT_ID` and `GITHUB_CLIENT_SECRET` in `.dev.vars`.
 
 `bun run verify` runs everything CI does: lint, types, tests and a build. See
-[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.21.0/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.21.0/AGENTS.md) for how the code is organized and
+[CONTRIBUTING.md](https://github.com/gateweavehq/id/blob/v0.24.12/CONTRIBUTING.md) and [AGENTS.md](https://github.com/gateweavehq/id/blob/v0.24.12/AGENTS.md) for how the code is organized and
 what must never break.
 
 ## Running your own
@@ -99,6 +99,6 @@ Support Gateweave through the [xgame92 GitHub Sponsors profile](https://github.c
 
 ## License
 
-[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.21.0/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.21.0/CLA.md) once, which covers every Gateweave project.
-Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.21.0/THIRD_PARTY_NOTICES.md). Report security
-problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.21.0/SECURITY.md) describes.
+[AGPL-3.0](https://github.com/gateweavehq/id/blob/v0.24.12/LICENSE). Contributors sign a [CLA](https://github.com/gateweavehq/id/blob/v0.24.12/CLA.md) once, which covers every Gateweave project.
+Third-party code is listed in [THIRD_PARTY_NOTICES.md](https://github.com/gateweavehq/id/blob/v0.24.12/THIRD_PARTY_NOTICES.md). Report security
+problems as [SECURITY.md](https://github.com/gateweavehq/id/blob/v0.24.12/SECURITY.md) describes.

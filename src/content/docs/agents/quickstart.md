@@ -4,9 +4,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Agents"
   title: "Quickstart"
-  version: "v0.47.0"
-  updatedAt: "2026-12-25T09:22:29Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.47.0/docs/quickstart.md"
+  version: "v0.49.10"
+  updatedAt: "2027-01-01T07:41:57Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/quickstart.md"
   markdownUrl: "/markdown/agents/quickstart.md"
 ---
 A fresh clone gets you Agents on your own Cloudflare account, at a workers.dev address, deployed
@@ -27,7 +27,7 @@ sandboxes. The rest is in [self-hosting.md](/agents/self-hosting/).
   cent. [first-pull-request.md](/agents/first-pull-request/#what-cloudflares-plans-say) lists what else
   the plans change.
 - [Git](https://git-scm.com/downloads).
-- [Node.js](https://nodejs.org) 24, the version in `.node-version`, and
+- [Node.js](https://nodejs.org) 26, the version in `.node-version`, and
   [Bun](https://bun.com/docs/installation) 1.5, the version `packageManager` names in
   `package.json`.
 - A browser, for signing in to Cloudflare and for Agents itself.
@@ -208,7 +208,8 @@ Docker is not needed: sandboxes are off until you turn them on.
    <summary>Expected output</summary>
 
    You are signed in at once, and the page you land on is `/`, titled **Workspaces**, with "Signed in
-   as" and your address under it and "You are not in any workspace yet." below.
+   as" and your address under it and "You are not in any workspace yet. If someone invited you, open
+   the link they sent." below.
 
    </details>
 
