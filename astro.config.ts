@@ -78,7 +78,7 @@ export default defineConfig({
 					// The short version is for using the products: changelogs and architecture notes, which make
 					// up most of the text, stay in llms-full.txt and in each product's own file. The matcher
 					// is anchored, so the root "What's new" page needs its own entry.
-					exclude: ["changelog", "*/changelog", "*/architecture"],
+					exclude: ["changelog", "*/changelog", "*/architecture", "404"],
 					// Preserve the line breaks that separate Markdown list items.
 					minify: { whitespace: false },
 					customSets: [

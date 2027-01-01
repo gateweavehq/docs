@@ -24,7 +24,7 @@
 		"dev": "astro dev --port 4730",
 		"sync": "node scripts/sync.ts",
 		"whats-new": "node scripts/whats-new-local.ts",
-		"build": "astro build && node scripts/build-agent-skill.ts && node scripts/check-social-cards.ts",
+		"build": "astro build && node scripts/filter-llms-full.ts && node scripts/build-agent-skill.ts && node scripts/check-social-cards.ts",
 		"preview": "bun run build && wrangler dev --port 4730",
 		"deploy": "bun run build && wrangler deploy",
 		"check": "biome check && astro sync && oxlint --deny-warnings && tsc --noEmit && node scripts/astro-check.ts",
