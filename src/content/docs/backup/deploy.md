@@ -1,11 +1,12 @@
 ---
 title: "Deploying the Worker"
+description: "The Worker runs in the Cloudflare account whose data it backs up, so the data and the key never pass through anyone else. It needs Workers Paid: a backup step"
 editUrl: "https://github.com/gateweavehq/backup/edit/main/docs/deploy.md"
 source:
   product: "Gateweave Backup"
   title: "Deploying the Worker"
   version: "main"
-  updatedAt: "2027-01-01T09:19:30Z"
+  updatedAt: "2027-01-01T13:53:28Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/deploy.md"
   markdownUrl: "/markdown/backup/deploy.md"
 ---
@@ -165,6 +166,24 @@ source keeps them apart: the run that comes second fails that source with "Anoth
 up …", changes nothing, and alerts like any failed run. Start it again when the first has ended.
 
 Then restore it once, before you need to: [restore.md](/backup/restore/).
+
+## Updating
+
+Get the new code, keeping your `wrangler.jsonc`, and run `bun install` at the root. Then, from
+`apps/worker`, make the catalog's new tables and columns **before** you deploy:
+
+```sh
+bun run wrangler d1 migrations apply my-backup --remote
+bun run wrangler deploy
+```
+
+`deploy` alone leaves the catalog as it was, and the new code then fails where it needs what is
+missing: failure alerts may not go out. With nothing new to apply, the first command changes nothing.
+
+Do not go back to an older version while a backup is running: it may not read what the newer one
+kept for that run, and the source then fails for the night.
+
+If you keep a copy of the restore CLI, [build it again](/backup/restore/#get-the-cli) and replace the copy.
 
 ## Restore tests
 

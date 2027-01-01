@@ -1,4 +1,4 @@
-# Working with Bun
+# Mail working with Bun
 
 Bun 1.5 installs Mail's packages and runs its scripts. Node.js stays on PATH, because the scripts
 themselves run on it: Vite, Vitest, Wrangler and the files in `scripts/`. The deployed Worker runs

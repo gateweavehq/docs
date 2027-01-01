@@ -1,12 +1,13 @@
 ---
 title: "Sign in to Outline with Gateweave ID"
+description: "Outline works once its app is set to send the secret in the body of the request, which is the one setting it needs changed."
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/recipes/outline.md"
 source:
   product: "Gateweave ID"
   title: "Sign in to Outline with Gateweave ID"
-  version: "v0.24.12"
+  version: "v0.24.14"
   updatedAt: "2026-11-06T23:43:27Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/recipes/outline.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.14/docs/recipes/outline.md"
   markdownUrl: "/markdown/id/recipes/outline.md"
 ---
 Outline works once its app is set to send the secret in the body of the request, which is the one setting it

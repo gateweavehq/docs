@@ -1,12 +1,13 @@
 ---
 title: "Shop assistant answers: test cases"
+description: "Thirty invented questions to a shop assistant, with what a good answer must contain and must never contain, checked by code. Run them before changing the"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/evaluations/shop-assistant.md"
 source:
   product: "Gateweave Agents"
   title: "Shop assistant answers: test cases"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2026-12-27T06:31:03Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/evaluations/shop-assistant.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/evaluations/shop-assistant.md"
   markdownUrl: "/markdown/agents/evaluations/shop-assistant.md"
 ---
 Thirty invented questions to a shop assistant, with what a good answer must contain and must

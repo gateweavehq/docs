@@ -1,12 +1,13 @@
 ---
 title: "Workspace export"
+description: "An owner or admin can download a workspace as one file, from Settings → Workspace. The deployment has to offer it first: set AGENTS_WORKSPACE_EXPORT to 1"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/workspace-export.md"
 source:
   product: "Gateweave Agents"
   title: "Workspace export"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2027-01-01T07:29:52Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/workspace-export.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/workspace-export.md"
   markdownUrl: "/markdown/agents/workspace-export.md"
 ---
 An owner or admin can download a workspace as one file, from **Settings → Workspace**. The

@@ -1,5 +1,6 @@
 ---
 title: "Automate work in Track"
+description: "Use Rules when a Track issue is created, changes or receives a comment. Use a Source when an external workflow should report an alert that can file an issue in"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/automation.md"
 source:
   product: "Gateweave Track"

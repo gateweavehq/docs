@@ -1,6 +1,6 @@
 # Development notes
 
-For the commands and how a change lands, see [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.49.10/AGENTS.md).
+For the commands and how a change lands, see [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.49.11/AGENTS.md).
 
 ## Repository map
 

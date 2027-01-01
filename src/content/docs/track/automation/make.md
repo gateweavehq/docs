@@ -1,5 +1,6 @@
 ---
 title: "Make starter template"
+description: "Use an on-demand scenario to send a synthetic report-delivery failure to Track. First set up a test source."
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/automation/make.md"
 source:
   product: "Gateweave Track"

@@ -1,12 +1,13 @@
 ---
 title: "Sign in to Cloudflare Access with your own OIDC provider"
+description: "Cloudflare Access can sign people in with any OpenID Connect provider, not just the ones its dashboard lists. This page connects Gateweave ID as that provider,"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/cloudflare-access.md"
 source:
   product: "Gateweave ID"
   title: "Sign in to Cloudflare Access with your own OIDC provider"
-  version: "v0.24.12"
+  version: "v0.24.14"
   updatedAt: "2026-12-31T04:42:17Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/cloudflare-access.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.14/docs/cloudflare-access.md"
   markdownUrl: "/markdown/id/cloudflare-access.md"
 ---
 Cloudflare Access can sign people in with any OpenID Connect provider, not just the ones its dashboard

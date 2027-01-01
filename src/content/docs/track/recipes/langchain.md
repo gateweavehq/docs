@@ -1,5 +1,6 @@
 ---
 title: "Use Track from LangChain"
+description: "LangChain's Python MCP support can connect to Track's /mcp with an agent member's key. Its adapter turns Track's MCP tools into LangChain tools, which can then"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/langchain.md"
 source:
   product: "Gateweave Track"

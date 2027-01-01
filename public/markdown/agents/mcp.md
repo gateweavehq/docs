@@ -1,4 +1,4 @@
-# MCP reference
+# Agents MCP reference
 
 `/mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server, so AI agents can
 work with Gateweave Agents as the person who connected them. This page says how to connect one and

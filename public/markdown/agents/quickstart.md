@@ -1,4 +1,4 @@
-# Quickstart
+# Agents quickstart
 
 A fresh clone gets you Agents on your own Cloudflare account, at a workers.dev address, deployed
 from the command line, with you signed in as its first account and a workspace that holds an agent

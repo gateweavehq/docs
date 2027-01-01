@@ -1,5 +1,6 @@
 ---
 title: "Zapier starter template"
+description: "Use Google Sheets → New Spreadsheet Row to report a synthetic stock alert to Track. Webhooks by Zapier requires a paid plan. First set up a test source."
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/automation/zapier.md"
 source:
   product: "Gateweave Track"

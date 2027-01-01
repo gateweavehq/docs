@@ -1,4 +1,4 @@
-# Quickstart
+# Mail quickstart
 
 A fresh clone gets you Gateweave Mail on your own Cloudflare account, at a workers.dev address,
 deployed from the command line, with you signed in as its first account, a workspace, a mailbox and

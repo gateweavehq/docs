@@ -1,5 +1,6 @@
 ---
-title: "MCP reference"
+title: "Track MCP reference"
+description: "Track is an MCP server. An agent connects to /mcp, works with the permissions of whoever it signs in as, and everyone sees its edits live, as they would anyone"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/mcp.md"
 source:
   product: "Gateweave Track"

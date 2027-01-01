@@ -1,5 +1,6 @@
 ---
-title: "Working with Bun"
+title: "Track working with Bun"
+description: "Bun 1.5 installs Track's packages and runs its scripts. Node.js stays on PATH, because the scripts themselves run on it: Vite, Vitest, Wrangler, Playwright and"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/bun.md"
 source:
   product: "Gateweave Track"

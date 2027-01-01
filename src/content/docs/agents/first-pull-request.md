@@ -1,12 +1,13 @@
 ---
 title: "From zero to a first pull request"
+description: "Every step between an empty Cloudflare account and an agent on your own server that opens a pull request, in order, with what each one needs. self-hosting.md"
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/first-pull-request.md"
 source:
   product: "Gateweave Agents"
   title: "From zero to a first pull request"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2026-12-26T13:29:52Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/first-pull-request.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/first-pull-request.md"
   markdownUrl: "/markdown/agents/first-pull-request.md"
 ---
 Every step between an empty Cloudflare account and an agent on your own server that opens a pull

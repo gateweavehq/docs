@@ -1,12 +1,13 @@
 ---
 title: "Webhooks"
+description: "Guard can call an address of yours when a scan finds new critical or high findings, so that an agent or a script can start on them. An owner or admin adds the"
 editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/webhooks.md"
 source:
   product: "Gateweave Guard"
   title: "Webhooks"
-  version: "v0.19.16"
+  version: "v0.19.18"
   updatedAt: "2026-12-31T15:43:59Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.16/docs/webhooks.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.18/docs/webhooks.md"
   markdownUrl: "/markdown/guard/webhooks.md"
 ---
 Guard can call an address of yours when a scan finds new critical or high findings, so that an agent

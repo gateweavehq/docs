@@ -1,5 +1,6 @@
 ---
 title: "n8n starter template"
+description: "Use Manual Trigger to send a synthetic missed-backup alert to Track. First set up a test source."
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/automation/n8n.md"
 source:
   product: "Gateweave Track"

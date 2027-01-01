@@ -1,15 +1,16 @@
 ---
-title: "Invariants"
+title: "Agents invariants"
+description: "The short list, and what else an agent needs first, is in AGENTS.md."
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/invariants.md"
 source:
   product: "Gateweave Agents"
   title: "Invariants"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2026-12-31T18:53:24Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/invariants.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/invariants.md"
   markdownUrl: "/markdown/agents/invariants.md"
 ---
-The short list, and what else an agent needs first, is in [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.49.10/AGENTS.md).
+The short list, and what else an agent needs first, is in [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.49.11/AGENTS.md).
 
 These are load-bearing. Breaking one breaks users' data or security, usually silently.
 

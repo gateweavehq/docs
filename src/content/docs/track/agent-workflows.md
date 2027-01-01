@@ -1,5 +1,6 @@
 ---
 title: "Track agent reference"
+description: "Gateweave's public demo is the demo environment in wrangler.jsonc: bun run --cwd apps/web deploy:demo and db:migrate:demo mirror the staging scripts, and a"
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/agent-workflows.md"
 source:
   product: "Gateweave Track"

@@ -1,5 +1,6 @@
 ---
 title: "Turn meeting notes into issues"
+description: "An AI agent reads your notes, shows you the issues it would create, and creates them, with what blocks what, once you say yes."
 editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/notes-to-issues.md"
 source:
   product: "Gateweave Track"

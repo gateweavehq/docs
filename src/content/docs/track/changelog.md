@@ -1,5 +1,6 @@
 ---
 title: "Track changelog"
+description: "Notable changes to Gateweave Track, newest first. The format follows Keep a Changelog, and versions follow Semantic Versioning. Until 1.0, any release may"
 editUrl: "https://github.com/gateweavehq/track/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Track"

@@ -1,15 +1,16 @@
 ---
 title: "Development notes"
+description: "For the commands and how a change lands, see AGENTS.md."
 editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/development.md"
 source:
   product: "Gateweave Agents"
   title: "Development notes"
-  version: "v0.49.10"
+  version: "v0.49.11"
   updatedAt: "2026-12-31T11:22:43Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.10/docs/development.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/development.md"
   markdownUrl: "/markdown/agents/development.md"
 ---
-For the commands and how a change lands, see [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.49.10/AGENTS.md).
+For the commands and how a change lands, see [AGENTS.md](https://github.com/gateweavehq/agents/blob/v0.49.11/AGENTS.md).
 
 ## Repository map
 

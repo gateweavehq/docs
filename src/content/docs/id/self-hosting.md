@@ -1,12 +1,13 @@
 ---
 title: "Self-hosting ID"
+description: "Gateweave ID runs on your own Cloudflare account as one Worker, with a D1 database for accounts, a Durable Object for rate limits and a Queue for logouts an"
 editUrl: "https://github.com/gateweavehq/id/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave ID"
   title: "Self-hosting"
-  version: "v0.24.12"
-  updatedAt: "2027-01-01T07:12:26Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.12/docs/self-hosting.md"
+  version: "v0.24.14"
+  updatedAt: "2027-01-01T14:48:37Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.14/docs/self-hosting.md"
   markdownUrl: "/markdown/id/self-hosting.md"
 ---
 Gateweave ID runs on your own Cloudflare account as one Worker, with a D1 database for accounts, a Durable
@@ -353,6 +354,10 @@ ID comes with no legal notice, privacy policy or terms, and never links to Gatew
 what applies to it. Set any of the three addresses, and it is linked from the sign-in pages, the page that asks to
 allow an app, and the account and workspace pages. With `TERMS_URL` set, the sign-in pages also say that continuing
 means agreeing to them.
+
+Your legal notice is also where people are sent to reach you: the emails that say "tell whoever runs this server"
+(a changed password or address, spent password tries, a deleted account), a page that could not be loaded, and the
+two-factor page for someone without a recovery code all link it. Without `LEGAL_NOTICE_URL` they read as before.
 
 ## Someone who is locked out
 

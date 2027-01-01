@@ -1,12 +1,13 @@
 ---
 title: "ID changelog"
+description: "Notable changes to Gateweave ID, newest first. The format follows Keep a Changelog, and versions follow Semantic Versioning."
 editUrl: "https://github.com/gateweavehq/id/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave ID"
   title: "Changelog"
-  version: "v0.24.12"
-  updatedAt: "2027-01-01T13:00:16Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.12/CHANGELOG.md"
+  version: "v0.24.14"
+  updatedAt: "2027-01-01T15:28:48Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.14/CHANGELOG.md"
   markdownUrl: "/markdown/id/changelog.md"
 ---
 Notable changes to Gateweave ID, newest first. The format follows
@@ -15,6 +16,40 @@ Notable changes to Gateweave ID, newest first. The format follows
 
 Each version's [GitHub release](https://github.com/gateweavehq/id/releases) carries the same notes.
 Publishing a release deploys it to Gateweave Cloud.
+
+## [0.24.14] - 2027-01-01
+
+A workspace's page opens with its content, and "tell whoever runs this server" says where they can be reached.
+
+### Fixed
+
+- **A workspace's page** arrives with the workspace in it. Until now an empty page came first and asked for it afterwards.
+- **Emails and pages that ask you to tell whoever runs the server** link the server's legal notice, where it has one
+  (`LEGAL_NOTICE_URL`). So does the two-factor page, for somebody without a recovery code. In English and Turkish.
+- **The font** is Inter 6.0.1.
+
+All in [#321](https://github.com/gateweavehq/id/pull/321), [#322](https://github.com/gateweavehq/id/pull/322) and
+[#323](https://github.com/gateweavehq/id/pull/323).
+
+### If you run your own
+
+- No database migration and no new setting.
+
+## [0.24.13] - 2027-01-01
+
+An ID page that is open while ID is updated says so, instead of failing.
+
+### Fixed
+
+- **A page whose files are gone** loads the new version by itself once. It never does so while a field on it holds text; then it
+  says that a newer version is available and offers a reload, in English and Turkish. This also holds where the browser blocks
+  storage.
+
+All in [#319](https://github.com/gateweavehq/id/pull/319).
+
+### If you run your own
+
+- No database migration and no new setting.
 
 ## [0.24.12] - 2027-01-01
 
