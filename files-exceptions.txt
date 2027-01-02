@@ -1,0 +1,3 @@
+src/content/ # the pages are written from the products' own documents and name paths of their repositories
+public/markdown/ # the same pages as plain text, made by the sync script
+skills/gateweave/SKILL.md # its references are made when the site is built
