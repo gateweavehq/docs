@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/automation/zapier.
 source:
   product: "Gateweave Track"
   title: "Zapier starter template"
-  version: "v0.67.6"
+  version: "v0.67.14"
   updatedAt: "2026-11-30T00:28:23Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.67.6/docs/automation/zapier.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.14/docs/automation/zapier.md"
   markdownUrl: "/markdown/track/automation/zapier.md"
 ---
 Use **Google Sheets → New Spreadsheet Row** to report a synthetic stock alert to Track.

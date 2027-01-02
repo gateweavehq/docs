@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/recipes/langchain.
 source:
   product: "Gateweave Track"
   title: "Use Track from LangChain"
-  version: "v0.67.6"
+  version: "v0.67.14"
   updatedAt: "2026-12-06T08:39:25Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.67.6/docs/recipes/langchain.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.14/docs/recipes/langchain.md"
   markdownUrl: "/markdown/track/recipes/langchain.md"
 ---
 LangChain's Python MCP support can connect to Track's `/mcp` with an agent member's key. Its

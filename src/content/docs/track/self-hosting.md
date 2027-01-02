@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Track"
   title: "Self-hosting"
-  version: "v0.67.6"
+  version: "v0.67.14"
   updatedAt: "2027-01-01T07:29:52Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.67.6/docs/self-hosting.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.14/docs/self-hosting.md"
   markdownUrl: "/markdown/track/self-hosting.md"
 ---
 Track runs on your own Cloudflare account as one Worker, with a D1 database for accounts and the

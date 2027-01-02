@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/self-hosting.md"
 source:
   product: "Gateweave Agents"
   title: "Self-hosting"
-  version: "v0.49.11"
-  updatedAt: "2027-01-01T08:23:21Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/self-hosting.md"
+  version: "v0.49.14"
+  updatedAt: "2027-01-02T08:16:46Z"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.14/docs/self-hosting.md"
   markdownUrl: "/markdown/agents/self-hosting.md"
 ---
 Agents runs on your own Cloudflare account as one Worker. It uses:
@@ -235,6 +235,7 @@ after updating.
 | `FILES_ONLY_RUNS`                   | `1` lets through turns of agents set to work on a repository's files without a sandbox. Unset everywhere for now.                                                                                                                                                                                                                                     |
 | `AGENTS_MAIL_ORIGIN`                | The exact HTTPS origin of the Gateweave Mail deployment whose signed events a drafting agent takes, with no trailing slash. See [below](#email).                                                                                                                                                                                                      |
 | `AGENTS_WORKSPACE_EXPORT`           | `1` lets owners and admins download their workspace as a file, from its settings ([what it holds](/agents/workspace-export/)). Off when unset, and always off on the public demo.                                                                                                                                                                           |
+| `FLOWS`                             | `1` turns on [flows](/agents/flows/), which are not finished. Leave unset.                                                                                                                                                                                                                                                                                  |
 | `AGENTS_DEMO`                       | Never for self-hosting. `1` is Gateweave's public demo switch, set by the demo environment.                                                                                                                                                                                                                                                           |
 | `AGENTS_RELEASE_PILOT`              | Private synthetic Flows staging pilot only. One JSON scope with `workspaceId`, `triggerId`, repository `gateweave-fixture/mmo-71`, and an exact `flowRevision` (1–128 letters, digits, dots, underscores, colons or hyphens). Leave unset in normal deployments.                                                                                      |
 | `AGENTS_RELEASE_PILOT_SCRIPTED`     | Private text-only release script. Set the exact same JSON scope as `AGENTS_RELEASE_PILOT` on Agents staging with demo mode off. Use a fresh signed release tag to enroll the trigger. Removing the setting leaves the enrolled trigger blocked until its exact scope is restored.                                                                     |

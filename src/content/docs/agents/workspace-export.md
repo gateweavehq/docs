@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/workspace-export.
 source:
   product: "Gateweave Agents"
   title: "Workspace export"
-  version: "v0.49.11"
+  version: "v0.49.14"
   updatedAt: "2027-01-01T07:29:52Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/workspace-export.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.14/docs/workspace-export.md"
   markdownUrl: "/markdown/agents/workspace-export.md"
 ---
 An owner or admin can download a workspace as one file, from **Settings → Workspace**. The

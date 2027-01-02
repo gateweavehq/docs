@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/bun.md"
 source:
   product: "Gateweave Agents"
   title: "Bun"
-  version: "v0.49.11"
+  version: "v0.49.14"
   updatedAt: "2026-12-31T15:35:25Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/bun.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.14/docs/bun.md"
   markdownUrl: "/markdown/agents/bun.md"
 ---
 Agents installs its packages and runs its scripts with Bun 1.5.0, the version `packageManager`

@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Mail"
   title: "Changelog"
-  version: "v0.13.18"
-  updatedAt: "2027-01-01T13:55:36Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.13.18/CHANGELOG.md"
+  version: "v0.13.23"
+  updatedAt: "2027-01-02T07:48:59Z"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.23/CHANGELOG.md"
   markdownUrl: "/markdown/mail/changelog.md"
 ---
 Notable changes to Gateweave Mail, newest first. The format follows
@@ -17,6 +17,46 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/mail/releases) carries the same
 notes. Publishing a release deploys it.
+
+## [0.13.23] - 2027-01-02
+
+- Bump the dependencies group across 1 directory with 2 updates
+
+## [0.13.22] - 2027-01-02
+
+- Run the packages' tests side by side
+
+## [0.13.21] - 2027-01-02
+
+- Let the checks run on Depot when CI_RUNNER says so
+- Load one small browser for the tests and use half of the cores
+
+## [0.13.20] - 2027-01-01
+
+- Search finds a thread by all its words, also when they stand in different messages, and each word finds the words it starts. The page says that the Trash and imported mail are left out and links to both.
+- Imported mail is searched by the text people read, and by Cc, Bcc and attachment names.
+- `/health/jobs` shows when the email provider refuses mail, when signed deliveries are refused, and delivery events that could not be saved.
+- Search engines may list only the start page and the sign-in pages. Set `SEARCH_NOINDEX` to keep a whole deployment out.
+
+## [0.13.19] - 2027-01-01
+
+Somebody who is stuck finds the people who run the server, and a refused account mail is seen.
+
+### Added
+
+- **Where to ask for help.** Where the server names its legal notice, sign-in, error pages, refusals and account mail point
+  to it. Without it every page and mail reads as before.
+
+### Fixed
+
+- **A refused account mail**, such as a password reset to an address that takes nothing, is noted in `/health/jobs` for a
+  day, by name only and without the address.
+
+All in [#267](https://github.com/gateweavehq/mail/pull/267).
+
+### If you run your own
+
+- No database migration and no new setting.
 
 ## [0.13.18] - 2027-01-01
 

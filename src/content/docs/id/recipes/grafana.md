@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/docs/recipes/grafana.md"
 source:
   product: "Gateweave ID"
   title: "Sign in to Grafana with OpenID Connect, tested values"
-  version: "v0.24.14"
+  version: "v0.24.17"
   updatedAt: "2026-12-31T04:42:17Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.14/docs/recipes/grafana.md"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.17/docs/recipes/grafana.md"
   markdownUrl: "/markdown/id/recipes/grafana.md"
 ---
 Grafana signs in with any OpenID Connect provider through its generic_oauth integration. This page gives

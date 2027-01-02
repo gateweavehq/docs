@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Guard"
   title: "Changelog"
-  version: "v0.19.18"
-  updatedAt: "2027-01-01T15:03:12Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.18/CHANGELOG.md"
+  version: "v0.19.25"
+  updatedAt: "2027-01-02T11:22:38Z"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.25/CHANGELOG.md"
   markdownUrl: "/markdown/guard/changelog.md"
 ---
 Notable changes to Gateweave Guard, newest first. The format follows
@@ -19,6 +19,54 @@ Each version's [GitHub release](https://github.com/gateweavehq/guard/releases) c
 notes. Publishing a release deploys it.
 
 ## [Unreleased]
+
+## [0.19.25] - 2027-01-02
+
+- Sign-in and account buttons answer when the connection drops
+
+## [0.19.24] - 2027-01-02
+
+- Shorten the Guard check's test step
+
+## [0.19.23] - 2027-01-02
+
+- Run the packages' tests side by side
+
+## [0.19.22] - 2027-01-02
+
+- Let the checks run on Depot when CI_RUNNER says so
+- Load one small browser for the tests and use half of the cores
+
+## [0.19.21] - 2027-01-01
+
+- Bump oxlint from 1.99.0 to 1.100.0 in the dependencies group
+
+## [0.19.20] - 2027-01-01
+
+- Search finds words in any alphabet and order, without regard to accents, in the findings and in the sign-up list. Findings are also found by connection name or a pasted address.
+- `list_findings` takes words to look for. Ctrl K says that it searches open findings only.
+
+## [0.19.19] - 2027-01-01
+
+An alert or a mail that did not go out is seen by the people who run the server.
+
+### Fixed
+
+- **An alert that failed before its mail was tried** is told by the next run, and no longer stops the other workspaces'.
+- **`/health/jobs`** has a `mail` entry for sign-in, reset and invitation mail that could not go, and its `scans` entry
+  also fails when connections of one kind get no proper answer or account changes could not be stored.
+- **The weekly summary** names account changes among what could not be read.
+
+### Changed
+
+- **Pages behind a sign-in and pages with a secret address** tell search engines not to list them, and the public pages
+  describe themselves in search results.
+
+All in [#253](https://github.com/gateweavehq/guard/pull/253) and [#254](https://github.com/gateweavehq/guard/pull/254).
+
+### If you run your own
+
+- No database migration and no new setting. An `EMAIL_FROM` that is not an address now fails `notifications` on `/health/jobs`.
 
 ## [0.19.18] - 2027-01-01
 

@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/evaluations/shop-
 source:
   product: "Gateweave Agents"
   title: "Shop assistant answers: test cases"
-  version: "v0.49.11"
+  version: "v0.49.14"
   updatedAt: "2026-12-27T06:31:03Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/evaluations/shop-assistant.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.14/docs/evaluations/shop-assistant.md"
   markdownUrl: "/markdown/agents/evaluations/shop-assistant.md"
 ---
 Thirty invented questions to a shop assistant, with what a good answer must contain and must

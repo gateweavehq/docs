@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/design/value-prov
 source:
   product: "Gateweave Agents"
   title: "Where a tool call's values come from"
-  version: "v0.49.11"
+  version: "v0.49.14"
   updatedAt: "2026-12-31T07:37:40Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/design/value-provenance.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.14/docs/design/value-provenance.md"
   markdownUrl: "/markdown/agents/design/value-provenance.md"
 ---
 Design only. Line numbers are those of `main` at Agents 0.46.0.

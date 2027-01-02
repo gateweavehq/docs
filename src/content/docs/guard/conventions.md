@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/guard/edit/main/docs/conventions.md"
 source:
   product: "Gateweave Guard"
   title: "Conventions"
-  version: "v0.19.18"
+  version: "v0.19.25"
   updatedAt: "2026-12-31T11:38:34Z"
-  url: "https://github.com/gateweavehq/guard/blob/v0.19.18/docs/conventions.md"
+  url: "https://github.com/gateweavehq/guard/blob/v0.19.25/docs/conventions.md"
   markdownUrl: "/markdown/guard/conventions.md"
 ---
 ## Where code goes

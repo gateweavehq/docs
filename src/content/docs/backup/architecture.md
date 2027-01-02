@@ -6,7 +6,7 @@ source:
   product: "Gateweave Backup"
   title: "Architecture"
   version: "main"
-  updatedAt: "2027-01-01T09:58:45Z"
+  updatedAt: "2027-01-01T16:27:19Z"
   url: "https://github.com/gateweavehq/backup/blob/main/docs/architecture.md"
   markdownUrl: "/markdown/backup/architecture.md"
 ---
@@ -181,7 +181,8 @@ is at this section's end.
   the nightly run, that every source's newest backup didn't fail, started in the last 26 hours and
   hasn't been going for over 5, and that one succeeded in the last 26 hours, and alerts if not: that
   catches the runs that never got far enough to send their own. A failed run is left to its own alert,
-  and a lateness is alerted once, not every day it lasts. A
+  and a lateness is alerted once, not every day it lasts, then once more for each further week it
+  lasts. A
   source that has never run isn't late before its first turn: the catalog keeps when it was first
   seen. If
   the catalog itself can't be read, the check sends a plain alert straight to the destinations,

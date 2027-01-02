@@ -5,12 +5,12 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/development.md"
 source:
   product: "Gateweave Mail"
   title: "Development"
-  version: "v0.13.18"
+  version: "v0.13.23"
   updatedAt: "2026-12-31T11:25:44Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.13.18/docs/development.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.23/docs/development.md"
   markdownUrl: "/markdown/mail/development.md"
 ---
-Detail behind [AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.13.18/AGENTS.md).
+Detail behind [AGENTS.md](https://github.com/gateweavehq/mail/blob/v0.13.23/AGENTS.md).
 
 ## The project
 

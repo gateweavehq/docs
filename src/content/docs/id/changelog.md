@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/id/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave ID"
   title: "Changelog"
-  version: "v0.24.14"
-  updatedAt: "2027-01-01T15:28:48Z"
-  url: "https://github.com/gateweavehq/id/blob/v0.24.14/CHANGELOG.md"
+  version: "v0.24.17"
+  updatedAt: "2027-01-02T08:28:23Z"
+  url: "https://github.com/gateweavehq/id/blob/v0.24.17/CHANGELOG.md"
   markdownUrl: "/markdown/id/changelog.md"
 ---
 Notable changes to Gateweave ID, newest first. The format follows
@@ -16,6 +16,23 @@ Notable changes to Gateweave ID, newest first. The format follows
 
 Each version's [GitHub release](https://github.com/gateweavehq/id/releases) carries the same notes.
 Publishing a release deploys it to Gateweave Cloud.
+
+## [0.24.17] - 2027-01-02
+
+- Eight cores for the jobs of Id, as in the sister repositories
+- Every browser test worker gets its own server
+- Let the checks run on faster machines when we switch them on
+- Load one browser for the browser tests
+
+## [0.24.16] - 2027-01-01
+
+- Find sign-up list entries by their words in any order, and search the members of a workspace that has more than 20.
+
+## [0.24.15] - 2027-01-01
+
+- `/health/jobs` shows for an hour that the email service refused to send (not a refusal by one recipient), a GitHub sign-in that fails for the server's own reason, and a human check whose script does not run.
+- Search engines may list only the home, sign-in, sign-up and forgot-password pages. Addresses that carry a token, and a whole staging copy, ask not to be listed.
+- Shared links show a title and a description.
 
 ## [0.24.14] - 2027-01-01
 

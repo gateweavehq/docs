@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/bun.md"
 source:
   product: "Gateweave Track"
   title: "Working with Bun"
-  version: "v0.67.6"
+  version: "v0.67.14"
   updatedAt: "2026-12-30T23:24:46Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.67.6/docs/bun.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.14/docs/bun.md"
   markdownUrl: "/markdown/track/bun.md"
 ---
 Bun 1.5 installs Track's packages and runs its scripts. Node.js stays on PATH, because the scripts

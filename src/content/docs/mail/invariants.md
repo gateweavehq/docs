@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/mail/edit/main/docs/invariants.md"
 source:
   product: "Gateweave Mail"
   title: "Invariants"
-  version: "v0.13.18"
+  version: "v0.13.23"
   updatedAt: "2026-12-31T18:51:17Z"
-  url: "https://github.com/gateweavehq/mail/blob/v0.13.18/docs/invariants.md"
+  url: "https://github.com/gateweavehq/mail/blob/v0.13.23/docs/invariants.md"
   markdownUrl: "/markdown/mail/invariants.md"
 ---
 These are load-bearing. Breaking one breaks users' data or security, usually silently.

@@ -8,6 +8,47 @@ read its entry before updating a self-hosted copy.
 Each version's [GitHub release](https://github.com/gateweavehq/agents/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
 
+## [0.49.14] - 2027-01-02
+
+- A flow step can ask an agent
+- Every browser test worker gets its own server
+- Let the checks run on Depot when CI_RUNNER says so
+- Load one browser for the browser tests
+- Pages for flows, their steps and their runs
+- Press Send in the chat tests as a person does
+- Run the packages' tests side by side
+- Stop a run, delete a flow, keep unsaved changes
+- Store flows, their versions and their runs
+- Tests that could not fail now notice broken access rules
+- The engine, off until FLOWS is set
+
+## [0.49.13] - 2027-01-01
+
+- Search finds words in any order and with or without accents, in Ctrl K, the sign-up list and the tool calls.
+- Search engines list only the pages anybody may open, and shared links show the right title and description.
+
+## [0.49.12] - 2027-01-01
+
+Somebody who is stuck finds the people who run the server, and a run that worked is no longer lost when its report is.
+
+### Added
+
+- **Where to ask for help.** Where the server names its legal notice, a page that failed to load, a refused sign-in, the
+  request for a new password and the mails about an account point to it. Without it every page and mail reads as before.
+
+### Fixed
+
+- **A run's end and its pull request** are kept and sent again for about a day when the first report fails, so a run that
+  worked no longer turns into an interrupted one.
+- **`/health/jobs`** shows when runs fail in a row for a fault of the server's own: its AI Gateway address, its Workers AI
+  token or a sandbox that does not start. A workspace's own key, model or credit is not counted.
+
+All in [#745](https://github.com/gateweavehq/agents/pull/745) and [#746](https://github.com/gateweavehq/agents/pull/746).
+
+### If you run your own
+
+- No database migration and no new setting.
+
 ## [0.49.11] - 2027-01-01
 
 Agents works from a phone, with the keyboard alone and with a screen reader.
@@ -26,10 +67,12 @@ Agents works from a phone, with the keyboard alone and with a screen reader.
 - **Asking for a new password** has its own number of mails per address, and mail is counted once however the address is
   spelled. An account in its first day sends 10 invitation mails; more invitations still work as links.
 - **An MCP client registration** of more than 16 KB is refused, and a client nobody allowed is removed after two days.
+- **A page left open over an update** loads the new version by itself once, or says so and offers a reload. The text in a
+  conversation's message box and in the agent editor is kept until it is sent or saved, and removed at sign-out.
 - **Triggers and GitLab deliveries** are counted for the whole server, 300 in ten seconds from one network.
 
-All in [#737](https://github.com/gateweavehq/agents/pull/737), [#739](https://github.com/gateweavehq/agents/pull/739) and
-[#740](https://github.com/gateweavehq/agents/pull/740).
+All in [#737](https://github.com/gateweavehq/agents/pull/737), [#739](https://github.com/gateweavehq/agents/pull/739),
+[#740](https://github.com/gateweavehq/agents/pull/740) and [#741](https://github.com/gateweavehq/agents/pull/741).
 
 ### If you run your own
 

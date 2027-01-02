@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/quickstart.md"
 source:
   product: "Gateweave Track"
   title: "Quickstart"
-  version: "v0.67.6"
-  updatedAt: "2027-01-01T07:29:52Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.67.6/docs/quickstart.md"
+  version: "v0.67.14"
+  updatedAt: "2027-01-01T21:52:51Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.14/docs/quickstart.md"
   markdownUrl: "/markdown/track/quickstart.md"
 ---
 From a fresh clone, this page gets you Track on your own Cloudflare account, at a workers.dev
@@ -34,7 +34,7 @@ Do not drive the interactive prompts in the steps below. From any directory, use
 CLI's machine-readable deploy instead:
 
 ```sh
-NO_DNA=1 npx --yes gateweave@0.3.0 deploy track --json
+NO_DNA=1 npx --yes gateweave@0.3.1 deploy track --json
 ```
 
 `NO_DNA=1` makes JSON the default and means the CLI never asks. Without `--yes` it stops before
@@ -42,7 +42,7 @@ creating anything with exit code 7 and JSON error code `needs-confirmation`; the
 Cloudflare account and the plan. Show that plan to the person you act for, and only after they
 approve rerun the same command with `--yes`. `NO_DNA` is never approval.
 
-Use `NO_DNA=1 npx --yes gateweave@0.3.0 help --json` for the exact commands, options and exit
+Use `NO_DNA=1 npx --yes gateweave@0.3.1 help --json` for the exact commands, options and exit
 codes instead of guessing flags or scraping text. After the deployment exists, connect agents
 through [mcp.md](/track/mcp/).
 

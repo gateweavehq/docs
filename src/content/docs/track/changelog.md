@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/CHANGELOG.md"
 source:
   product: "Gateweave Track"
   title: "Changelog"
-  version: "v0.67.6"
-  updatedAt: "2027-01-01T13:28:24Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.67.6/CHANGELOG.md"
+  version: "v0.67.14"
+  updatedAt: "2027-01-02T08:28:06Z"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.14/CHANGELOG.md"
   markdownUrl: "/markdown/track/changelog.md"
 ---
 Notable changes to Gateweave Track, newest first. The format follows
@@ -17,6 +17,74 @@ read its entry before updating a self-hosted copy.
 
 Each version's [GitHub release](https://github.com/gateweavehq/track/releases) carries the same
 notes. Publishing a release deploys it to Gateweave Cloud.
+
+## [Unreleased]
+
+### Added
+
+- Members can download attachments from visible issues with the `read_file` MCP tool and a short-lived header for one file.
+
+- Status boards can request Turkish labels, times and controls with `"lang": "tr"`. Boards without a language still use English.
+
+## [0.67.14] - 2027-01-02
+
+- Every browser test worker gets its own server
+- Open the new issue once the workspace has loaded
+- Run platform checks on Windows
+
+## [0.67.13] - 2027-01-02
+
+- Five unsteady tests wait for and count only what they mean
+- Let the checks run on Depot when CI_RUNNER says so
+- Load one small browser for the tests and use half of the cores
+- Run the packages' tests side by side
+
+## [0.67.12] - 2027-01-02
+
+- Let agents read attached files with read_file
+
+## [0.67.11] - 2027-01-01
+
+- Localize status boards by posted language
+- Pin the gateweave CLI to 0.3.1 for agents
+
+## [0.67.10] - 2027-01-01
+
+- Outside programs post what they do as status boards on the overview
+
+## [0.67.9] - 2027-01-01
+
+- Search finds words inside Chinese, Japanese, Thai, Burmese and Arabic text, and people, labels and projects by their name however it is accented. `#12` finds ENG-12.
+- The issue filter also reads the description and the labels, and its words stay in the address, so Back and a shared link keep them.
+- Ctrl K says how many issues match when it shows only the first 20, and that archived issues are searched by key and title only.
+- Two labels whose names differ only by a letter's mark, such as ป่า and ปา, stay two labels.
+
+## [0.67.8] - 2027-01-01
+
+- A change the server could not save is tried again, and after several failures the text of a comment goes back into its box, also where the browser keeps no storage.
+- `/health/jobs` shows a refused email, an unreadable push key and a failing form check, and only for what the server offers.
+- Shared links and search engines get each page's own title; private addresses and staging ask not to be listed, and an unknown address answers 404.
+
+## [0.67.7] - 2027-01-01
+
+Whoever files a request hears what became of it, and whoever needs help finds a person.
+
+### Added
+
+- **An email about a request's decision that did not go** is shown on the request, with who filed it. A member can send it
+  once more.
+
+### Fixed
+
+- **The request form** says what happens after a request is sent.
+- **A page that failed or does not exist** links the server's legal pages, where it has them.
+- **The only owner of a workspace** who wants to leave or delete their account reads whom to ask.
+
+All in [#703](https://github.com/gateweavehq/track/pull/703).
+
+### If you run your own
+
+- No database migration and no new setting.
 
 ## [0.67.6] - 2027-01-01
 

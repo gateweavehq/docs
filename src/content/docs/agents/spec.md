@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/agents/edit/main/docs/spec.md"
 source:
   product: "Gateweave Agents"
   title: "Gateweave Agents: product spec"
-  version: "v0.49.11"
+  version: "v0.49.14"
   updatedAt: "2026-12-30T12:53:12Z"
-  url: "https://github.com/gateweavehq/agents/blob/v0.49.11/docs/spec.md"
+  url: "https://github.com/gateweavehq/agents/blob/v0.49.14/docs/spec.md"
   markdownUrl: "/markdown/agents/spec.md"
 ---
 > **Status: agreed.** Phases 1 to 3 (the registry, the library and setups, and the runtime) are

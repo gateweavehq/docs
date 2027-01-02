@@ -5,9 +5,9 @@ editUrl: "https://github.com/gateweavehq/track/edit/main/docs/ecosystem.md"
 source:
   product: "Gateweave Track"
   title: "The Gateweave ecosystem"
-  version: "v0.67.6"
+  version: "v0.67.14"
   updatedAt: "2026-12-24T07:40:09Z"
-  url: "https://github.com/gateweavehq/track/blob/v0.67.6/docs/ecosystem.md"
+  url: "https://github.com/gateweavehq/track/blob/v0.67.14/docs/ecosystem.md"
   markdownUrl: "/markdown/track/ecosystem.md"
 ---
 > **Status:** The product table shows where each product stands. The sections that follow also
